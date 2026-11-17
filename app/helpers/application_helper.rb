@@ -3,8 +3,8 @@ require "cgi"
 module ApplicationHelper
   SEO_SITE_URL = "https://www.fermedauwez.be".freeze
   SEO_SITE_NAME = "La Ferme d’Auwez".freeze
-  SEO_DEFAULT_TITLE = "Gîtes avec piscine à Ciney | La Ferme d’Auwez".freeze
-  SEO_DEFAULT_DESCRIPTION = "Séjournez à la Ferme d’Auwez, au cœur du Condroz : gîtes de 4 à 25 personnes avec piscine intérieure, sauna, jardin et vue sur la campagne.".freeze
+  SEO_DEFAULT_TITLE = "Gîtes avec piscine intérieure à Ciney, Belgique | Ferme d’Auwez".freeze
+  SEO_DEFAULT_DESCRIPTION = "Séjournez à la Ferme d’Auwez, au cœur du Condroz : gîtes de 4 à 25 personnes avec piscines intérieure et extérieure, sauna, jardin et vue sur la campagne.".freeze
   SEO_DEFAULT_IMAGE = "coucher-de-soleil-1920.webp".freeze
 
   RESPONSIVE_IMAGE_WIDTHS = {

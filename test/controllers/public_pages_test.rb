@@ -111,7 +111,7 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
       assert_select ".home-domain__benefits", text: /Grange et mezzanine en accès exclusif/, count: 1
       assert_select ".home-domain__benefits", text: /Cuisine adaptée aux groupes/, count: 1
       assert_select ".home-domain__benefits", text: /Jardin et extérieurs réservés/, count: 1
-      assert_select "a[href='#{domain_path}']", text: /Découvrir le domaine en exclusivité/, count: 1
+      assert_select "a[href='#{domain_path}']", text: /gîte de groupe pour 25 personnes/, count: 1
       assert_select "a[data-action='click->analytics-consent#trackCta'][data-analytics-consent-emplacement-param='accueil_domaine_exclusivite']", count: 1
       assert_select "img[alt='Famille et amis réunis dans le jardin de la Ferme d’Auwez']", count: 1
     end
