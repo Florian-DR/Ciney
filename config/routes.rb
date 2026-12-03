@@ -9,11 +9,15 @@ Rails.application.routes.draw do
 
   scope "nl", defaults: { locale: "nl" }, as: "nl" do
     get "/", to: "pages#home", as: :root
+    get "gites/de-hele-hoeve", to: "pages#domain", as: :domain
+    get "activiteiten", to: "pages#activities", as: :activities
     get "gites/:name", to: "gites#show", as: :gite, constraints: { name: translated_gites }
   end
 
   scope "en", defaults: { locale: "en" }, as: "en" do
     get "/", to: "pages#home", as: :root
+    get "cottages/whole-farm", to: "pages#domain", as: :domain
+    get "things-to-do", to: "pages#activities", as: :activities
     get "cottages/:name", to: "gites#show", as: :gite, constraints: { name: translated_gites }
   end
   get "/domi", to: "pages#admin", as: "admin"

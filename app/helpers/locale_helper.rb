@@ -23,9 +23,9 @@ module LocaleHelper
     "home" => { "fr" => "/", "nl" => "/nl", "en" => "/en" },
     "about" => { "fr" => "/about" }, # nl: /nl/over-ons, en: /en/about
     "contact" => { "fr" => "/contact" }, # nl: /nl/contact, en: /en/contact
-    "activities" => { "fr" => "/activites" }, # nl: /nl/activiteiten, en: /en/things-to-do
+    "activities" => { "fr" => "/activites", "nl" => "/nl/activiteiten", "en" => "/en/things-to-do" },
     "team_buildings" => { "fr" => "/entreprises" }, # nl: /nl/bedrijven, en: /en/business
-    "domain" => { "fr" => "/gites/toute-la-ferme" }, # nl: /nl/gites/de-hele-hoeve, en: /en/cottages/whole-farm
+    "domain" => { "fr" => "/gites/toute-la-ferme", "nl" => "/nl/gites/de-hele-hoeve", "en" => "/en/cottages/whole-farm" },
   }.freeze
 
   # Pages gîtes : préfixe par langue, et gîtes déjà traduits (slug = Gite#to_param).
@@ -48,6 +48,7 @@ module LocaleHelper
   end
 
   # { "fr" => "/gites/lhorizon", "nl" => "/nl/gites/lhorizon", … } ; FR seul si pas encore traduit.
+  # Accepte un gîte ou directement son slug ("lhorizon").
   def self.gite_alternates(gite)
     slug = gite.to_param
     locales = TRANSLATED_GITES.include?(slug) ? SITE_LOCALES : %w[fr]
