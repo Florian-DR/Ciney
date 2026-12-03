@@ -1,6 +1,9 @@
 # Textes communs à toutes les pages, version EN. Source : Notion, fiche « Éléments communs ».
 en:
   site:
+    seo:
+      people: "people"
+      venue_name: "Business retreats and wellbeing at the Ferme d'Auwez"
     social_image_alt: "Countryside view from the Ferme d'Auwez in Ciney"
     nav:
       logo_alt: "Ferme d'Auwez logo"

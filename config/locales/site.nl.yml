@@ -1,6 +1,9 @@
 # Textes communs à toutes les pages, version NL. Source : Notion, fiche « Éléments communs ».
 nl:
   site:
+    seo:
+      people: "personen"
+      venue_name: "Zakelijke verblijven en wellness op de Ferme d'Auwez"
     social_image_alt: "Uitzicht op het platteland vanaf de Ferme d'Auwez in Ciney"
     nav:
       logo_alt: "Logo van de Ferme d'Auwez"

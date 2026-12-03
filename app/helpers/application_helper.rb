@@ -206,7 +206,7 @@ module ApplicationHelper
         occupancy: {
           "@type": "QuantitativeValue",
           maxValue: @gite.capacity,
-          unitText: "personnes",
+          unitText: I18n.t("site.seo.people"),
         },
         numberOfBedrooms: @gite.rooms,
         isPartOf: { "@id": lodging_id },
@@ -219,7 +219,7 @@ module ApplicationHelper
       graph << {
         "@type": "EventVenue",
         "@id": venue_id,
-        name: "Séjours professionnels et bien-être à la Ferme d’Auwez",
+        name: I18n.t("site.seo.venue_name"),
         description: seo_description,
         url: canonical_url,
         image: seo_image_url,

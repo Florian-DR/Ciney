@@ -2,6 +2,9 @@
 # Mêmes clés dans site.nl.yml et site.en.yml. Source : Notion, fiche « Éléments communs ».
 fr:
   site:
+    seo:
+      people: "personnes"
+      venue_name: "Séjours professionnels et bien-être à la Ferme d’Auwez"
     social_image_alt: "Vue sur la campagne depuis la Ferme d’Auwez à Ciney"
     nav:
       logo_alt: "Logo de la Ferme d'Auwez"

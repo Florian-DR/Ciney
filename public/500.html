@@ -1,66 +1,44 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
-  <title>We're sorry, but something went wrong (500)</title>
+  <meta charset="utf-8">
+  <title>Erreur technique | La Ferme d’Auwez</title>
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
   <style>
-  .rails-default-error-page {
-    background-color: #EFEFEF;
-    color: #2E2F30;
-    text-align: center;
-    font-family: arial, sans-serif;
-    margin: 0;
-  }
-
-  .rails-default-error-page div.dialog {
-    width: 95%;
-    max-width: 33em;
-    margin: 4em auto 0;
-  }
-
-  .rails-default-error-page div.dialog > div {
-    border: 1px solid #CCC;
-    border-right-color: #999;
-    border-left-color: #999;
-    border-bottom-color: #BBB;
-    border-top: #B00100 solid 4px;
-    border-top-left-radius: 9px;
-    border-top-right-radius: 9px;
-    background-color: white;
-    padding: 7px 12% 0;
-    box-shadow: 0 3px 8px rgba(50, 50, 50, 0.17);
-  }
-
-  .rails-default-error-page h1 {
-    font-size: 100%;
-    color: #730E15;
-    line-height: 1.5em;
-  }
-
-  .rails-default-error-page div.dialog > p {
-    margin: 0 0 1em;
-    padding: 1em;
-    background-color: #F7F7F7;
-    border: 1px solid #CCC;
-    border-right-color: #999;
-    border-left-color: #999;
-    border-bottom-color: #999;
-    border-bottom-left-radius: 4px;
-    border-bottom-right-radius: 4px;
-    border-top-color: #DADADA;
-    color: #666;
-    box-shadow: 0 3px 8px rgba(50, 50, 50, 0.17);
-  }
+    body { margin: 0; background: #f4ebde; color: #465646; font-family: Georgia, "Times New Roman", serif; }
+    main { max-width: 640px; margin: 0 auto; padding: 64px 24px; text-align: center; }
+    .code { margin: 0 0 8px; color: #85591f; font: 700 12px/1.5 Arial, sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { margin: 0 0 12px; font-size: 30px; font-weight: normal; line-height: 1.25; }
+    p { margin: 0 0 12px; line-height: 1.7; }
+    section { padding: 28px 0; border-bottom: 1px solid rgba(104, 124, 104, .3); }
+    section:last-of-type { border-bottom: 0; }
+    a { color: #85591f; font-weight: 700; }
+    .brand { margin-bottom: 8px; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; }
   </style>
 </head>
-
-<body class="rails-default-error-page">
-  <!-- This file lives in public/500.html -->
-  <div class="dialog">
-    <div>
-      <h1>We're sorry, but something went wrong.</h1>
-    </div>
-    <p>If you are the application owner check the logs for more information.</p>
-  </div>
+<body>
+  <!-- Page statique servie par ErrorsController (public/500.html). Trois langues, sans dépendance au site. -->
+  <main>
+    <p class="brand">La Ferme d’Auwez</p>
+    <section lang="fr">
+      <p class="code">Erreur 500</p>
+      <h1>Un souci technique de notre côté</h1>
+      <p>La page n’a pas pu s’afficher. Réessayez dans quelques minutes. Si le problème continue, écrivez-nous à lafermedauwez@gmail.com.</p>
+      <p><a href="/">Retour à l’accueil</a></p>
+    </section>
+    <section lang="nl">
+      <p class="code">Fout 500</p>
+      <h1>Een technisch probleem bij ons</h1>
+      <p>De pagina kon niet worden geladen. Probeer het over een paar minuten opnieuw. Blijft het probleem bestaan, mail ons dan op lafermedauwez@gmail.com.</p>
+      <p><a href="/nl">Terug naar de homepage</a></p>
+    </section>
+    <section lang="en">
+      <p class="code">Error 500</p>
+      <h1>A technical problem on our side</h1>
+      <p>The page could not be displayed. Please try again in a few minutes. If the problem continues, email us at lafermedauwez@gmail.com.</p>
+      <p><a href="/en">Back to the homepage</a></p>
+    </section>
+  </main>
 </body>
 </html>

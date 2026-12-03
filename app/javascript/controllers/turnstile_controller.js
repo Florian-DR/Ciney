@@ -23,12 +23,14 @@ export default class extends Controller {
   waitForTurnstile(attempt = 0) {
     if (window.turnstile?.render) {
       const size = this.element.clientWidth < 300 ? "compact" : "flexible"
+      // Langue du widget = langue de la page (<html lang="fr-BE" | "nl" | "en">).
+      const language = (document.documentElement.lang || "fr").slice(0, 2)
       this.widgetId = window.turnstile.render(this.element, {
         sitekey: this.siteKeyValue,
         action: this.actionValue,
         theme: "light",
         size,
-        language: "fr",
+        language,
       })
       return
     }
