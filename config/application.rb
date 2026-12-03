@@ -18,6 +18,9 @@ module Ciney
     config.load_defaults 7.0
     config.i18n.default_locale = :en
 
+    # Page 404 personnalisée (ErrorsController#not_found) au lieu de public/404.html.
+    config.exceptions_app = routes
+
     # Configuration for the application, engines, and railties goes here.
     #
     # These settings can be overridden in specific environments using the files
