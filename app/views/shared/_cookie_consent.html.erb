@@ -7,15 +7,15 @@
   hidden
 >
   <div class="cookie-consent__content">
-    <h2 id="cookie-consent-title">Vos préférences de confidentialité</h2>
-    <p>Nous utilisons Google Analytics pour mesurer la fréquentation du site et les clics vers la réservation. Aucune donnée Analytics n’est envoyée sans votre accord.</p>
+    <h2 id="cookie-consent-title"><%= t("site.cookies.title") %></h2>
+    <p><%= t("site.cookies.intro") %></p>
     <details>
-      <summary>Politique de cookies</summary>
-      <p>Votre choix est conservé dans un cookie strictement nécessaire. Si vous acceptez les statistiques, Google Analytics peut déposer ses propres cookies. Vous pouvez modifier votre choix à tout moment via « Gérer les cookies » dans le pied de page.</p>
+      <summary><%= t("site.cookies.policy") %></summary>
+      <p><%= t("site.cookies.policy_text") %></p>
     </details>
   </div>
   <div class="cookie-consent__actions">
-    <button type="button" class="cookie-consent__button" data-action="analytics-consent#accept">Accepter les statistiques</button>
-    <button type="button" class="cookie-consent__button" data-action="analytics-consent#refuse">Refuser</button>
+    <button type="button" class="cookie-consent__button" data-action="analytics-consent#accept"><%= t("site.cookies.accept") %></button>
+    <button type="button" class="cookie-consent__button" data-action="analytics-consent#refuse"><%= t("site.cookies.refuse") %></button>
   </div>
 </section>

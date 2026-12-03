@@ -1,0 +1,349 @@
+<%# Accueil, version EN. Textes : Notion, fiche « Accueil ». Les avis clients restent en français (lang="fr"). %>
+<% content_for :title, "Cottages with indoor pool in Ciney, Belgium | Ferme d'Auwez" %>
+<% content_for :description, "Stay at the Ferme d'Auwez in Belgium's Condroz region: cottages for 4 to 25 guests with indoor and outdoor pools, sauna, garden and countryside views." %>
+<% content_for :social_image, "coucher-de-soleil-1920.webp" %>
+<% content_for :social_image_alt, "Panoramic sunset view from the Ferme d'Auwez" %>
+
+<%###### Carousel Section ######%>
+<div id="carousel-container" class="carousel slide carousel-fade" data-bs-ride="carousel slide fade" data-bs-touch="true">
+    <%= video_tag 'vue-gites-ciney.mp4', autoplay: :autoplay, loop: true, muted: :muted, playsinline: true, preload: 'metadata', data: { controller: "reduced-motion-video" }, style: "width: 100vw; height: auto" %>
+</div>
+
+<%###### Introduction Section ######%>
+<div class="soleil-container">
+    <div class="border-btm"></div>
+    <div class="soleil"></div>
+    <div class="border-btm"></div>
+</div>
+
+<div class="home-introduction">
+    <h1 class="heading-h2">Where nature and authenticity meet</h1>
+    <p>Welcome to the Ferme d'Auwez, an old farmhouse in the heart of Belgium's Condroz region, lovingly renovated to keep all its charm and character. It is a warm, peaceful place that feels a world away. Surrounded by green countryside, the farm is perfect for recharging, switching off from everyday life and enjoying a truly relaxing stay.
+    We offer three spacious cottages, with swimming pools and a shared sauna. Together they sleep up to 25 guests, ideal for family holidays, get-togethers with friends, seminars or private events. Our flexible capacity adapts to every group, in a unique setting that combines modern comfort with rural charm.</p>
+    <%= link_to "Discover our story", localized_path("about"), class: "button" %>
+</div>
+
+<%###### Gites Section ######%>
+<% gite_features = {
+    "Les Hirondelles" => "Big groups, good company and a crackling wood fire",
+    "L'Horizon" => "Panoramic terrace overlooking the Condroz",
+    "L'Arbre de Vie" => "Single-storey and accessible for guests with reduced mobility"
+} %>
+<% gite_cta_locations = {
+    "Les Hirondelles" => "accueil_gite_hirondelles",
+    "L'Horizon" => "accueil_gite_horizon",
+    "L'Arbre de Vie" => "accueil_gite_arbre_de_vie"
+} %>
+<section id="gites" class="home-gites" aria-labelledby="home-gites-title">
+    <div class="home-gites__heading">
+        <p class="home-gites__eyebrow">Three houses, three moods</p>
+        <h2 id="home-gites-title">Choose the cottage that suits you</h2>
+        <p>With family or friends, find the right place for your next moments together in the heart of the Condroz.</p>
+    </div>
+
+    <div class="home-gites__grid">
+        <% @home_gites.each do |gite| %>
+            <article class="home-gite-card">
+                <div class="home-gite-card__image">
+                    <%= responsive_attachment_tag(
+                        gite,
+                        :main_photo,
+                        alt: "Main photo of #{gite.name} cottage",
+                        variant: :medium,
+                        sizes: "(max-width: 768px) calc(100vw - 40px), 30vw",
+                        loading: "lazy",
+                        decoding: "async"
+                    ) if gite.main_photo %>
+                </div>
+
+                <div class="home-gite-card__content">
+                    <h3><%= gite.name %></h3>
+                    <div class="home-gite-card__facts" aria-label="Key facts">
+                        <span><i class="fa-solid fa-user-group" aria-hidden="true"></i><%= gite.capacity %> guests</span>
+                        <span><i class="fa-solid fa-bed" aria-hidden="true"></i><%= gite.rooms %> bedrooms</span>
+                    </div>
+                    <p class="home-gite-card__feature"><%= gite_features.fetch(gite.name) %></p>
+                    <%= link_to localized_gite_path(gite),
+                        class: "home-gite-card__link",
+                        data: {
+                            action: "click->analytics-consent#trackCta",
+                            analytics_consent_emplacement_param: gite_cta_locations.fetch(gite.name)
+                        } do %>
+                        Discover <%= gite.name %>
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    <% end %>
+                </div>
+            </article>
+        <% end %>
+    </div>
+</section>
+
+<%###### Domaine en exclusivité Section ######%>
+<section class="home-domain" aria-labelledby="home-domain-title">
+        <div class="home-domain__inner">
+            <div class="home-domain__media">
+                <%= image_tag(
+                    "domaine-moment-partage-1920.webp",
+                    srcset: {
+                        "domaine-moment-partage-960.webp" => "960w",
+                        "domaine-moment-partage-1920.webp" => "1920w"
+                    },
+                    sizes: "(max-width: 768px) calc(100vw - 40px), 58vw",
+                    alt: "Family and friends gathered in the garden of the Ferme d'Auwez",
+                    loading: "lazy",
+                    decoding: "async"
+                ) %>
+            </div>
+
+            <div class="home-domain__content">
+                <p class="home-domain__eyebrow">The whole farm to yourselves</p>
+                <h2 id="home-domain-title">The whole farm, just for you</h2>
+                <p class="home-domain__intro">Bring together your extended family, your cousins or your group of friends in a place reserved entirely for you.</p>
+
+                <div class="home-domain__facts" aria-label="Capacity of the farm">
+                    <span><strong>3</strong> cottages combined</span>
+                    <span><strong>25</strong> guests</span>
+                    <span><strong>10</strong> bedrooms</span>
+                </div>
+
+                <ul class="home-domain__benefits">
+                    <li><i class="fa-solid fa-water-ladder" aria-hidden="true"></i><span>Pools and sauna for your group only</span></li>
+                    <li><i class="fa-solid fa-people-roof" aria-hidden="true"></i><span>The Barn and mezzanine for your exclusive use</span></li>
+                    <li><i class="fa-solid fa-utensils" aria-hidden="true"></i><span>Kitchen designed for groups, with the option of bringing in a chef or caterer</span></li>
+                    <li><i class="fa-solid fa-tree" aria-hidden="true"></i><span>Garden and outdoor areas reserved for your group</span></li>
+                </ul>
+
+                <%= link_to localized_path("domain"),
+                    class: "button home-domain__link",
+                    data: {
+                        action: "click->analytics-consent#trackCta",
+                        analytics_consent_emplacement_param: "accueil_domaine_exclusivite"
+                    } do %>
+                    group accommodation for 25 guests
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                <% end %>
+            </div>
+        </div>
+</section>
+
+<%###### Séjours professionnels Section ######%>
+<section id="sejours-professionnels" class="home-professional" aria-labelledby="home-professional-title">
+    <div class="home-professional__inner">
+        <div class="home-professional__content">
+            <p class="home-professional__eyebrow">Work, connect, recharge</p>
+            <h2 id="home-professional-title">Business retreats &amp; wellbeing</h2>
+            <p class="home-professional__intro">Companies, associations, trainers and course organisers will find a green setting here, where working sessions naturally make room for conversation and breathing space.</p>
+
+            <div class="home-professional__capacity">
+                <i class="fa-solid fa-house-laptop" aria-hidden="true"></i>
+                <p><strong>Residential stays</strong><span>Up to 25 people in 10 bedrooms</span></p>
+            </div>
+
+            <ul class="home-professional__uses">
+                <li><i class="fa-solid fa-people-group" aria-hidden="true"></i><span>A multi-purpose room for meetings, training, workshops and wellbeing sessions</span></li>
+                <li><i class="fa-solid fa-calendar-day" aria-hidden="true"></i><span>The option of a day event without an overnight stay</span></li>
+                <li><i class="fa-solid fa-utensils" aria-hidden="true"></i><span>Help with catering and activities</span></li>
+            </ul>
+
+            <%= link_to localized_path("team_buildings"),
+                class: "button home-professional__link",
+                data: {
+                    action: "click->analytics-consent#trackCta",
+                    analytics_consent_emplacement_param: "accueil_sejours_professionnels"
+                } do %>
+                Discover business retreats
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            <% end %>
+        </div>
+
+        <div class="home-professional__media">
+            <%= image_tag(
+                "salle-polyvalente-reunion-1400.webp",
+                srcset: {
+                    "salle-polyvalente-reunion-640.webp" => "640w",
+                    "salle-polyvalente-reunion-1400.webp" => "1400w"
+                },
+                sizes: "(max-width: 768px) calc(100vw - 40px), 50vw",
+                alt: "The multi-purpose room at the Ferme d'Auwez set up for a meeting",
+                loading: "lazy",
+                decoding: "async"
+            ) %>
+            <p class="home-professional__media-note">Meetings · Training · Workshops · Wellbeing</p>
+        </div>
+    </div>
+</section>
+
+<%###### Les plus du domaine Section ######%>
+<section id="plus-du-domaine" class="home-amenities" aria-labelledby="home-amenities-title">
+    <div class="home-amenities__heading">
+        <p class="home-amenities__eyebrow">Simply take your time</p>
+        <h2 id="home-amenities-title">The best of the farm</h2>
+        <p>After a walk, a day's work or simply because you can, unwind at the Ferme d'Auwez.</p>
+    </div>
+
+    <div class="home-amenities__showcase">
+        <article class="home-amenity-card home-amenity-card--indoor">
+            <%= image_tag(
+                "piscine-interieure-sauna-ferme-auwez.webp",
+                srcset: {
+                    "piscine-interieure-sauna-ferme-auwez-960.webp" => "960w",
+                    "piscine-interieure-sauna-ferme-auwez.webp" => "2048w"
+                },
+                sizes: "(max-width: 768px) calc(100vw - 40px), 58vw",
+                alt: "Indoor pool at the Ferme d'Auwez",
+                loading: "lazy",
+                decoding: "async"
+            ) %>
+            <div class="home-amenity-card__caption home-amenity-card__caption--double">
+                <div>
+                    <i class="fa-solid fa-water-ladder" aria-hidden="true"></i>
+                    <h3>Indoor pool</h3>
+                    <p>Open all year round</p>
+                </div>
+                <div>
+                    <i class="fa-solid fa-temperature-high" aria-hidden="true"></i>
+                    <h3>Sauna</h3>
+                    <p>Gentle heat to slow down</p>
+                </div>
+            </div>
+        </article>
+
+        <article class="home-amenity-card home-amenity-card--outdoor">
+            <%= image_tag(
+                "piscine-exterieure-ferme-auwez-1920.webp",
+                srcset: {
+                    "piscine-exterieure-ferme-auwez-960.webp" => "960w",
+                    "piscine-exterieure-ferme-auwez-1920.webp" => "1920w"
+                },
+                sizes: "(max-width: 768px) calc(100vw - 40px), 36vw",
+                alt: "Outdoor pool overlooking the Condroz countryside",
+                loading: "lazy",
+                decoding: "async"
+            ) %>
+            <div class="home-amenity-card__caption">
+                <i class="fa-solid fa-person-swimming" aria-hidden="true"></i>
+                <h3>Outdoor pool</h3>
+                <p>A breath of fresh air overlooking the countryside</p>
+            </div>
+        </article>
+    </div>
+
+    <div class="home-amenities__shared">
+        <i class="fa-solid fa-people-group" aria-hidden="true"></i>
+        <p><strong>Shared facilities.</strong> When the cottages are rented separately, the pools and sauna are shared between the guests of all three cottages.</p>
+    </div>
+
+    <ul class="home-amenities__secondary" aria-label="More of what the farm offers">
+        <li><i class="fa-solid fa-seedling" aria-hidden="true"></i>Large garden</li>
+        <li><i class="fa-solid fa-people-roof" aria-hidden="true"></i>Welcoming Barn</li>
+        <li><i class="fa-solid fa-square-parking" aria-hidden="true"></i>On-site parking</li>
+        <li><i class="fa-solid fa-charging-station" aria-hidden="true"></i>EV charging points</li>
+        <li><i class="fa-solid fa-tree" aria-hidden="true"></i>Condroz countryside</li>
+    </ul>
+</section>
+
+<%###### Activités dans la région Section ######%>
+<section id="activites-region" class="home-activities" aria-labelledby="home-activities-title">
+    <%= image_tag(
+        "condroz-sentier-coucher-1920.webp",
+        srcset: {
+            "condroz-sentier-coucher-960.webp" => "960w",
+            "condroz-sentier-coucher-1920.webp" => "1920w"
+        },
+        sizes: "100vw",
+        alt: "Path through a Condroz meadow at sunset",
+        class: "home-activities__image",
+        loading: "lazy",
+        decoding: "async"
+    ) %>
+    <div class="home-activities__overlay" aria-hidden="true"></div>
+
+    <div class="home-activities__inner">
+        <div class="home-activities__content">
+            <p class="home-activities__eyebrow">The Condroz on your doorstep</p>
+            <h2 id="home-activities-title">Explore the area</h2>
+            <p>Head out on foot or by bike along rolling country lanes, then let the villages, heritage and local flavours surprise you.</p>
+
+            <ul class="home-activities__themes" aria-label="Overview of things to do in the area">
+                <li><i class="fa-solid fa-person-hiking" aria-hidden="true"></i>Walks and fresh air</li>
+                <li><i class="fa-solid fa-bicycle" aria-hidden="true"></i>Cycling routes</li>
+                <li><i class="fa-solid fa-landmark" aria-hidden="true"></i>Cultural visits</li>
+                <li><i class="fa-solid fa-wheat-awn" aria-hidden="true"></i>Food and drink</li>
+            </ul>
+
+            <%= link_to localized_path("activities"),
+                class: "button home-activities__link",
+                data: {
+                    action: "click->analytics-consent#trackCta",
+                    analytics_consent_emplacement_param: "accueil_activites"
+                } do %>
+                Discover things to do nearby
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            <% end %>
+        </div>
+    </div>
+</section>
+
+<%###### Témoignages Section ######%>
+<section id="temoignages" class="home-testimonials" aria-labelledby="home-testimonials-title">
+    <div class="home-testimonials__heading">
+        <p class="home-testimonials__eyebrow">Shared memories</p>
+        <h2 id="home-testimonials-title">They stayed with us</h2>
+        <p>A few words from guests who took the time to experience the Ferme d'Auwez.</p>
+    </div>
+
+    <div class="home-testimonials__grid">
+        <article class="home-testimonial">
+            <i class="fa-solid fa-quote-left" aria-hidden="true"></i>
+            <blockquote lang="fr">
+                <p>Endroit exceptionnel, avec des hôtes d’exception ! On s’y sent comme à la maison ! De chouettes balades à faire, des petites villes ou villages à proximité à visiter, ou juste profiter du cadre ! C’est tout simplement formidable !</p>
+            </blockquote>
+            <div class="home-testimonial__stars" role="img" aria-label="Rating: 5 out of 5">
+                <% 5.times do %>
+                    <%= image_tag "star.png", alt: "", width: 47, height: 47, loading: "lazy", decoding: "async" %>
+                <% end %>
+            </div>
+            <p class="home-testimonial__author">Charles dW.</p>
+        </article>
+
+        <article class="home-testimonial">
+            <i class="fa-solid fa-quote-left" aria-hidden="true"></i>
+            <blockquote lang="fr">
+                <p>Un endroit sublime et chaleureux ! Des chambres parfaites pour se reposer et profiter du calme de la campagne. Une vue sublime sur le terroir du coin ! À recommander, sans hésitation !</p>
+            </blockquote>
+            <div class="home-testimonial__stars" role="img" aria-label="Rating: 5 out of 5">
+                <% 5.times do %>
+                    <%= image_tag "star.png", alt: "", width: 47, height: 47, loading: "lazy", decoding: "async" %>
+                <% end %>
+            </div>
+            <p class="home-testimonial__author">Christophe G.</p>
+        </article>
+    </div>
+</section>
+
+<%###### Final Call to Action ######%>
+<section class="home-final-cta" aria-labelledby="home-final-cta-title">
+    <div class="home-final-cta__content">
+        <p class="home-final-cta__eyebrow">Your stay starts here</p>
+        <h2 id="home-final-cta-title">Ready to gather at the Ferme d'Auwez?</h2>
+        <p>Choose your dates or write to us to plan a stay that suits you.</p>
+        <div class="home-final-cta__actions">
+            <%= link_to "Check availability",
+                lighthouse_url,
+                target: "_blank",
+                rel: "noopener",
+                class: "button home-final-cta__booking",
+                data: {
+                    action: "click->analytics-consent#trackReservation",
+                    analytics_consent_emplacement_param: "accueil_cta_final"
+                } %>
+            <%= link_to "Contact us",
+                localized_path("contact"),
+                class: "home-final-cta__contact",
+                data: {
+                    action: "click->analytics-consent#trackCta",
+                    analytics_consent_emplacement_param: "accueil_contact_final"
+                } %>
+        </div>
+    </div>
+</section>

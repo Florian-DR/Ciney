@@ -1,6 +1,16 @@
 Rails.application.routes.draw do
   devise_for :users
   root to: "pages#home"
+
+  # Versions NL et EN. Ajouter ici chaque page traduite, avec son slug traduit
+  # (voir LocaleHelper::PAGE_PATHS et la base Notion).
+  scope "nl", defaults: { locale: "nl" }, as: "nl" do
+    get "/", to: "pages#home", as: :root
+  end
+
+  scope "en", defaults: { locale: "en" }, as: "en" do
+    get "/", to: "pages#home", as: :root
+  end
   get "/domi", to: "pages#admin", as: "admin"
 
   get "/about", to: "pages#about"

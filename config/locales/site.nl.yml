@@ -1,0 +1,35 @@
+# Textes communs à toutes les pages, version NL. Source : Notion, fiche « Éléments communs ».
+nl:
+  site:
+    social_image_alt: "Uitzicht op het platteland vanaf de Ferme d'Auwez in Ciney"
+    nav:
+      logo_alt: "Logo van de Ferme d'Auwez"
+      home: "Home"
+      our_gites: "Onze gîtes"
+      domain: "De hele hoeve"
+      team_buildings: "Zakelijke verblijven"
+      activities: "Activiteiten"
+      book: "Reserveren"
+      language: "Kies je taal"
+    footer:
+      home_aria: "Home — Ferme d'Auwez"
+      intro: "Een authentiek verblijf midden in de natuur, vol charme, comfort en gedeelde momenten."
+      address_html: "Route d'Auwez 1<br>5590 Ciney, België"
+      socials_aria: "Sociale media"
+      facebook_aria: "Ferme d'Auwez op Facebook"
+      instagram_aria: "Ferme d'Auwez op Instagram"
+      discover: "Ontdekken"
+      activities: "Activiteiten in de buurt"
+      information: "Informatie"
+      about: "Over ons"
+      contact: "Contact en bereikbaarheid"
+      legal: "Juridische informatie"
+      manage_cookies: "Cookies beheren"
+      location: "Ciney, België"
+    cookies:
+      title: "Je privacyvoorkeuren"
+      intro: "We gebruiken Google Analytics om het bezoek aan de site en de klikken naar de reservatiepagina te meten. Zonder jouw toestemming worden geen Analytics-gegevens verzonden."
+      policy: "Cookiebeleid"
+      policy_text: "Je keuze wordt bewaard in een strikt noodzakelijke cookie. Als je de statistieken aanvaardt, kan Google Analytics eigen cookies plaatsen. Je kunt je keuze altijd wijzigen via ‘Cookies beheren’ onderaan de pagina."
+      accept: "Statistieken aanvaarden"
+      refuse: "Weigeren"

@@ -16,7 +16,11 @@ module Ciney
 
     # Initialize configuration defaults for originally generated Rails version.
     config.load_defaults 7.0
-    config.i18n.default_locale = :en
+    # Site en trois langues : FR (par défaut, à la racine), NL sous /nl, EN sous /en.
+    # Les textes manquants retombent sur l'anglais, comme avant (messages Rails et gems).
+    config.i18n.available_locales = %i[fr nl en]
+    config.i18n.default_locale = :fr
+    config.i18n.fallbacks = [:en]
 
     # Page 404 personnalisée (ErrorsController#not_found) au lieu de public/404.html.
     config.exceptions_app = routes
