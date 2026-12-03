@@ -21,7 +21,7 @@ xml.urlset "xmlns" => "http://www.sitemaps.org/schemas/sitemap/0.9",
   end
 
   @sitemap_gites.each do |gite|
-    alternates = LocaleHelper::GITE_PATH_PREFIXES.transform_values { |prefix| "#{prefix}/#{gite.to_param}" }
+    alternates = LocaleHelper.gite_alternates(gite)
     alternates.each_value { |path| add_url.call(path, alternates, gite.updated_at.iso8601) }
   end
 end

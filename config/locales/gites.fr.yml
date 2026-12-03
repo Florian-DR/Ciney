@@ -1,0 +1,36 @@
+# Blocs communs aux pages gîtes. Mêmes clés dans gites.nl.yml et gites.en.yml.
+# Source : Notion, fiche « Les Hirondelles » (blocs communs aux 4 pages gîtes).
+fr:
+  gites:
+    stats:
+      aria: "Caractéristiques principales du gîte"
+      guests: "personnes accueillies"
+      bedrooms: "chambres"
+      shared_pools: "piscines & sauna partagés"
+    spaces:
+      kicker: "Tout le confort pour votre séjour"
+      title: "Espaces et équipements"
+    extras:
+      kicker: "Au-delà de votre gîte"
+      title: "Les + du domaine"
+      subtitle: "Espaces partagés entre les trois gîtes"
+      indoor_pool: "Piscine intérieure & sauna – Chaque jour, un créneau de 2 heures rien que pour votre gîte, à réserver sur place. Le reste du temps, l’espace est partagé."
+      outdoor_pool: "Piscine extérieure en été – Un bassin clôturé, idéal pour se rafraîchir"
+      garden: "Grand jardin et nature environnante – Parfait pour se relaxer ou jouer en plein air"
+      bikes: "Abri à vélos sécurisé & kit de nettoyage vélo – Idéal pour les amateurs de cyclisme"
+    practical:
+      kicker: "Préparer votre séjour"
+      title: "Informations pratiques"
+      subtitle: "Tout ce qu’il faut savoir avant votre arrivée"
+      capacity_label: "Capacité :"
+      capacity_value: "jusqu'à %{capacity} personnes"
+      min_stay_label: "Séjour minimum :"
+      min_stay_value: "2 nuits"
+      arrival_label: "%{label} :"
+      arrival: "Arrivée : entre 16h et 19h"
+      departure: "Départ : le dimanche avant 16h et en semaine avant 10h30"
+      linen_label: "Linge de maison fourni :"
+      linen_value: "draps et serviettes inclus"
+    booking:
+      kicker: "Votre séjour à la Ferme d’Auwez"
+      button: "Réserver %{name}"

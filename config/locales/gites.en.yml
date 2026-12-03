@@ -1,0 +1,35 @@
+# Blocs communs aux pages gîtes, version EN. Source : Notion, fiche « Les Hirondelles ».
+en:
+  gites:
+    stats:
+      aria: "Key features of the cottage"
+      guests: "guests"
+      bedrooms: "bedrooms"
+      shared_pools: "shared pools & sauna"
+    spaces:
+      kicker: "Everything you need for your stay"
+      title: "Spaces and facilities"
+    extras:
+      kicker: "Beyond your cottage"
+      title: "The best of the farm"
+      subtitle: "Shared by all three cottages"
+      indoor_pool: "Indoor pool & sauna: every day, a 2-hour slot just for your cottage, booked on site. The rest of the time, the space is shared."
+      outdoor_pool: "Outdoor pool in summer: a fenced pool, perfect for cooling off"
+      garden: "Large garden and countryside all around: for relaxing or playing outdoors"
+      bikes: "Secure bike shed & bike cleaning kit: ideal for cyclists"
+    practical:
+      kicker: "Planning your stay"
+      title: "Practical information"
+      subtitle: "Everything you need to know before you arrive"
+      capacity_label: "Sleeps:"
+      capacity_value: "up to %{capacity}"
+      min_stay_label: "Minimum stay:"
+      min_stay_value: "2 nights"
+      arrival_label: "%{label}:"
+      arrival: "Arrival: between 4 pm and 7 pm"
+      departure: "Departure: before 4 pm on Sundays, before 10.30 am on weekdays"
+      linen_label: "Bed linen and towels:"
+      linen_value: "included"
+    booking:
+      kicker: "Your stay at the Ferme d'Auwez"
+      button: "Book %{name}"

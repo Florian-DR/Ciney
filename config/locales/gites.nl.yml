@@ -1,0 +1,35 @@
+# Blocs communs aux pages gîtes, version NL. Source : Notion, fiche « Les Hirondelles ».
+nl:
+  gites:
+    stats:
+      aria: "Belangrijkste kenmerken van de gîte"
+      guests: "gasten"
+      bedrooms: "slaapkamers"
+      shared_pools: "gedeelde zwembaden & sauna"
+    spaces:
+      kicker: "Alle comfort voor je verblijf"
+      title: "Ruimtes en voorzieningen"
+    extras:
+      kicker: "Meer dan je gîte"
+      title: "Het beste van de hoeve"
+      subtitle: "Gedeeld door de drie gîtes"
+      indoor_pool: "Binnenzwembad & sauna: elke dag een tijdslot van 2 uur enkel voor jullie gîte, ter plaatse te reserveren. De rest van de tijd is de ruimte gedeeld."
+      outdoor_pool: "Buitenzwembad in de zomer: een omheind zwembad om heerlijk af te koelen"
+      garden: "Grote tuin en natuur rondom: om te relaxen of buiten te spelen"
+      bikes: "Beveiligde fietsenstalling & fietspoetskit: ideaal voor fietsliefhebbers"
+    practical:
+      kicker: "Je verblijf voorbereiden"
+      title: "Praktische info"
+      subtitle: "Alles wat je moet weten voor je aankomt"
+      capacity_label: "Capaciteit:"
+      capacity_value: "tot %{capacity} personen"
+      min_stay_label: "Minimumverblijf:"
+      min_stay_value: "2 nachten"
+      arrival_label: "%{label}:"
+      arrival: "Aankomst: tussen 16 en 19 uur"
+      departure: "Vertrek: op zondag voor 16 uur, op weekdagen voor 10.30 uur"
+      linen_label: "Bedlinnen en handdoeken:"
+      linen_value: "inbegrepen"
+    booking:
+      kicker: "Je verblijf op de Ferme d'Auwez"
+      button: "%{name} reserveren"

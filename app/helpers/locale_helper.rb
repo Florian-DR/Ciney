@@ -28,9 +28,10 @@ module LocaleHelper
     "domain" => { "fr" => "/gites/toute-la-ferme" }, # nl: /nl/gites/de-hele-hoeve, en: /en/cottages/whole-farm
   }.freeze
 
-  # Préfixe des pages gîtes. À compléter quand elles seront traduites :
-  # "nl" => "/nl/gites", "en" => "/en/cottages".
-  GITE_PATH_PREFIXES = { "fr" => "/gites" }.freeze
+  # Pages gîtes : préfixe par langue, et gîtes déjà traduits (slug = Gite#to_param).
+  # « toute-la-ferme » (Domaine en exclusivité) aura ses propres slugs traduits.
+  GITE_PATH_PREFIXES = { "fr" => "/gites", "nl" => "/nl/gites", "en" => "/en/cottages" }.freeze
+  TRANSLATED_GITES = %w[leshirondelles lhorizon larbredevie legrandhorizon].freeze
 
   def current_locale
     I18n.locale.to_s
@@ -43,8 +44,14 @@ module LocaleHelper
   end
 
   def localized_gite_path(gite)
-    prefix = GITE_PATH_PREFIXES[current_locale] || GITE_PATH_PREFIXES.fetch("fr")
-    "#{prefix}/#{gite.to_param}"
+    LocaleHelper.gite_alternates(gite).fetch(current_locale) { LocaleHelper.gite_alternates(gite).fetch("fr") }
+  end
+
+  # { "fr" => "/gites/lhorizon", "nl" => "/nl/gites/lhorizon", … } ; FR seul si pas encore traduit.
+  def self.gite_alternates(gite)
+    slug = gite.to_param
+    locales = TRANSLATED_GITES.include?(slug) ? SITE_LOCALES : %w[fr]
+    locales.to_h { |locale| [locale, "#{GITE_PATH_PREFIXES.fetch(locale)}/#{slug}"] }
   end
 
   def lighthouse_url(room: nil)
@@ -59,7 +66,7 @@ module LocaleHelper
       if controller_name == "pages" && PAGE_PATHS.key?(action_name)
         PAGE_PATHS[action_name]
       elsif controller_name == "gites" && action_name == "show" && @gite
-        GITE_PATH_PREFIXES.transform_values { |prefix| "#{prefix}/#{@gite.to_param}" }
+        LocaleHelper.gite_alternates(@gite)
       else
         {}
       end

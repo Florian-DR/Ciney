@@ -4,12 +4,17 @@ Rails.application.routes.draw do
 
   # Versions NL et EN. Ajouter ici chaque page traduite, avec son slug traduit
   # (voir LocaleHelper::PAGE_PATHS et la base Notion).
+  # Gîtes traduits : même liste que LocaleHelper::TRANSLATED_GITES.
+  translated_gites = /leshirondelles|lhorizon|larbredevie|legrandhorizon/
+
   scope "nl", defaults: { locale: "nl" }, as: "nl" do
     get "/", to: "pages#home", as: :root
+    get "gites/:name", to: "gites#show", as: :gite, constraints: { name: translated_gites }
   end
 
   scope "en", defaults: { locale: "en" }, as: "en" do
     get "/", to: "pages#home", as: :root
+    get "cottages/:name", to: "gites#show", as: :gite, constraints: { name: translated_gites }
   end
   get "/domi", to: "pages#admin", as: "admin"
 

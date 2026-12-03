@@ -3,7 +3,7 @@
         <%= responsive_attachment_tag(
             gite,
             :main_photo,
-            alt: Photo.get_alt(gite.main_photo),
+            alt: gallery_alt(Photo.get_alt(gite.main_photo)),
             variant: :medium,
             sizes: "(max-width: 768px) 100vw, 50vw",
             loading: "lazy",
@@ -20,7 +20,7 @@
             <%= responsive_attachment_tag(
                 photo,
                 :image,
-                alt: photo.get_alt,
+                alt: gallery_alt(photo.get_alt),
                 variant: :small,
                 variants: %i[small medium],
                 sizes: "(max-width: 768px) 55vw, 10vw",

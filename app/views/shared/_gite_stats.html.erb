@@ -1,12 +1,12 @@
-<section class="gite-stats" aria-label="Caractéristiques principales du gîte">
+<section class="gite-stats" aria-label="<%= t("gites.stats.aria") %>">
   <div class="gite-page-contain gite-stats__grid">
     <div class="gite-stats__item">
       <strong><%= gite.capacity %></strong>
-      <span>personnes accueillies</span>
+      <span><%= t("gites.stats.guests") %></span>
     </div>
     <div class="gite-stats__item">
       <strong><%= gite.rooms %></strong>
-      <span>chambres</span>
+      <span><%= t("gites.stats.bedrooms") %></span>
     </div>
     <div class="gite-stats__item">
       <i class="<%= feature_icon %>" aria-hidden="true"></i>
@@ -14,7 +14,7 @@
     </div>
     <div class="gite-stats__item">
       <i class="fa-solid fa-water-ladder" aria-hidden="true"></i>
-      <span>piscines &amp; sauna partagés</span>
+      <span><%= t("gites.stats.shared_pools") %></span>
     </div>
   </div>
 </section>
