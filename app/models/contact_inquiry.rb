@@ -12,35 +12,35 @@ class ContactInquiry
   attribute :website, :string
 
   validates :name, :first_name, :email, :telephone, :message,
-            presence: { message: "Ce champ est obligatoire." }
+            presence: { message: :field_required }
   validates :name, :first_name,
             length: {
               maximum: 120,
-              message: "Utilisez 120 caractères maximum.",
+              message: :max_120,
             },
             allow_blank: true
   validates :email,
             length: {
               maximum: 254,
-              message: "Utilisez 254 caractères maximum.",
+              message: :max_254,
             },
             format: {
               with: URI::MailTo::EMAIL_REGEXP,
-              message: "Saisissez une adresse e-mail valide.",
+              message: :email_invalid,
             },
             allow_blank: true
   validates :telephone,
             length: {
               maximum: 40,
-              message: "Utilisez 40 caractères maximum.",
+              message: :max_40,
             },
             allow_blank: true
   validates :message,
             length: {
               minimum: 10,
-              too_short: "Donnez-nous un peu plus de détails (10 caractères minimum).",
+              too_short: :message_too_short,
               maximum: 3_000,
-              too_long: "Votre message ne peut pas dépasser 3 000 caractères.",
+              too_long: :message_too_long,
             },
             allow_blank: true
 

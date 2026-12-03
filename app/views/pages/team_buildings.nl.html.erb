@@ -1,0 +1,320 @@
+<%# Séjours professionnels, version NL. Textes : Notion, fiche « Séjours professionnels ». NL : « u ». %>
+<% content_for :title, "Teambuilding & seminarie in de Ardennen | Ferme d'Auwez" %>
+<% content_for :description, "Seminarie, teambuilding of heidag op de Ferme d'Auwez bij Ciney: polyvalente zaal tot 30 personen en overnachting tot 25 personen in 10 kamers." %>
+<% content_for :social_image, "entreprises-hero-1920.webp" %>
+<% content_for :social_image_alt, "Luchtbeeld van de Ferme d'Auwez en het landschap van de Condroz" %>
+
+<main class="team-building-page">
+  <%###### Hero Team Building Section ######%>
+  <header class="team-building-hero">
+    <picture>
+      <source media="(max-width: 768px)" srcset="<%= asset_path("entreprises-hero-640.webp") %>">
+      <%= image_tag "entreprises-hero-1920.webp",
+          alt: "Luchtbeeld van de Ferme d'Auwez midden in het landschap van de Condroz",
+          srcset: { "entreprises-hero-960.webp" => "960w", "entreprises-hero-1920.webp" => "1920w" },
+          sizes: "100vw",
+          width: 1920,
+          height: 1080,
+          fetchpriority: "high",
+          decoding: "async" %>
+    </picture>
+    <div class="team-building-hero__shade"></div>
+    <div class="team-building-hero__content contain">
+      <p class="team-building-eyebrow">Samenkomen, delen, ademhalen</p>
+      <h1>Seminaries, teambuilding en retreats bij Ciney</h1>
+      <p>Een plek op mensenmaat aan de rand van de Ardennen, gemaakt voor bedrijven, verenigingen, trainers en organisatoren van workshops en retreats.</p>
+      <a href="#demande" class="team-building-hero__link">
+        Ik start mijn project <i class="fa-solid fa-arrow-down"></i>
+      </a>
+    </div>
+  </header>
+
+  <div class="team-building-capacities">
+    <div class="contain">
+      <div class="team-building-stats" aria-label="Capaciteit van het domein">
+        <div><strong>30</strong><span>personen in de polyvalente zaal</span></div>
+        <div><strong>25</strong><span>overnachtende gasten</span></div>
+        <div><strong>10</strong><span>kamers in 3 gîtes</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="team-building-section team-building-audiences">
+    <div class="contain">
+      <div class="team-building-heading">
+        <p class="team-building-kicker">Twee manieren om samen te komen</p>
+        <h2>Een plek voor uw projecten</h2>
+      </div>
+      <div class="team-building-experience__grid">
+        <article>
+          <span class="team-building-card-mark"><i class="fa-solid fa-people-group" aria-hidden="true"></i><span>01 / Samenbrengen</span></span>
+          <h3>Bedrijven &amp; verenigingen</h3>
+          <p>Seminaries, teambuilding, opleidingen of heidagen: geef uw team een omgeving die anders is dan het kantoor, ideaal om samen na te denken en de banden aan te halen.</p>
+        </article>
+        <article>
+          <span class="team-building-card-mark"><i class="fa-solid fa-seedling" aria-hidden="true"></i><span>02 / Tot rust komen</span></span>
+          <h3>Trainers &amp; organisatoren van retreats</h3>
+          <p>Yoga, meditatie, persoonlijke ontwikkeling of een andere meerdaagse retreat: vind een plek die uw deelnemers de ruimte en de rust geeft om echt bij zichzelf te komen.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="team-building-section-separator-wrap contain">
+    <div class="team-building-section-separator" aria-hidden="true">
+      <span></span>
+      <i class="fa-solid fa-leaf"></i>
+      <span></span>
+    </div>
+  </div>
+
+  <section class="team-building-intro contain">
+    <div class="team-building-intro__copy">
+      <p class="team-building-kicker">De sfeer van de plek</p>
+      <h2>Tussen linde en sterren</h2>
+      <p>Een andere omgeving helpt vaak om afstand te nemen, nieuwe ideeën te laten ontstaan en de banden te versterken.</p>
+      <p>Hier loopt een vergadering soms door in de schaduw van de eeuwenoude linde, krijgt een werksessie nieuwe adem in openlucht en eindigt de avond onder een sterrenhemel zonder lichtvervuiling. Het is die sfeer, meer nog dan de ruimtes zelf, die het verschil maakt.</p>
+    </div>
+    <figure class="team-building-nature">
+      <%= image_tag "tilleul-hiver-1200.webp", alt: "Eeuwenoude linde vol rijp in de winter",
+          srcset: { "tilleul-hiver-640.webp" => "640w", "tilleul-hiver-1200.webp" => "1200w" },
+          sizes: "(max-width: 768px) 100vw, 42vw", width: 1200, height: 1500, loading: "lazy", decoding: "async" %>
+      <figcaption>De tijd nemen.<br>Terug naar de essentie.</figcaption>
+    </figure>
+  </section>
+
+  <section class="team-building-section team-building-spaces">
+    <div class="contain">
+      <div class="team-building-heading">
+        <div><p class="team-building-kicker">Van werk naar gedeelde momenten</p>
+        <h2>Ruimtes die zich aanpassen aan uw noden</h2></div>
+        <p>De lichte, flexibele polyvalente zaal past zich aan uw project aan: vergaderingen, opleidingen, creatieve workshops, yogasessies of wellnessactiviteiten. Er is plaats voor werkmomenten én voor ontspanning.</p>
+      </div>
+      <div class="team-building-room-details" aria-label="Uitrusting van de polyvalente zaal">
+        <div><strong>77 <small>m²</small></strong><span>voor al uw ideeën</span></div>
+        <p><i class="fa-solid fa-display" aria-hidden="true"></i> Groot scherm &amp; videoconferentie</p>
+        <p><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Flipchart</p>
+        <p><i class="fa-solid fa-people-group" aria-hidden="true"></i> Tot 30 personen</p>
+      </div>
+      <div class="team-building-room-gallery" role="region" aria-label="Foto's van de polyvalente zaal" tabindex="0">
+        <%= image_tag "salle-polyvalente-ensemble-1400.webp",
+            alt: "Polyvalente zaal in U-opstelling voor een teamvergadering",
+            srcset: { "salle-polyvalente-ensemble-640.webp" => "640w", "salle-polyvalente-ensemble-1400.webp" => "1400w" },
+            sizes: "(max-width: 640px) 100vw, 50vw",
+            width: 1400, height: 1050, loading: "lazy", decoding: "async" %>
+        <%= image_tag "salle-polyvalente-reunion-1400.webp",
+            alt: "Polyvalente zaal rond een grote vergadertafel",
+            srcset: { "salle-polyvalente-reunion-640.webp" => "640w", "salle-polyvalente-reunion-1400.webp" => "1400w" },
+            sizes: "(max-width: 640px) 100vw, 50vw",
+            width: 1400, height: 1050, loading: "lazy", decoding: "async" %>
+      </div>
+      <div class="team-building-shared-space">
+        <div class="team-building-shared-space__content">
+          <article class="team-building-shared-space__copy">
+            <span class="team-building-card-mark"><i class="fa-solid fa-fire" aria-hidden="true"></i><span>De Schuur</span></span>
+            <h3>Laat de gesprekken doorlopen</h3>
+            <p>In het hart van het domein brengt de Schuur gezelligheid in uw verblijf. Na een werksessie of een activiteit komt iedereen hier samen voor een maaltijd, een koffie of een gesprek dat nog even doorloopt.</p>
+            <p>De grote tafel, de open haard en de imposante Ardense houtkachel zorgen voor een warme sfeer waarin gesprekken vanzelf dieper gaan.</p>
+          </article>
+          <aside class="team-building-break">
+            <span class="team-building-break__icon"><i class="fa-solid fa-table-tennis-paddle-ball" aria-hidden="true"></i></span>
+            <div>
+              <p class="team-building-kicker">De mezzanine</p>
+              <h3>Even op adem komen tussen twee sessies</h3>
+              <p>Voor de pauzes is er de mezzanine, een gezellige ruimte met biljart en pingpong, waar de groep elkaar ook buiten de werk- of oefenmomenten vindt.</p>
+            </div>
+          </aside>
+        </div>
+        <%= image_tag "grange-convivialite-960.webp",
+            alt: "De grote tafel en de open haard van de Schuur, klaar voor een gezellig moment",
+            srcset: { "grange-convivialite-640.webp" => "640w", "grange-convivialite-960.webp" => "960w" },
+            sizes: "(max-width: 900px) 100vw, 42vw",
+            width: 960, height: 1280, loading: "lazy", decoding: "async" %>
+      </div>
+    </div>
+  </section>
+
+  <figure class="team-building-landscape">
+    <%= image_tag "tilleul-vue-coucher-1920.webp", alt: "Eeuwenoude linde en het landschap van de Condroz bij zonsondergang",
+        srcset: { "tilleul-vue-coucher-960.webp" => "960w", "tilleul-vue-coucher-1920.webp" => "1920w" },
+        sizes: "100vw", width: 1920, height: 1440, loading: "lazy", decoding: "async" %>
+    <figcaption><span>La Ferme d'Auwez · Ciney</span>Een andere omgeving.<br>Een nieuwe impuls.</figcaption>
+  </figure>
+
+  <section class="team-building-section team-building-turnkey">
+    <div class="contain">
+      <div class="team-building-turnkey__icon"><i class="fa-solid fa-handshake-angle" aria-hidden="true"></i></div>
+      <h2>Begeleiding van het eerste gesprek tot uw aankomst</h2>
+      <p>Elk project is anders. We helpen u bij de voorbereiding van uw verblijf en denken graag mee over een programma op maat: activiteiten, sprekers of begeleiders, een privékok, een traiteur of uitstappen in de streek. Ons doel: dat u zich kunt concentreren op uw project en er ten volle van kunt genieten.</p>
+      <a href="#demande" class="button team-building-turnkey__link">
+        Ik start mijn project <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+      </a>
+    </div>
+  </section>
+
+  <section class="team-building-section team-building-stay contain">
+    <div class="team-building-stay__header">
+      <p class="team-building-kicker">Uw eigen domein, zolang uw verblijf duurt</p>
+      <h2>Een privédomein voor 25 personen</h2>
+      <%= image_tag "cour-ambiance-1400.webp", class: "team-building-stay__photo", alt: "Binnenkoer van de Ferme d'Auwez, ingericht om een groep te ontvangen",
+          srcset: { "cour-ambiance-640.webp" => "640w", "cour-ambiance-1400.webp" => "1400w" },
+          sizes: "(max-width: 768px) 100vw, 36vw", width: 1400, height: 1050, loading: "lazy", decoding: "async" %>
+    </div>
+    <div class="team-building-stay__content">
+      <p>Voor verblijven met overnachting is het hele domein exclusief voor uw groep: de drie gîtes bieden plaats aan 25 personen in 10 kamers. Een plek waar werk, teamgeest en welzijn vanzelf in evenwicht komen.</p>
+      <ul class="team-building-amenities">
+        <li><i class="fa-solid fa-spa" aria-hidden="true"></i><span>Polyvalente zaal van 77 m², tot 30 personen</span></li>
+        <li><i class="fa-solid fa-display" aria-hidden="true"></i><span>Groot scherm, videoconferentie en flipchart</span></li>
+        <li><i class="fa-solid fa-fire" aria-hidden="true"></i><span>De Schuur, 225 m², voor 25 tot 100 personen</span></li>
+        <li><i class="fa-solid fa-table-tennis-paddle-ball" aria-hidden="true"></i><span>Ontspanningsmezzanine: biljart en pingpong</span></li>
+        <li><i class="fa-solid fa-tree" aria-hidden="true"></i><span>Buitenruimtes midden in de natuur</span></li>
+        <li><i class="fa-solid fa-utensils" aria-hidden="true"></i><span>Semiprofessionele keuken, kok of traiteur welkom</span></li>
+        <li><i class="fa-solid fa-water-ladder" aria-hidden="true"></i><span>Binnen- en buitenzwembad, infraroodsauna</span></li>
+        <li><i class="fa-solid fa-charging-station" aria-hidden="true"></i><span>Privéparking met laadpalen</span></li>
+      </ul>
+      <p class="team-building-room__aside">Hebt u maar één dag? Ook dat kan: de vergaderzaal is apart te huur, zonder overnachting, voor een vergadering of een opleiding.</p>
+    </div>
+    <%= link_to "Ontdek de gîtes", "#{localized_path("home")}#gites", class: "team-building-text-link" %>
+  </section>
+
+  <%###### Team Building Inquiry Form Section ######%>
+  <section id="demande" class="team-building-section team-building-inquiry">
+    <div class="contain team-building-inquiry__layout">
+      <div class="team-building-inquiry__intro">
+        <p class="team-building-kicker">Laten we uw project bespreken</p>
+        <h2>Gun uw groep even tijd, ver weg van de dagelijkse drukte</h2>
+        <p>Vertel ons over uw project: we komen snel bij u terug met een voorstel op maat en werken samen de laatste details uit voor uw aankomst.</p>
+        <div class="team-building-inquiry__promise">
+          <i class="fa-regular fa-comment-dots"></i>
+          <span>Een persoonlijk gesprek, een voorstel op maat en geen enkele verplichting.</span>
+        </div>
+      </div>
+
+      <%= turbo_frame_tag "team_building_inquiry" do %>
+        <div class="team-building-form-card">
+          <% if @team_building_form_success.present? %>
+            <div class="team-building-form-success" role="status">
+              <i class="fa-solid fa-circle-check"></i>
+              <div>
+                <p><%= @team_building_form_success %></p>
+                <p>We nemen snel contact met u op.</p>
+              </div>
+            </div>
+          <% end %>
+
+          <% if @team_building_inquiry.errors.any? || @team_building_form_error.present? %>
+            <div class="team-building-form-errors" role="alert">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              <div>
+                <% if @team_building_form_error.present? %>
+                  <p><%= @team_building_form_error %></p>
+                  <p>
+                    U kunt ons ook altijd rechtstreeks mailen op
+                    <%= mail_to ENV["GMAIL_ADDRESS"], ENV["GMAIL_ADDRESS"] %>.
+                  </p>
+                <% else %>
+                  <p>We konden uw aanvraag nog niet versturen.</p>
+                  <p>Pas de aangeduide velden hieronder aan en probeer opnieuw.</p>
+                <% end %>
+              </div>
+            </div>
+          <% end %>
+
+          <%= form_with model: @team_building_inquiry,
+              url: "#{LocaleHelper::TEAM_BUILDING_POST_PATHS.fetch(current_locale)}#demande",
+              class: "team-building-form",
+              html: { novalidate: true } do |form| %>
+          <div class="team-building-form__field">
+            <%= form.label :company, "Naam van het bedrijf (of de organisatie) *" %>
+            <%= form.text_field :company,
+                required: true,
+                maxlength: 120,
+                autocomplete: "organization",
+                aria: { invalid: @team_building_inquiry.errors[:company].any? } %>
+            <%= render "pages/team_building_field_errors", inquiry: @team_building_inquiry, field: :company %>
+          </div>
+
+          <div class="team-building-form__field">
+            <%= form.label :contact_name, "Naam en voornaam van de contactpersoon *" %>
+            <%= form.text_field :contact_name,
+                required: true,
+                maxlength: 120,
+                autocomplete: "name",
+                aria: { invalid: @team_building_inquiry.errors[:contact_name].any? } %>
+            <%= render "pages/team_building_field_errors", inquiry: @team_building_inquiry, field: :contact_name %>
+          </div>
+
+          <div class="team-building-form__row">
+            <div class="team-building-form__field">
+              <%= form.label :email, "E-mail *" %>
+              <%= form.email_field :email,
+                  required: true,
+                  maxlength: 254,
+                  autocomplete: "email",
+                  aria: { invalid: @team_building_inquiry.errors[:email].any? } %>
+              <%= render "pages/team_building_field_errors", inquiry: @team_building_inquiry, field: :email %>
+            </div>
+            <div class="team-building-form__field">
+              <%= form.label :telephone, "Telefoon" %>
+              <%= form.telephone_field :telephone,
+                  maxlength: 40,
+                  autocomplete: "tel",
+                  aria: { invalid: @team_building_inquiry.errors[:telephone].any? } %>
+              <%= render "pages/team_building_field_errors", inquiry: @team_building_inquiry, field: :telephone %>
+            </div>
+          </div>
+
+          <div class="team-building-form__row">
+            <div class="team-building-form__field">
+              <%= form.label :participants, "Aantal deelnemers" %>
+              <%= form.number_field :participants,
+                  min: 1,
+                  max: 100,
+                  inputmode: "numeric",
+                  aria: { invalid: @team_building_inquiry.errors[:participants].any? } %>
+              <%= render "pages/team_building_field_errors", inquiry: @team_building_inquiry, field: :participants %>
+            </div>
+            <div class="team-building-form__field">
+              <%= form.label :desired_dates, "Gewenste data of periode" %>
+              <%= form.text_field :desired_dates,
+                  maxlength: 200,
+                  placeholder: "Bv. september #{Date.current.next_year.year}",
+                  autocomplete: "off",
+                  aria: { invalid: @team_building_inquiry.errors[:desired_dates].any? } %>
+              <%= render "pages/team_building_field_errors", inquiry: @team_building_inquiry, field: :desired_dates %>
+            </div>
+          </div>
+
+          <div class="team-building-form__field">
+            <%= form.label :package, "Gewenste formule *" %>
+            <%= form.select :package,
+                TeamBuildingInquiry.package_options,
+                { prompt: "Kies een formule" },
+                required: true,
+                aria: { invalid: @team_building_inquiry.errors[:package].any? } %>
+            <%= render "pages/team_building_field_errors", inquiry: @team_building_inquiry, field: :package %>
+          </div>
+
+          <div class="team-building-form__field">
+            <%= form.label :message, "Vertel ons over uw project" %>
+            <%= form.text_area :message,
+                maxlength: 3_000,
+                rows: 7,
+                placeholder: "Aantal overnachtingen, wensen voor catering, ideeën voor activiteiten of andere details…",
+                aria: { invalid: @team_building_inquiry.errors[:message].any? } %>
+            <%= render "pages/team_building_field_errors", inquiry: @team_building_inquiry, field: :message %>
+          </div>
+
+          <%= render "shared/protected_form", form: form, action: "team_building_inquiry" %>
+
+          <p class="team-building-form__privacy">Uw gegevens worden enkel gebruikt om op deze aanvraag te antwoorden.</p>
+            <%= form.submit "Ik start mijn project",
+                class: "button team-building-form__submit",
+                data: { turbo_submits_with: "Bezig met versturen…" },
+                disabled: Turnstile.site_key.blank? %>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </section>
+</main>

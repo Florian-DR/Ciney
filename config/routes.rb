@@ -12,6 +12,10 @@ Rails.application.routes.draw do
     get "gites/de-hele-hoeve", to: "pages#domain", as: :domain
     get "activiteiten", to: "pages#activities", as: :activities
     get "over-ons", to: "pages#about", as: :about
+    get "bedrijven", to: "pages#team_buildings", as: :team_buildings
+    post "bedrijven/aanvraag", to: "pages#team_building_inquiry", as: :team_building_inquiries
+    get "contact", to: "pages#contact", as: :contact
+    post "contact", to: "pages#contact_sender"
     get "gites/:name", to: "gites#show", as: :gite, constraints: { name: translated_gites }
   end
 
@@ -20,6 +24,10 @@ Rails.application.routes.draw do
     get "cottages/whole-farm", to: "pages#domain", as: :domain
     get "things-to-do", to: "pages#activities", as: :activities
     get "about", to: "pages#about", as: :about
+    get "business", to: "pages#team_buildings", as: :team_buildings
+    post "business/request", to: "pages#team_building_inquiry", as: :team_building_inquiries
+    get "contact", to: "pages#contact", as: :contact
+    post "contact", to: "pages#contact_sender"
     get "cottages/:name", to: "gites#show", as: :gite, constraints: { name: translated_gites }
   end
   get "/domi", to: "pages#admin", as: "admin"

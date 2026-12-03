@@ -1,0 +1,320 @@
+<%# Séjours professionnels, version EN. Textes : Notion, fiche « Séjours professionnels ». NL : « u ». %>
+<% content_for :title, "Business retreats & team building in Belgium | Ferme d'Auwez" %>
+<% content_for :description, "Seminars, team building and retreats at the Ferme d'Auwez near Ciney, Belgium: a meeting room for 30 and accommodation for up to 25 in 10 bedrooms." %>
+<% content_for :social_image, "entreprises-hero-1920.webp" %>
+<% content_for :social_image_alt, "Aerial view of the Ferme d'Auwez and the Condroz countryside" %>
+
+<main class="team-building-page">
+  <%###### Hero Team Building Section ######%>
+  <header class="team-building-hero">
+    <picture>
+      <source media="(max-width: 768px)" srcset="<%= asset_path("entreprises-hero-640.webp") %>">
+      <%= image_tag "entreprises-hero-1920.webp",
+          alt: "Aerial view of the Ferme d'Auwez in the heart of the Condroz countryside",
+          srcset: { "entreprises-hero-960.webp" => "960w", "entreprises-hero-1920.webp" => "1920w" },
+          sizes: "100vw",
+          width: 1920,
+          height: 1080,
+          fetchpriority: "high",
+          decoding: "async" %>
+    </picture>
+    <div class="team-building-hero__shade"></div>
+    <div class="team-building-hero__content contain">
+      <p class="team-building-eyebrow">Come together, share, breathe</p>
+      <h1>Seminars, team building and retreats near Ciney</h1>
+      <p>A place on a human scale, designed for companies, associations, trainers and retreat organisers.</p>
+      <a href="#demande" class="team-building-hero__link">
+        Start my project <i class="fa-solid fa-arrow-down"></i>
+      </a>
+    </div>
+  </header>
+
+  <div class="team-building-capacities">
+    <div class="contain">
+      <div class="team-building-stats" aria-label="Capacity of the estate">
+        <div><strong>30</strong><span>people in the multi-purpose room</span></div>
+        <div><strong>25</strong><span>overnight guests</span></div>
+        <div><strong>10</strong><span>bedrooms in 3 cottages</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="team-building-section team-building-audiences">
+    <div class="contain">
+      <div class="team-building-heading">
+        <p class="team-building-kicker">Two ways to come together</p>
+        <h2>A place for your projects</h2>
+      </div>
+      <div class="team-building-experience__grid">
+        <article>
+          <span class="team-building-card-mark"><i class="fa-solid fa-people-group" aria-hidden="true"></i><span>01 / Bring together</span></span>
+          <h3>Companies &amp; associations</h3>
+          <p>Seminars, team building, training or away days: give your team a setting far from the office, perfect for thinking together and strengthening bonds.</p>
+        </article>
+        <article>
+          <span class="team-building-card-mark"><i class="fa-solid fa-seedling" aria-hidden="true"></i><span>02 / Refocus</span></span>
+          <h3>Trainers &amp; retreat organisers</h3>
+          <p>Yoga, meditation, personal development or any other residential retreat: find a setting that gives your participants the space and calm they need to fully reconnect with themselves.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="team-building-section-separator-wrap contain">
+    <div class="team-building-section-separator" aria-hidden="true">
+      <span></span>
+      <i class="fa-solid fa-leaf"></i>
+      <span></span>
+    </div>
+  </div>
+
+  <section class="team-building-intro contain">
+    <div class="team-building-intro__copy">
+      <p class="team-building-kicker">The spirit of the place</p>
+      <h2>Beneath the lime tree and the stars</h2>
+      <p>A change of scene often helps people step back, let new ideas emerge and grow closer.</p>
+      <p>Here, a meeting can carry on in the shade of the hundred-year-old lime tree, a work session can find fresh energy in the open air, and an evening can end beneath a starry sky untouched by light pollution. It is this atmosphere, even more than the spaces themselves, that makes the difference.</p>
+    </div>
+    <figure class="team-building-nature">
+      <%= image_tag "tilleul-hiver-1200.webp", alt: "The hundred-year-old lime tree covered in frost in winter",
+          srcset: { "tilleul-hiver-640.webp" => "640w", "tilleul-hiver-1200.webp" => "1200w" },
+          sizes: "(max-width: 768px) 100vw, 42vw", width: 1200, height: 1500, loading: "lazy", decoding: "async" %>
+      <figcaption>Take your time.<br>Return to what matters.</figcaption>
+    </figure>
+  </section>
+
+  <section class="team-building-section team-building-spaces">
+    <div class="contain">
+      <div class="team-building-heading">
+        <div><p class="team-building-kicker">From work to shared moments</p>
+        <h2>Spaces that adapt to your needs</h2></div>
+        <p>The bright, flexible multi-purpose room adapts to your project: meetings, training, creative workshops, yoga sessions or wellbeing practices. It works just as well for focused work as for moments of relaxation.</p>
+      </div>
+      <div class="team-building-room-details" aria-label="Multi-purpose room equipment">
+        <div><strong>77 <small>m²</small></strong><span>for all your ideas</span></div>
+        <p><i class="fa-solid fa-display" aria-hidden="true"></i> Large screen &amp; video conferencing</p>
+        <p><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i> Flip chart</p>
+        <p><i class="fa-solid fa-people-group" aria-hidden="true"></i> Up to 30 people</p>
+      </div>
+      <div class="team-building-room-gallery" role="region" aria-label="Photos of the multi-purpose room" tabindex="0">
+        <%= image_tag "salle-polyvalente-ensemble-1400.webp",
+            alt: "Multi-purpose room in a U-shape for a team meeting",
+            srcset: { "salle-polyvalente-ensemble-640.webp" => "640w", "salle-polyvalente-ensemble-1400.webp" => "1400w" },
+            sizes: "(max-width: 640px) 100vw, 50vw",
+            width: 1400, height: 1050, loading: "lazy", decoding: "async" %>
+        <%= image_tag "salle-polyvalente-reunion-1400.webp",
+            alt: "Multi-purpose room set around a large meeting table",
+            srcset: { "salle-polyvalente-reunion-640.webp" => "640w", "salle-polyvalente-reunion-1400.webp" => "1400w" },
+            sizes: "(max-width: 640px) 100vw, 50vw",
+            width: 1400, height: 1050, loading: "lazy", decoding: "async" %>
+      </div>
+      <div class="team-building-shared-space">
+        <div class="team-building-shared-space__content">
+          <article class="team-building-shared-space__copy">
+            <span class="team-building-card-mark"><i class="fa-solid fa-fire" aria-hidden="true"></i><span>The Barn</span></span>
+            <h3>Keep the conversation going</h3>
+            <p>At the heart of the estate, the Barn brings a warmer, more convivial side to your stay. After a work session or an activity, everyone gathers here over a meal, a coffee or a conversation that carries on.</p>
+            <p>Its long table, its fireplace and its imposing Ardennes wood stove create a warm atmosphere where conversations naturally go deeper.</p>
+          </article>
+          <aside class="team-building-break">
+            <span class="team-building-break__icon"><i class="fa-solid fa-table-tennis-paddle-ball" aria-hidden="true"></i></span>
+            <div>
+              <p class="team-building-kicker">The mezzanine</p>
+              <h3>Catch your breath between sessions</h3>
+              <p>For breaks, the mezzanine is a friendly space with billiards and table tennis, where the group can come together outside working or practice time.</p>
+            </div>
+          </aside>
+        </div>
+        <%= image_tag "grange-convivialite-960.webp",
+            alt: "The Barn's long table and fireplace, set for a convivial moment",
+            srcset: { "grange-convivialite-640.webp" => "640w", "grange-convivialite-960.webp" => "960w" },
+            sizes: "(max-width: 900px) 100vw, 42vw",
+            width: 960, height: 1280, loading: "lazy", decoding: "async" %>
+      </div>
+    </div>
+  </section>
+
+  <figure class="team-building-landscape">
+    <%= image_tag "tilleul-vue-coucher-1920.webp", alt: "The hundred-year-old lime tree and the Condroz countryside at sunset",
+        srcset: { "tilleul-vue-coucher-960.webp" => "960w", "tilleul-vue-coucher-1920.webp" => "1920w" },
+        sizes: "100vw", width: 1920, height: 1440, loading: "lazy", decoding: "async" %>
+    <figcaption><span>La Ferme d'Auwez · Ciney</span>A different setting.<br>A fresh start.</figcaption>
+  </figure>
+
+  <section class="team-building-section team-building-turnkey">
+    <div class="contain">
+      <div class="team-building-turnkey__icon"><i class="fa-solid fa-handshake-angle" aria-hidden="true"></i></div>
+      <h2>Support from the first conversation to your arrival</h2>
+      <p>Every project is different. We help you prepare your stay and can work with you on a tailored programme: activities, speakers, a private chef, a caterer or outings in the area. Our aim is simple: to let you focus on your project and make the most of the experience.</p>
+      <a href="#demande" class="button team-building-turnkey__link">
+        Start my project <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+      </a>
+    </div>
+  </section>
+
+  <section class="team-building-section team-building-stay contain">
+    <div class="team-building-stay__header">
+      <p class="team-building-kicker">Make yourselves at home</p>
+      <h2>A private estate for 25 people</h2>
+      <%= image_tag "cour-ambiance-1400.webp", class: "team-building-stay__photo", alt: "The Ferme d'Auwez courtyard set up to welcome a group",
+          srcset: { "cour-ambiance-640.webp" => "640w", "cour-ambiance-1400.webp" => "1400w" },
+          sizes: "(max-width: 768px) 100vw, 36vw", width: 1400, height: 1050, loading: "lazy", decoding: "async" %>
+    </div>
+    <div class="team-building-stay__content">
+      <p>For residential stays, the whole estate is reserved for your group alone: the three cottages sleep up to 25 people in 10 bedrooms. A place where work, team spirit and wellbeing naturally find their balance.</p>
+      <ul class="team-building-amenities">
+        <li><i class="fa-solid fa-spa" aria-hidden="true"></i><span>77 m² multi-purpose room, up to 30 people</span></li>
+        <li><i class="fa-solid fa-display" aria-hidden="true"></i><span>Large screen, video conferencing and flip chart</span></li>
+        <li><i class="fa-solid fa-fire" aria-hidden="true"></i><span>The Barn, 225 m², for 25 to 100 people</span></li>
+        <li><i class="fa-solid fa-table-tennis-paddle-ball" aria-hidden="true"></i><span>Relaxation mezzanine: billiards and table tennis</span></li>
+        <li><i class="fa-solid fa-tree" aria-hidden="true"></i><span>Outdoor spaces open to nature</span></li>
+        <li><i class="fa-solid fa-utensils" aria-hidden="true"></i><span>Semi-professional kitchen, chefs and caterers welcome</span></li>
+        <li><i class="fa-solid fa-water-ladder" aria-hidden="true"></i><span>Indoor and outdoor pools, infrared sauna</span></li>
+        <li><i class="fa-solid fa-charging-station" aria-hidden="true"></i><span>Private parking with EV charging points</span></li>
+      </ul>
+      <p class="team-building-room__aside">Only have a day? That works too: the meeting room can be hired on its own, without accommodation, for a meeting or a training session.</p>
+    </div>
+    <%= link_to "Discover the cottages", "#{localized_path("home")}#gites", class: "team-building-text-link" %>
+  </section>
+
+  <%###### Team Building Inquiry Form Section ######%>
+  <section id="demande" class="team-building-section team-building-inquiry">
+    <div class="contain team-building-inquiry__layout">
+      <div class="team-building-inquiry__intro">
+        <p class="team-building-kicker">Let's talk about your project</p>
+        <h2>Give your group a real break from everyday life</h2>
+        <p>Tell us about your project: we will get back to you quickly with a tailored proposal and fine-tune the last details together before you arrive.</p>
+        <div class="team-building-inquiry__promise">
+          <i class="fa-regular fa-comment-dots"></i>
+          <span>A real conversation, a tailored offer and no commitment.</span>
+        </div>
+      </div>
+
+      <%= turbo_frame_tag "team_building_inquiry" do %>
+        <div class="team-building-form-card">
+          <% if @team_building_form_success.present? %>
+            <div class="team-building-form-success" role="status">
+              <i class="fa-solid fa-circle-check"></i>
+              <div>
+                <p><%= @team_building_form_success %></p>
+                <p>We will get back to you soon.</p>
+              </div>
+            </div>
+          <% end %>
+
+          <% if @team_building_inquiry.errors.any? || @team_building_form_error.present? %>
+            <div class="team-building-form-errors" role="alert">
+              <i class="fa-solid fa-circle-exclamation"></i>
+              <div>
+                <% if @team_building_form_error.present? %>
+                  <p><%= @team_building_form_error %></p>
+                  <p>
+                    You can always email us directly at
+                    <%= mail_to ENV["GMAIL_ADDRESS"], ENV["GMAIL_ADDRESS"] %>.
+                  </p>
+                <% else %>
+                  <p>We haven't been able to send your request yet.</p>
+                  <p>Please correct the fields marked below and try again.</p>
+                <% end %>
+              </div>
+            </div>
+          <% end %>
+
+          <%= form_with model: @team_building_inquiry,
+              url: "#{LocaleHelper::TEAM_BUILDING_POST_PATHS.fetch(current_locale)}#demande",
+              class: "team-building-form",
+              html: { novalidate: true } do |form| %>
+          <div class="team-building-form__field">
+            <%= form.label :company, "Company (or organisation) name *" %>
+            <%= form.text_field :company,
+                required: true,
+                maxlength: 120,
+                autocomplete: "organization",
+                aria: { invalid: @team_building_inquiry.errors[:company].any? } %>
+            <%= render "pages/team_building_field_errors", inquiry: @team_building_inquiry, field: :company %>
+          </div>
+
+          <div class="team-building-form__field">
+            <%= form.label :contact_name, "Contact's full name *" %>
+            <%= form.text_field :contact_name,
+                required: true,
+                maxlength: 120,
+                autocomplete: "name",
+                aria: { invalid: @team_building_inquiry.errors[:contact_name].any? } %>
+            <%= render "pages/team_building_field_errors", inquiry: @team_building_inquiry, field: :contact_name %>
+          </div>
+
+          <div class="team-building-form__row">
+            <div class="team-building-form__field">
+              <%= form.label :email, "Email *" %>
+              <%= form.email_field :email,
+                  required: true,
+                  maxlength: 254,
+                  autocomplete: "email",
+                  aria: { invalid: @team_building_inquiry.errors[:email].any? } %>
+              <%= render "pages/team_building_field_errors", inquiry: @team_building_inquiry, field: :email %>
+            </div>
+            <div class="team-building-form__field">
+              <%= form.label :telephone, "Phone" %>
+              <%= form.telephone_field :telephone,
+                  maxlength: 40,
+                  autocomplete: "tel",
+                  aria: { invalid: @team_building_inquiry.errors[:telephone].any? } %>
+              <%= render "pages/team_building_field_errors", inquiry: @team_building_inquiry, field: :telephone %>
+            </div>
+          </div>
+
+          <div class="team-building-form__row">
+            <div class="team-building-form__field">
+              <%= form.label :participants, "Number of participants" %>
+              <%= form.number_field :participants,
+                  min: 1,
+                  max: 100,
+                  inputmode: "numeric",
+                  aria: { invalid: @team_building_inquiry.errors[:participants].any? } %>
+              <%= render "pages/team_building_field_errors", inquiry: @team_building_inquiry, field: :participants %>
+            </div>
+            <div class="team-building-form__field">
+              <%= form.label :desired_dates, "Preferred dates or period" %>
+              <%= form.text_field :desired_dates,
+                  maxlength: 200,
+                  placeholder: "E.g. September #{Date.current.next_year.year}",
+                  autocomplete: "off",
+                  aria: { invalid: @team_building_inquiry.errors[:desired_dates].any? } %>
+              <%= render "pages/team_building_field_errors", inquiry: @team_building_inquiry, field: :desired_dates %>
+            </div>
+          </div>
+
+          <div class="team-building-form__field">
+            <%= form.label :package, "Preferred option *" %>
+            <%= form.select :package,
+                TeamBuildingInquiry.package_options,
+                { prompt: "Choose an option" },
+                required: true,
+                aria: { invalid: @team_building_inquiry.errors[:package].any? } %>
+            <%= render "pages/team_building_field_errors", inquiry: @team_building_inquiry, field: :package %>
+          </div>
+
+          <div class="team-building-form__field">
+            <%= form.label :message, "Tell us about your project" %>
+            <%= form.text_area :message,
+                maxlength: 3_000,
+                rows: 7,
+                placeholder: "Number of nights, catering needs, ideas for activities or any other details…",
+                aria: { invalid: @team_building_inquiry.errors[:message].any? } %>
+            <%= render "pages/team_building_field_errors", inquiry: @team_building_inquiry, field: :message %>
+          </div>
+
+          <%= render "shared/protected_form", form: form, action: "team_building_inquiry" %>
+
+          <p class="team-building-form__privacy">Your details are used only to reply to this request.</p>
+            <%= form.submit "Start my project",
+                class: "button team-building-form__submit",
+                data: { turbo_submits_with: "Sending…" },
+                disabled: Turnstile.site_key.blank? %>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  </section>
+</main>

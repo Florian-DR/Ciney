@@ -22,11 +22,14 @@ module LocaleHelper
   PAGE_PATHS = {
     "home" => { "fr" => "/", "nl" => "/nl", "en" => "/en" },
     "about" => { "fr" => "/about", "nl" => "/nl/over-ons", "en" => "/en/about" },
-    "contact" => { "fr" => "/contact" }, # nl: /nl/contact, en: /en/contact
+    "contact" => { "fr" => "/contact", "nl" => "/nl/contact", "en" => "/en/contact" },
     "activities" => { "fr" => "/activites", "nl" => "/nl/activiteiten", "en" => "/en/things-to-do" },
-    "team_buildings" => { "fr" => "/entreprises" }, # nl: /nl/bedrijven, en: /en/business
+    "team_buildings" => { "fr" => "/entreprises", "nl" => "/nl/bedrijven", "en" => "/en/business" },
     "domain" => { "fr" => "/gites/toute-la-ferme", "nl" => "/nl/gites/de-hele-hoeve", "en" => "/en/cottages/whole-farm" },
   }.freeze
+
+  # Adresse d'envoi du formulaire Séjours professionnels, par langue (voir config/routes.rb).
+  TEAM_BUILDING_POST_PATHS = { "fr" => "/entreprises/demande", "nl" => "/nl/bedrijven/aanvraag", "en" => "/en/business/request" }.freeze
 
   # Pages gîtes : préfixe par langue, et gîtes déjà traduits (slug = Gite#to_param).
   # « toute-la-ferme » (Domaine en exclusivité) aura ses propres slugs traduits.

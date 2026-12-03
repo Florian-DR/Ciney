@@ -1,0 +1,38 @@
+# Formulaires et e-mails de confirmation, version NL.
+# Sur la page Séjours professionnels, le néerlandais vouvoie (« u ») ; ailleurs « je ».
+nl:
+  activemodel:
+    errors:
+      messages:
+        field_required: "Dit veld is verplicht."
+        max_40: "Gebruik maximaal 40 tekens."
+        max_120: "Gebruik maximaal 120 tekens."
+        max_200: "Gebruik maximaal 200 tekens."
+        max_254: "Gebruik maximaal 254 tekens."
+        email_invalid: "Vul een geldig e-mailadres in."
+        integer_required: "Vul een geheel getal in."
+        participants_min: "Het aantal deelnemers moet groter zijn dan 0."
+        participants_max: "Het aantal deelnemers mag niet hoger zijn dan 100."
+        package_invalid: "Kies een van de voorgestelde formules."
+        message_too_short: "Geef ons wat meer details (minimaal 10 tekens)."
+        message_too_long: "Je bericht mag niet langer zijn dan 3.000 tekens."
+  forms:
+    contact_success: "Bedankt! Je bericht is goed aangekomen. Je krijgt een samenvatting per e-mail."
+    contact_delivery_error: "Door een technisch probleem kunnen we je aanvraag nu niet versturen."
+    team_building_success: "Bedankt! Uw project is goed aangekomen. U ontvangt een samenvatting per e-mail."
+    team_building_delivery_error: "Door een technisch probleem kunnen we uw aanvraag nu niet versturen."
+    turnstile_failure: "De antispamcontrole is niet gelukt. Vernieuw de pagina en probeer opnieuw. Lukt het nog steeds niet? Neem dan rechtstreeks contact met ons op via e-mail of telefoon."
+    rate_limited: "Deze aanvraag kan nu niet worden verstuurd omdat er te veel pogingen waren. Lukt het nog steeds niet? Neem dan rechtstreeks contact met ons op via e-mail of telefoon."
+    honeypot_label: "Dit veld niet invullen"
+    protected_note: "Dit formulier is beveiligd tegen geautomatiseerde berichten."
+    protection_missing: "De antispambeveiliging moet ingesteld zijn voordat dit formulier kan worden verstuurd."
+    packages:
+      day: "Dag zonder overnachting"
+      residential: "Verblijf met overnachting"
+      unsure: "Samen te bekijken"
+    mail:
+      contact_subject: "Je bericht aan de Ferme d'Auwez – %{name}"
+      team_building_subject: "Uw project voor een zakelijk verblijf op de Ferme d'Auwez – %{company}"
+      not_provided: "Niet ingevuld"
+      not_provided_f: "Niet ingevuld"
+      no_details: "Geen verdere details."

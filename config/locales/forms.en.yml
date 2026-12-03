@@ -1,0 +1,37 @@
+# Formulaires et e-mails de confirmation, version EN.
+en:
+  activemodel:
+    errors:
+      messages:
+        field_required: "This field is required."
+        max_40: "Use 40 characters at most."
+        max_120: "Use 120 characters at most."
+        max_200: "Use 200 characters at most."
+        max_254: "Use 254 characters at most."
+        email_invalid: "Enter a valid email address."
+        integer_required: "Enter a whole number."
+        participants_min: "The number of participants must be greater than 0."
+        participants_max: "The number of participants cannot exceed 100."
+        package_invalid: "Choose one of the options offered."
+        message_too_short: "Please give us a few more details (10 characters minimum)."
+        message_too_long: "Your message cannot be longer than 3,000 characters."
+  forms:
+    contact_success: "Thank you! Your message has arrived. A summary has been sent to you by email."
+    contact_delivery_error: "A technical problem is preventing us from sending your request right now."
+    team_building_success: "Thank you! Your project has arrived. A summary has been sent to you by email."
+    team_building_delivery_error: "A technical problem is preventing us from sending your request right now."
+    turnstile_failure: "The anti-spam check could not be completed. Refresh the page and try again. If the problem continues, contact us directly by email or phone."
+    rate_limited: "This request cannot be sent right now because of too many attempts. If the problem continues, contact us directly by email or phone."
+    honeypot_label: "Do not fill in this field"
+    protected_note: "This form is protected against automated submissions."
+    protection_missing: "Anti-spam protection must be set up before this form can be sent."
+    packages:
+      day: "Day without accommodation"
+      residential: "Stay with accommodation"
+      unsure: "To be decided together"
+    mail:
+      contact_subject: "Your message to the Ferme d'Auwez – %{name}"
+      team_building_subject: "Your business or wellbeing retreat at the Ferme d'Auwez – %{company}"
+      not_provided: "Not provided"
+      not_provided_f: "Not provided"
+      no_details: "No further details provided."
