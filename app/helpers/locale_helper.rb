@@ -21,7 +21,7 @@ module LocaleHelper
   # traduites (voir la base Notion) en commentaire.
   PAGE_PATHS = {
     "home" => { "fr" => "/", "nl" => "/nl", "en" => "/en" },
-    "about" => { "fr" => "/about" }, # nl: /nl/over-ons, en: /en/about
+    "about" => { "fr" => "/about", "nl" => "/nl/over-ons", "en" => "/en/about" },
     "contact" => { "fr" => "/contact" }, # nl: /nl/contact, en: /en/contact
     "activities" => { "fr" => "/activites", "nl" => "/nl/activiteiten", "en" => "/en/things-to-do" },
     "team_buildings" => { "fr" => "/entreprises" }, # nl: /nl/bedrijven, en: /en/business

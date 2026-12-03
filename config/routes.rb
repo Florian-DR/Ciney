@@ -11,6 +11,7 @@ Rails.application.routes.draw do
     get "/", to: "pages#home", as: :root
     get "gites/de-hele-hoeve", to: "pages#domain", as: :domain
     get "activiteiten", to: "pages#activities", as: :activities
+    get "over-ons", to: "pages#about", as: :about
     get "gites/:name", to: "gites#show", as: :gite, constraints: { name: translated_gites }
   end
 
@@ -18,6 +19,7 @@ Rails.application.routes.draw do
     get "/", to: "pages#home", as: :root
     get "cottages/whole-farm", to: "pages#domain", as: :domain
     get "things-to-do", to: "pages#activities", as: :activities
+    get "about", to: "pages#about", as: :about
     get "cottages/:name", to: "gites#show", as: :gite, constraints: { name: translated_gites }
   end
   get "/domi", to: "pages#admin", as: "admin"
