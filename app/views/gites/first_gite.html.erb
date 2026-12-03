@@ -4,7 +4,7 @@
 <% content_for :social_image_alt, "Cour intérieure du gîte Les Hirondelles à la Ferme d’Auwez" %>
 <% content_for :uncontainerize, true %>
 <main class="gite-page">
-    <%= responsive_attachment_tag @gite, :main_photo, alt: Photo.get_alt(@gite.main_photo), id: "gite-banner", variant: :large, sizes: "100vw", loading: "eager", fetchpriority: "high", decoding: "async" if @gite.main_photo %>
+    <%= responsive_attachment_tag @gite, :main_photo, alt: gallery_alt(Photo.get_alt(@gite.main_photo)), id: "gite-banner", variant: :large, sizes: "100vw", loading: "eager", fetchpriority: "high", decoding: "async" if @gite.main_photo %>
 
     <%= render "shared/gite_stats", gite: @gite, feature: "Convivialité & feu de bois", feature_icon: "fa-solid fa-fire" %>
 
@@ -44,6 +44,11 @@
             ]
         },
         {
+            icon: "fa-solid fa-bed",
+            title: "Premier étage : confort et intimité",
+            items: ["4 chambres doubles avec literie de qualité", "3 salles de bains modernes"]
+        },
+        {
             icon: "fa-solid fa-film",
             title: "Deuxième étage : détente et divertissement",
             items: [
@@ -51,11 +56,6 @@
                 "Espace de jeux pour petits et grands",
                 "Salle de bain supplémentaire avec douche et toilettes"
             ]
-        },
-        {
-            icon: "fa-solid fa-bed",
-            title: "Premier étage : confort et intimité",
-            items: ["4 chambres doubles avec literie de qualité", "3 salles de bains modernes"]
         },
         {
             icon: "fa-solid fa-screwdriver-wrench",

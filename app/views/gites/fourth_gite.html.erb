@@ -4,7 +4,7 @@
 <% content_for :social_image_alt, "Vue extérieure du Grand Horizon à la Ferme d’Auwez" %>
 <% content_for :uncontainerize, true %>
 <main class="gite-page">
-    <%= responsive_attachment_tag @gite, :main_photo, alt: Photo.get_alt(@gite.main_photo), id: "gite-banner", variant: :large, sizes: "100vw", loading: "eager", fetchpriority: "high", decoding: "async" if @gite.main_photo %>
+    <%= responsive_attachment_tag @gite, :main_photo, alt: gallery_alt(Photo.get_alt(@gite.main_photo)), id: "gite-banner", variant: :large, sizes: "100vw", loading: "eager", fetchpriority: "high", decoding: "async" if @gite.main_photo %>
 
     <%= render "shared/gite_stats", gite: @gite, feature: "Deux espaces réunis", feature_icon: "fa-solid fa-house-circle-check" %>
 
@@ -48,7 +48,7 @@
         },
         {
             icon: "fa-solid fa-bed",
-            title: "Deuxième et troisième étages : L'Horizon",
+            title: "Premier et deuxième étages : L'Horizon",
             items: [
                 "Salon cosy et lumineux avec grandes fenêtres donnant sur la terrasse",
                 "Cuisine ouverte et équipée pour cuisiner en toute simplicité",

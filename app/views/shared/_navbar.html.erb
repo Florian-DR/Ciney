@@ -1,24 +1,25 @@
- <div class="navbar">  
-    <a href="/"><%= image_tag "logo-hirondelle-400.webp", alt: "Logo de la Ferme d'Auwez", class: "logo", width: 400, height: 284, fetchpriority: "high", decoding: "async" %></a>
+ <div class="navbar">
+    <a href="<%= localized_path("home") %>"><%= image_tag "logo-hirondelle-400.webp", alt: t("site.nav.logo_alt"), class: "logo", width: 400, height: 284, fetchpriority: "high", decoding: "async" %></a>
 
     <%# Desktop navbar %>
-    <nav class="desktop-nav"> 
-        <a href="/" class="nav-link">La Ferme d'Auwez</a>
+    <nav class="desktop-nav">
+        <a href="<%= localized_path("home") %>" class="nav-link">La Ferme d'Auwez</a>
         <div id="gites-nav" class="nav-link" style="position: relative">
-            Nos gîtes
+            <%= t("site.nav.our_gites") %>
             <div class="sub-div">
                 <% @nav_gites.each do |gite| %>
                     <% next if gite.name.casecmp?("Toute la Ferme") %>
-                    <%= link_to gite.name, gite_path(gite), class: "sub-link" %>
+                    <%= link_to gite.name, localized_gite_path(gite), class: "sub-link" %>
                 <% end %>
             </div>
         </div>
-        <%= link_to "Domaine en exclusivité", domain_path, class: "nav-link" %>
-        <%= link_to "Séjours professionnels", team_buildings_path, class: "nav-link" %>
-        <%= link_to "Activités", activities_path, class: "nav-link" %>
+        <%= link_to t("site.nav.domain"), localized_path("domain"), class: "nav-link" %>
+        <%= link_to t("site.nav.team_buildings"), localized_path("team_buildings"), class: "nav-link" %>
+        <%= link_to t("site.nav.activities"), localized_path("activities"), class: "nav-link" %>
         <%# <a href="/about" class="nav-link">À propos</a>
         <a href="/contact" class="nav-link">Contact et accès</a> %>
-        <a href="https://bookingengine.mylighthouse.com/la-ferme-dauwez-Ciney?language=fr-FR" target="_blank" rel="noopener" class="button" data-action="click->analytics-consent#trackReservation" data-analytics-consent-emplacement-param="menu">Réservation</a>
+        <%= render "shared/language_switcher", compact: true %>
+        <a href="<%= lighthouse_url %>" target="_blank" rel="noopener" class="button" data-action="click->analytics-consent#trackReservation" data-analytics-consent-emplacement-param="menu"><%= t("site.nav.book") %></a>
     </nav>
 
     <%# Phone navbar %>
@@ -32,17 +33,18 @@
                     <i class="fa-solid fa-bars"></i>
                 </div>
                 <div class="phone-links">
-                    <a href="/" class="nav-link">Accueil</a>
+                    <a href="<%= localized_path("home") %>" class="nav-link"><%= t("site.nav.home") %></a>
                     <% @nav_gites.each do |gite| %>
                         <% next if gite.name.casecmp?("Toute la Ferme") %>
-                        <%= link_to gite.name, gite_path(gite), class: "nav-link" %>
+                        <%= link_to gite.name, localized_gite_path(gite), class: "nav-link" %>
                     <% end %>
-                    <%= link_to "Domaine en exclusivité", domain_path, class: "nav-link" %>
-                    <%= link_to "Séjours professionnels", team_buildings_path, class: "nav-link" %>
-                    <%= link_to "Activités", activities_path, class: "nav-link" %>
+                    <%= link_to t("site.nav.domain"), localized_path("domain"), class: "nav-link" %>
+                    <%= link_to t("site.nav.team_buildings"), localized_path("team_buildings"), class: "nav-link" %>
+                    <%= link_to t("site.nav.activities"), localized_path("activities"), class: "nav-link" %>
                     <%# <a href="/about" class="nav-link">À propos</a>
                     <a href="/contact" class="nav-link">Contact et accès</a> %>
-                    <a href="https://bookingengine.mylighthouse.com/la-ferme-dauwez-Ciney?language=fr-FR" target="_blank" rel="noopener" class="button" data-action="click->analytics-consent#trackReservation" data-analytics-consent-emplacement-param="menu">Réservation</a>
+                    <a href="<%= lighthouse_url %>" target="_blank" rel="noopener" class="button" data-action="click->analytics-consent#trackReservation" data-analytics-consent-emplacement-param="menu"><%= t("site.nav.book") %></a>
+                    <%= render "shared/language_switcher" %>
                 </div>
             </div>
         </div>

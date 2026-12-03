@@ -1,0 +1,38 @@
+# Formulaires (Contact, Séjours professionnels) et e-mails de confirmation.
+# Mêmes clés dans forms.nl.yml et forms.en.yml. Les textes FR sont ceux du site.
+fr:
+  activemodel:
+    errors:
+      messages:
+        field_required: "Ce champ est obligatoire."
+        max_40: "Utilisez 40 caractères maximum."
+        max_120: "Utilisez 120 caractères maximum."
+        max_200: "Utilisez 200 caractères maximum."
+        max_254: "Utilisez 254 caractères maximum."
+        email_invalid: "Saisissez une adresse e-mail valide."
+        integer_required: "Indiquez un nombre entier."
+        participants_min: "Le nombre de participants doit être supérieur à 0."
+        participants_max: "Le nombre de participants ne peut pas dépasser 100."
+        package_invalid: "Choisissez l’une des formules proposées."
+        message_too_short: "Donnez-nous un peu plus de détails (10 caractères minimum)."
+        message_too_long: "Votre message ne peut pas dépasser 3 000 caractères."
+  forms:
+    contact_success: "Merci ! Votre message est bien arrivé. Un récapitulatif vous a été envoyé par e-mail."
+    contact_delivery_error: "Un problème technique nous empêche d’envoyer votre demande pour le moment."
+    team_building_success: "Merci ! Votre projet est bien arrivé. Un récapitulatif vous a été envoyé par e-mail."
+    team_building_delivery_error: "Un problème technique nous empêche d’envoyer votre demande pour le moment."
+    turnstile_failure: "La vérification anti-spam n’a pas pu être validée. Actualisez la page puis réessayez. Si le problème persiste, contactez-nous directement sur notre adresse email ou par téléphone."
+    rate_limited: "Cette demande ne peut pas être envoyée pour le moment en raison d’un trop grand nombre de tentatives. Si le problème persiste, contactez-nous directement sur notre adresse email ou par téléphone"
+    honeypot_label: "Ne pas remplir ce champ"
+    protected_note: "Ce formulaire est protégé contre les envois automatisés."
+    protection_missing: "La protection anti-spam doit être configurée avant de pouvoir envoyer ce formulaire."
+    packages:
+      day: "Journée sans hébergement"
+      residential: "Séjour avec hébergement"
+      unsure: "À définir ensemble"
+    mail:
+      contact_subject: "Votre message à la Ferme d’Auwez – %{name}"
+      team_building_subject: "Votre projet de séjour professionnel ou bien-être à la Ferme d’Auwez – %{company}"
+      not_provided: "Non renseigné"
+      not_provided_f: "Non renseignée"
+      no_details: "Aucune précision renseignée."

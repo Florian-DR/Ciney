@@ -147,7 +147,7 @@ module ApplicationHelper
       url: canonical_url,
       name: seo_title,
       description: seo_description,
-      inLanguage: "fr-BE",
+      inLanguage: LocaleHelper::HTML_LANG.fetch(I18n.locale.to_s),
       isPartOf: { "@id": "#{SEO_SITE_URL}/#website" },
       about: { "@id": lodging_id },
       primaryImageOfPage: {
@@ -163,13 +163,15 @@ module ApplicationHelper
         "@id": "#{SEO_SITE_URL}/#website",
         url: SEO_SITE_URL,
         name: SEO_SITE_NAME,
-        inLanguage: "fr-BE",
+        inLanguage: LocaleHelper::HTML_LANG.fetch(I18n.locale.to_s),
         publisher: { "@id": lodging_id },
       },
       webpage,
     ]
 
-    unless canonical_url == "#{SEO_SITE_URL}/"
+    home_url = "#{SEO_SITE_URL}#{LocaleHelper::PAGE_PATHS.fetch("home").fetch(I18n.locale.to_s)}"
+    home_url = "#{home_url}/" unless home_url.end_with?("/")
+    unless "#{canonical_url}/".sub(%r{//\z}, "/") == home_url
       graph << {
         "@type": "BreadcrumbList",
         "@id": "#{canonical_url}#breadcrumb",
@@ -177,8 +179,8 @@ module ApplicationHelper
           {
             "@type": "ListItem",
             position: 1,
-            name: "Accueil",
-            item: "#{SEO_SITE_URL}/",
+            name: I18n.t("site.nav.home"),
+            item: home_url,
           },
           {
             "@type": "ListItem",

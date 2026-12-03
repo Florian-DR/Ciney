@@ -1,0 +1,78 @@
+<%# L'Horizon, version NL. Textes : Notion, fiche « L'Horizon ». %>
+<% content_for :title, "Vakantiehuis 6 personen met zwembad en uitzicht | L'Horizon" %>
+<% content_for :description, "L'Horizon biedt plaats aan 6 personen bij Ciney: een lichte gîte met eigen terras en weids uitzicht over de Condroz, binnenzwembad, sauna en tuin." %>
+<% content_for :social_image, "gite-horizon-1400.webp" %>
+<% content_for :social_image_alt, "Gîte L'Horizon met uitzicht op het platteland rond Ciney" %>
+<% content_for :uncontainerize, true %>
+<main class="gite-page">
+    <%= responsive_attachment_tag @gite, :main_photo, alt: gallery_alt(Photo.get_alt(@gite.main_photo)), id: "gite-banner", variant: :large, sizes: "100vw", loading: "eager", fetchpriority: "high", decoding: "async" if @gite.main_photo %>
+
+    <%= render "shared/gite_stats", gite: @gite, feature: "Terras met panoramisch uitzicht", feature_icon: "fa-solid fa-mountain-sun" %>
+
+    <section class="gite-intro gite-page-contain">
+        <div class="gite-intro__primary">
+            <h1><%= @gite.name %></h1>
+            <h2 class="heading-h3">Een lichte gîte met een adembenemend uitzicht over het platteland</h2>
+            <p>L'Horizon is een vakantiehuis voor 6 personen in een rustige omgeving, met een eigen terras en een uitzonderlijk uitzicht over het landschap van de Condroz. Ideaal voor kleine gezinnen en vriendengroepen: hier gaan charme, comfort en moderniteit samen, voor een verblijf in alle rust.</p>
+        </div>
+
+        <div class="gite-intro__secondary">
+            <h2 class="heading-h3">Een rustig plekje met uitzicht tot aan de horizon</h2>
+            <p>Met zijn vele natuurlijke licht en warme sfeer is L'Horizon de perfecte gîte om er even tussenuit te knijpen. Vanop het eigen terras geniet je van een uniek panorama over de heuvels van de Condroz, van zonsopgang tot zonsondergang.</p>
+            <ul class="gite-intro__highlights">
+                <li><b>Een ongeëvenaard uitzicht:</b> eigen terras met een uitzonderlijk panorama over de Condroz</li>
+                <li><b>Capaciteit:</b> tot <%= @gite.capacity%> personen</li>
+                <li><b>Ideaal voor:</b> kleine gezinnen, koppels, vriendengroepen</li>
+                <li><b>Sfeer:</b> knus, rustig, deugddoend</li>
+                <li><b>Uitbreidbaar:</b> samen met L'Arbre de Vie wordt het Le Grand Horizon</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="galerie" class="gite-gallery-section">
+        <div class="gite-page-contain">
+            <p class="gite-section-kicker">De gîte in beeld</p>
+            <h2>Ontdek <%= @gite.name %></h2>
+            <%= render "shared/gite_gallery", gite: @gite %>
+        </div>
+    </section>
+
+    <%= render "shared/gite_spaces", sections: [
+        {
+            icon: "fa-solid fa-house",
+            title: "Gelijkvloers: comfort en toegankelijkheid",
+            items: [
+                "Knusse, lichte woonkamer met grote ramen op het terras",
+                "Open, uitgeruste keuken om zonder gedoe te koken",
+                "Tweepersoonskamer met hoogwaardige bedden",
+                "Moderne badkamer met ruime douche"
+            ]
+        },
+        {
+            icon: "fa-solid fa-bed",
+            title: "Verdieping: ruimte en flexibiliteit",
+            items: ["Grote kamer met 4 bedden en een vrij uitzicht over de streek", "Ingebouwde kasten voor een comfortabel verblijf"]
+        },
+        {
+            icon: "fa-solid fa-screwdriver-wrench",
+            title: "Inbegrepen",
+            items: ["Bedlinnen en handdoeken", "Gratis wifi", "Centrale verwarming", "Parking ter plaatse", "Eigen terras met tuinmeubelen"]
+        }
+    ] %>
+
+    <%= render "shared/gite_domain_extras" %>
+    
+    <%= render "shared/gite_practical",
+        gite: @gite,
+        arrival_label: "Aankomst & vertrek",
+        image: "gite-horizon-1400.webp",
+        image_alt: "Gîte L'Horizon gezien vanaf de straat",
+        srcset: { "gite-horizon-640.webp" => "640w", "gite-horizon-1400.webp" => "1400w" },
+        image_width: 1400,
+        image_height: 1228 %>
+
+    <%= render "shared/gite_booking",
+        gite: @gite,
+        booking_url: lighthouse_url(room: 53681),
+        analytics_emplacement: "fiche_horizon" %>
+</main>

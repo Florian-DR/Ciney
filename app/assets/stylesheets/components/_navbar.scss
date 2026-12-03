@@ -130,3 +130,54 @@ nav{
     }
   }
 }
+
+// Sélecteur de langue (FR · NL · EN)
+.language-switcher{
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-weight: 700;
+
+  li + li::before{
+    content: "·";
+    margin-right: 0.6rem;
+    color: $green;
+  }
+
+  a{
+    color: $green;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible{
+      color: $orange;
+      text-decoration: underline;
+    }
+  }
+}
+
+.language-switcher__current{
+  color: $orange;
+}
+
+.desktop-nav .language-switcher--compact{
+  font-size: 18px;
+}
+
+.phone-links .language-switcher{
+  font-size: 22px;
+}
+
+@media (max-width: 1400px) and (min-width: 769px) {
+  .desktop-nav .language-switcher--compact{
+    font-size: 16px;
+    gap: 0.4rem;
+
+    li + li::before{
+      margin-right: 0.4rem;
+    }
+  }
+}

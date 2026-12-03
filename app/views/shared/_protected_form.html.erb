@@ -6,7 +6,7 @@
 
 <div class="protected-form">
   <div class="protected-form__honeypot" aria-hidden="true">
-    <%= form.label :website, "Ne pas remplir ce champ" %>
+    <%= form.label :website, t("forms.honeypot_label") %>
     <%= form.text_field :website, tabindex: "-1", autocomplete: "off" %>
   </div>
 
@@ -19,11 +19,11 @@
     ></div>
     <p class="protected-form__note">
       <i class="fa-solid fa-shield-halved"></i>
-      Ce formulaire est protégé contre les envois automatisés.
+      <%= t("forms.protected_note") %>
     </p>
   <% else %>
     <p class="protected-form__configuration">
-      La protection anti-spam doit être configurée avant de pouvoir envoyer ce formulaire.
+      <%= t("forms.protection_missing") %>
     </p>
   <% end %>
 </div>

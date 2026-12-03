@@ -1,0 +1,90 @@
+<%# Le Grand Horizon, version NL. Textes : Notion, fiche « Le Grand Horizon ». %>
+<% content_for :title, "Vakantiehuis 10 personen met binnenzwembad | Le Grand Horizon" %>
+<% content_for :description, "Le Grand Horizon biedt plaats aan 10 personen bij Ciney: twee gîtes in één, een gelijkvloers toegankelijk voor mensen met beperkte mobiliteit, panoramisch terras, binnenzwembad, sauna en tuin." %>
+<% content_for :social_image, "gite-horizon-1400.webp" %>
+<% content_for :social_image_alt, "Le Grand Horizon van buitenaf, op de Ferme d'Auwez" %>
+<% content_for :uncontainerize, true %>
+<main class="gite-page">
+    <%= responsive_attachment_tag @gite, :main_photo, alt: gallery_alt(Photo.get_alt(@gite.main_photo)), id: "gite-banner", variant: :large, sizes: "100vw", loading: "eager", fetchpriority: "high", decoding: "async" if @gite.main_photo %>
+
+    <%= render "shared/gite_stats", gite: @gite, feature: "Twee gîtes in één", feature_icon: "fa-solid fa-house-circle-check" %>
+
+    <section class="gite-intro gite-page-contain">
+        <div class="gite-intro__primary">
+            <h1><%= @gite.name %></h1>
+            <h2 class="heading-h3">Een vakantiehuis voor 10 in het hart van de Condroz</h2>
+            <p>Le Grand Horizon brengt <i>L'Arbre de Vie</i> en <i>L'Horizon</i> samen. Zo ontstaat een vakantiehuis voor <%= @gite.capacity%> personen, gemaakt voor grotere groepen, waar iedereen zijn plek vindt.</p>
+        </div>
+        <div class="gite-intro__secondary">
+            <h2 class="heading-h3">Samen zijn, en toch je eigen plek</h2>
+            <p>Voor wie graag samen is, maar ook af en toe een eigen hoekje wil: hier vind je het evenwicht tussen gedeelde momenten en wat meer privacy. De lichte, goed ingedeelde ruimtes laten iedereen genieten op zijn eigen ritme of samen met de groep, en het terras nodigt uit om even stil te staan bij het landschap van de Condroz. Een plek om elkaar terug te zien, echt te praten en op adem te komen, ver weg van de dagelijkse drukte.</p>
+            <ul class="gite-intro__highlights">
+                <li><b>Een ongeëvenaard uitzicht:</b> eigen terras met een uitzonderlijk panorama over de Condroz</li>
+                <li><b>Capaciteit:</b> tot <%= @gite.capacity%> personen</li>
+                <li><b>Sfeer:</b> knus, licht en echt deugddoend</li>
+                <li><b>Ideaal voor:</b> grote gezinnen, vriendenweekends, seminaries in het groen</li>
+            </ul>
+            <p><b>Een woordje van de eigenaars:</b> Door deze twee gîtes samen te brengen, wilden we een warme plek maken waar de gezelligheid van een grote groep en de rust van een ongerept landschap samenkomen. Welkom thuis.</p>
+        </div>
+    </section>
+
+    <section id="galerie" class="gite-gallery-section">
+        <div class="gite-page-contain">
+            <p class="gite-section-kicker">De gîte in beeld</p>
+            <h2>Ontdek <%= @gite.name %></h2>
+            <%= render "shared/gite_gallery", gite: @gite %>
+        </div>
+    </section>
+
+    <%= render "shared/gite_spaces", sections: [
+        {
+            icon: "fa-solid fa-house",
+            title: "Gelijkvloers: L'Arbre de Vie",
+            items: [
+                "Knusse woonkamer met zithoek en veel daglicht",
+                "Open, uitgeruste keuken: perfect om samen lekker te koken en te eten",
+                "2 knusse slaapkamers met kwaliteitsbedden",
+                "2 moderne badkamers, waarvan één aangepast voor mensen met beperkte mobiliteit"
+            ]
+        },
+        {
+            icon: "fa-solid fa-bed",
+            title: "Eerste en tweede verdieping: L'Horizon",
+            items: [
+                "Knusse, lichte woonkamer met grote ramen op het terras",
+                "Open, uitgeruste keuken om zonder gedoe te koken",
+                "Tweepersoonskamer met hoogwaardige bedden",
+                "Moderne badkamer met ruime douche",
+                "Grote kamer met 4 bedden en een vrij uitzicht over de streek"
+            ]
+        },
+        {
+            icon: "fa-solid fa-screwdriver-wrench",
+            title: "Inbegrepen",
+            items: [
+                "Bedlinnen en handdoeken",
+                "Gratis wifi",
+                "Centrale verwarming",
+                "Parking ter plaatse",
+                "Eigen terras met tuinmeubelen",
+                "Vlotte toegang gelijkvloers voor mensen met beperkte mobiliteit"
+            ]
+        }
+    ] %>
+
+    <%= render "shared/gite_domain_extras" %>
+    
+    <%= render "shared/gite_practical",
+        gite: @gite,
+        arrival_label: "Aankomst & vertrek",
+        image: "cour-interieur-1400.webp",
+        image_alt: "Binnenkoer van de Ferme d'Auwez",
+        srcset: { "cour-interieur-640.webp" => "640w", "cour-interieur-1400.webp" => "1400w" },
+        image_width: 1400,
+        image_height: 1050 %>
+
+    <%= render "shared/gite_booking",
+        gite: @gite,
+        booking_url: lighthouse_url(room: 53737),
+        analytics_emplacement: "fiche_grand_horizon" %>
+</main>

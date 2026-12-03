@@ -4,7 +4,7 @@
             <%= responsive_attachment_tag(
                 photo,
                 :image,
-                alt: photo.get_alt,
+                alt: gallery_alt(photo.get_alt),
                 variant: :small,
                 variants: %i[small medium],
                 sizes: "(max-width: 768px) 90vw, 25vw",

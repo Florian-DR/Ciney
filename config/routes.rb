@@ -1,6 +1,35 @@
 Rails.application.routes.draw do
   devise_for :users
   root to: "pages#home"
+
+  # Versions NL et EN. Ajouter ici chaque page traduite, avec son slug traduit
+  # (voir LocaleHelper::PAGE_PATHS et la base Notion).
+  # Gîtes traduits : même liste que LocaleHelper::TRANSLATED_GITES.
+  translated_gites = /leshirondelles|lhorizon|larbredevie|legrandhorizon/
+
+  scope "nl", defaults: { locale: "nl" }, as: "nl" do
+    get "/", to: "pages#home", as: :root
+    get "gites/de-hele-hoeve", to: "pages#domain", as: :domain
+    get "activiteiten", to: "pages#activities", as: :activities
+    get "over-ons", to: "pages#about", as: :about
+    get "bedrijven", to: "pages#team_buildings", as: :team_buildings
+    post "bedrijven/aanvraag", to: "pages#team_building_inquiry", as: :team_building_inquiries
+    get "contact", to: "pages#contact", as: :contact
+    post "contact", to: "pages#contact_sender"
+    get "gites/:name", to: "gites#show", as: :gite, constraints: { name: translated_gites }
+  end
+
+  scope "en", defaults: { locale: "en" }, as: "en" do
+    get "/", to: "pages#home", as: :root
+    get "cottages/whole-farm", to: "pages#domain", as: :domain
+    get "things-to-do", to: "pages#activities", as: :activities
+    get "about", to: "pages#about", as: :about
+    get "business", to: "pages#team_buildings", as: :team_buildings
+    post "business/request", to: "pages#team_building_inquiry", as: :team_building_inquiries
+    get "contact", to: "pages#contact", as: :contact
+    post "contact", to: "pages#contact_sender"
+    get "cottages/:name", to: "gites#show", as: :gite, constraints: { name: translated_gites }
+  end
   get "/domi", to: "pages#admin", as: "admin"
 
   get "/about", to: "pages#about"
@@ -11,6 +40,10 @@ Rails.application.routes.draw do
 
   get "/contact", to: "pages#contact"
   post "/contact", to: "pages#contact_sender"
+  match "/404", to: "errors#not_found", via: :all
+  match "/422", to: "errors#unprocessable_entity", via: :all
+  match "/500", to: "errors#internal_server_error", via: :all
+
   get "/sitemap.xml", to: "pages#sitemap", defaults: { format: :xml }, as: :sitemap
 
   # get "/reservation", to: "reservations#reservation"

@@ -1,0 +1,78 @@
+<%# L'Arbre de Vie, version NL. Textes : Notion, fiche « L'Arbre de Vie ». %>
+<% content_for :title, "Vakantiehuis 4 personen met binnenzwembad | L'Arbre de Vie" %>
+<% content_for :description, "L'Arbre de Vie biedt plaats aan 4 personen bij Ciney: een knusse, gelijkvloerse gîte, toegankelijk voor mensen met beperkte mobiliteit, met binnenzwembad, sauna en tuin." %>
+<% content_for :social_image, "arbre-1200.webp" %>
+<% content_for :social_image_alt, "De eeuwenoude linde bij zonsondergang, naast gîte L'Arbre de Vie" %>
+<% content_for :uncontainerize, true %>
+<main class="gite-page">
+    <%= responsive_attachment_tag @gite, :main_photo, alt: "De eeuwenoude linde bij zonsondergang", id: "gite-banner", variant: :large, sizes: "100vw", loading: "eager", fetchpriority: "high", decoding: "async" if @gite.main_photo %>
+
+    <%= render "shared/gite_stats", gite: @gite, feature: "Gelijkvloers & toegankelijk voor beperkte mobiliteit", feature_icon: "fa-solid fa-wheelchair" %>
+
+    <section class="gite-intro gite-page-contain">
+        <div class="gite-intro__primary">
+            <h1><%= @gite.name %></h1>
+            <h2 class="heading-h3">Ideaal voor koppels en kleine gezinnen</h2>
+            <p>L'Arbre de Vie is een knus, comfortabel vakantiehuis voor 4 personen, perfect om er even tussenuit te gaan met z'n tweeën, met het gezin of met vrienden. Alles ligt gelijkvloers en is volledig toegankelijk voor mensen met beperkte mobiliteit, zodat iedereen in alle rust kan genieten.</p>
+        </div>
+
+        <div class="gite-intro__secondary">
+            <h2 class="heading-h3">Een knus nest waar eenvoud goed doet</h2>
+            <p>L'Arbre de Vie is gemaakt om samen te zijn en tot rust te komen. Je valt meteen voor de warme sfeer en de praktische indeling. Met de open keuken, de knusse woonkamer en twee comfortabele slaapkamers is het ideaal voor een rustig verblijf.</p>
+            <ul class="gite-intro__highlights">
+                <li><b>Capaciteit:</b> tot <%= @gite.capacity%> personen</li>
+                <li><b>Ideaal voor:</b> koppels, kleine gezinnen, mensen met beperkte mobiliteit</li>
+                <li><b>Sfeer:</b> rustig, knus en praktisch</li>
+                <li><b>Uitbreidbaar:</b> samen met L'Horizon wordt het Le Grand Horizon</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="galerie" class="gite-gallery-section">
+        <div class="gite-page-contain">
+            <p class="gite-section-kicker">De gîte in beeld</p>
+            <h2>Ontdek <%= @gite.name %></h2>
+            <%= render "shared/gite_gallery", gite: @gite %>
+        </div>
+    </section>
+
+    <%= render "shared/gite_spaces", sections: [
+        {
+            icon: "fa-solid fa-house",
+            title: "Praktisch en van alle comfort voorzien",
+            items: [
+                "Knusse woonkamer met zithoek en veel daglicht",
+                "Open, uitgeruste keuken: perfect om samen lekker te koken en te eten",
+                "2 knusse slaapkamers met kwaliteitsbedden",
+                "2 moderne badkamers, waarvan één aangepast voor mensen met beperkte mobiliteit"
+            ]
+        },
+        {
+            icon: "fa-solid fa-screwdriver-wrench",
+            title: "Inbegrepen",
+            items: [
+                "Bedlinnen en handdoeken",
+                "Gratis wifi",
+                "Centrale verwarming",
+                "Parking ter plaatse",
+                "Vlotte toegang voor mensen met beperkte mobiliteit"
+            ]
+        }
+    ] %>
+
+    <%= render "shared/gite_domain_extras" %>
+    
+    <%= render "shared/gite_practical",
+        gite: @gite,
+        arrival_label: "Aankomst & vertrek",
+        image: "arbre-1200.webp",
+        image_alt: "De eeuwenoude linde bij zonsondergang",
+        srcset: { "arbre-640.webp" => "640w", "arbre-1200.webp" => "1200w" },
+        image_width: 1200,
+        image_height: 1600 %>
+
+    <%= render "shared/gite_booking",
+        gite: @gite,
+        booking_url: lighthouse_url(room: 53682),
+        analytics_emplacement: "fiche_arbre_de_vie" %>
+</main>

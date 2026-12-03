@@ -1,0 +1,24 @@
+<% content_for :title, "Pagina niet gevonden | Ferme d'Auwez" %>
+<% content_for :description, "De pagina die je zoekt bestaat niet of is verhuisd." %>
+<% content_for :robots, "noindex, follow" %>
+<main class="not-found" aria-labelledby="not-found-title">
+    <div class="not-found__content">
+        <p class="not-found__eyebrow">Fout 404</p>
+        <h1 id="not-found-title">Zelfs zwaluwen vliegen weleens verkeerd</h1>
+        <p>De pagina die je zoekt bestaat niet of is verhuisd. Geen zorgen, de hoeve is nooit ver weg.</p>
+        <div class="not-found__actions">
+            <%= link_to "Terug naar de homepage", localized_path("home"), class: "not-found__home" %>
+        </div>
+        <ul class="not-found__links">
+            <li><%= link_to "Ontdek onze gîtes", "#{localized_path("home")}#gites" %></li>
+            <li><%= link_to "Stuur ons een bericht", localized_path("contact") %></li>
+        </ul>
+    </div>
+    <%= image_tag "coucher-de-soleil-960.webp",
+        srcset: { "coucher-de-soleil-960.webp" => "960w", "coucher-de-soleil-1920.webp" => "1920w" },
+        sizes: "(max-width: 768px) 100vw, 50vw",
+        alt: "De Ferme d'Auwez vanuit de lucht bij zonsondergang",
+        class: "not-found__image",
+        width: 960, height: 720,
+        decoding: "async" %>
+</main>

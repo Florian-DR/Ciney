@@ -1,0 +1,231 @@
+<%# Activités, version NL. Textes : Notion, fiche « Activités ». Noms officiels des promenades laissés en français. %>
+<% content_for :title, "Wat te doen rond Ciney en in de Condroz | Ferme d'Auwez" %>
+<% content_for :description, "Wandelingen, fietsroutes, goede adresjes en uitstappen rond de Ferme d'Auwez, in Ciney en de Condroz, aan de rand van de Ardennen." %>
+
+<% trace_titles = { "Mise en selle" => "In het zadel", "À vos clips !" => "Inklikken maar!", "Parcourir le Condroz" => "De Condroz doorkruisen", "Running du matin" => "Ochtendloopje", "Découverte des environs" => "De omgeving verkennen", "Exploration poussée" => "Verder op verkenning" } %>
+<% trace_categories = { "À vélo" => "Met de fiets", "En courant" => "Al lopend" } %>
+<main class="activities-page">
+    <%###### Hero Section ######%>
+    <header class="activities-hero">
+        <picture>
+            <source media="(max-width: 768px)" srcset="<%= asset_path("activities-hero-960.webp") %>">
+            <%= image_tag "activities-hero-1920.webp",
+                alt: "Wandelpad en fietsers in het glooiende landschap van de Condroz",
+                width: 1920,
+                height: 768,
+                fetchpriority: "high",
+                decoding: "async" %>
+        </picture>
+        <div class="activities-hero__shade"></div>
+        <div class="activities-hero__content contain">
+            <p class="activities-eyebrow">Rond de Ferme d'Auwez</p>
+            <h1>De Condroz voor de deur</h1>
+            <p>Een dag in het groen, een fietstocht of een lekker etentje: dit zijn onze tips om ten volle van je verblijf te genieten.</p>
+            <a href="#balades" class="activities-hero__link">Op verkenning <i class="fa-solid fa-arrow-down"></i></a>
+        </div>
+    </header>
+
+    <%###### Introduction Section ######%>
+    <section class="activities-intro contain">
+        <p class="activities-kicker">Onze tips, vlak bij Ciney</p>
+        <h2>Voor ieder een eigen avontuur</h2>
+        <p>Natuur, erfgoed en lekker eten liggen hier op een paar kilometer van de hoeve. We zetten onze favorieten op een rij, samen met een paar routes om op zak te hebben.</p>
+        <nav class="activities-shortcuts" aria-label="Snel naar een categorie">
+            <a href="#balades"><i class="fa-solid fa-person-hiking"></i> Wandelingen</a>
+            <a href="#traces"><i class="fa-solid fa-route"></i> GPX-routes</a>
+            <a href="#incontournables"><i class="fa-solid fa-star"></i> Ontdekken</a>
+            <a href="#restaurants"><i class="fa-solid fa-utensils"></i> Restaurants</a>
+            <a href="#agenda"><i class="fa-regular fa-calendar"></i> Agenda</a>
+        </nav>
+    </section>
+
+    <%###### Promenades Section ######%>
+    <section id="balades" class="activities-section activities-walks contain">
+        <div class="activities-heading">
+            <div>
+                <p class="activities-kicker">Even naar buiten</p>
+                <h2>Drie wandelingen om mee te beginnen</h2>
+            </div>
+            <p>Bewegwijzerde lussen tussen stad, dorpjes en het platteland van de Condroz. Kijk altijd even de route en de omstandigheden na voor je vertrekt.</p>
+        </div>
+
+        <div class="walk-grid">
+            <article class="walk-card">
+                <span class="walk-card__number">01</span>
+                <i class="fa-solid fa-tree walk-card__icon"></i>
+                <p class="activity-meta">Vanaf Auwez · ongeveer 12 km · rode bewegwijzering</p>
+                <h3>Le Bois des 6 Frères</h3>
+                <p>De officiële lus start in Pessoux, maar loopt langs Auwez, ter hoogte van de Lincia-beek. Je kunt dus te voet aansluiten, vlak bij de hoeve.</p>
+                <a href="https://www.cirkwi.com/fr/circuit/156044-ciney-pessoux-promenade-du-bois-des-6-freres" target="_blank" rel="noopener" class="walk-card__link">
+                    Bekijk de route <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </article>
+            <article class="walk-card">
+                <span class="walk-card__number">02</span>
+                <i class="fa-solid fa-city walk-card__icon"></i>
+                <p class="activity-meta">Ciney · 6,6 km · groene bewegwijzering</p>
+                <h3>La promenade du Blanc Bleu</h3>
+                <p>Een lus vanaf de Place Monseu om Ciney te ontdekken en al snel het omliggende platteland in te trekken.</p>
+                <a href="https://www.cirkwi.com/fr/circuit/159126-la-promenade-du-blanc-bleu-a-ciney-entre-ville-nature-et-patrimoine" target="_blank" rel="noopener" class="walk-card__link">
+                    Bekijk de route <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </article>
+            <article class="walk-card">
+                <span class="walk-card__number">03</span>
+                <i class="fa-solid fa-water walk-card__icon"></i>
+                <p class="activity-meta">Chevetogne · 4,9 km · groene bewegwijzering</p>
+                <h3>La promenade de l'Ywoigne</h3>
+                <p>Een landelijke lus vanaf de kerk van Chevetogne, langs dorpserfgoed, akkers en weiden en de omgeving van het klooster.</p>
+                <a href="https://www.cirkwi.com/fr/circuit/156042-ciney-chevetogne-promenade-de-l-ywoigne" target="_blank" rel="noopener" class="walk-card__link">
+                    Bekijk de route <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </article>
+        </div>
+        <div class="activities-centered-link">
+            <a href="https://www.ciney.be/culture-et-loisirs/tourisme/balades-nature/balades-et-nature/balades-pedestres" target="_blank" rel="noopener" class="button">
+                Bekijk alle bewegwijzerde wandelingen
+            </a>
+        </div>
+    </section>
+
+    <%###### Traces GPX Section ######%>
+    <section id="traces" class="activities-section activities-traces">
+        <div class="contain">
+            <div class="activities-heading activities-heading--center">
+                <div>
+                    <p class="activities-kicker">De hoeve als vertrekpunt</p>
+                    <h2>Onze routes om mee te nemen</h2>
+                </div>
+                <p>Ontdek onze eigen lussen die aan de hoeve vertrekken: bekijk ze eerst op de kaart en download dan de GPX-route voor je favoriete app.</p>
+            </div>
+
+            <div class="trace-groups">
+                <% @gpx_trace_groups.each do |group| %>
+                    <div class="trace-group">
+                        <h3><i class="fa-solid <%= group[:icon] %>"></i> <%= trace_categories.fetch(group[:category], group[:category]) %></h3>
+                        <div class="trace-list">
+                            <% group[:traces].each do |trace| %>
+                                <article class="trace-card">
+                                    <div class="trace-card__content">
+                                        <h4><%= trace_titles.fetch(trace[:title], trace[:title]) %></h4>
+                                        <div class="trace-stats">
+                                            <span><i class="fa-solid fa-ruler-horizontal"></i> <%= trace[:distance] %></span>
+                                            <span><i class="fa-solid fa-mountain"></i> <%= trace[:elevation] %> hm</span>
+                                        </div>
+                                    </div>
+                                    <% if gpx_available?(trace[:file]) %>
+                                        <div class="trace-actions">
+                                            <%= link_to gpx_studio_url(trace[:file]), target: "_blank", rel: "noopener", class: "trace-preview", aria: { label: "Bekijk #{trace_titles.fetch(trace[:title], trace[:title])} op een kaart met gpx.studio" } do %>
+                                                <i class="fa-solid fa-map"></i><span>Bekijk de route</span>
+                                            <% end %>
+                                            <%= link_to "/gpx/#{trace[:file]}", download: trace[:file], class: "trace-download", aria: { label: "Download #{trace_titles.fetch(trace[:title], trace[:title])} als GPX-bestand" } do %>
+                                                <i class="fa-solid fa-download"></i><span>GPX</span>
+                                            <% end %>
+                                        </div>
+                                    <% else %>
+                                        <span class="trace-download trace-download--pending" title="Het bestand volgt binnenkort">
+                                            <i class="fa-regular fa-clock"></i><span>Binnenkort</span>
+                                        </span>
+                                    <% end %>
+                                </article>
+                            <% end %>
+                        </div>
+                    </div>
+                <% end %>
+            </div>
+            <p class="trace-disclaimer"><i class="fa-solid fa-circle-info"></i> De routes zijn ter info. Pas je tocht aan je niveau, je zin en de staat van de paden aan.</p>
+        </div>
+    </section>
+
+    <%###### Incontournables Section ######%>
+    <section id="incontournables" class="activities-section activities-section--green">
+        <div class="contain">
+            <div class="activities-heading">
+                <div>
+                    <p class="activities-kicker">Twee toppers</p>
+                    <h2>Vlak bij de hoeve</h2>
+                </div>
+                <p>Twee uitstappen die je makkelijk inpast in je verblijf, of je nu met het gezin komt, met vrienden of voor een culinair weekend.</p>
+            </div>
+
+            <div class="featured-activities">
+                <article class="featured-activity featured-activity--nature">
+                    <div class="featured-activity__icon"><i class="fa-solid fa-tree"></i></div>
+                    <p class="activity-meta">Natuur · gezin · hele dag</p>
+                    <h3>Het Domein van Chevetogne</h3>
+                    <p>Een uitgestrekt provinciaal domein met wandelingen, tuinen, speeltuinen en natuur om te ontdekken. Een vaste waarde met kinderen, maar even fijn voor een lange dag in het groen.</p>
+                    <a href="https://www.domainedechevetogne.be/" target="_blank" rel="noopener" class="activity-arrow-link">
+                        Je bezoek voorbereiden <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </article>
+
+                <article class="featured-activity featured-activity--gourmet">
+                    <div class="featured-activity__icon"><i class="fa-solid fa-cookie-bite"></i></div>
+                    <p class="activity-meta">Lekkernijen · vakmanschap · Leignon</p>
+                    <h3>Het Kasteel van Leignon</h3>
+                    <p>Op een paar minuten van de hoeve vind je een ambachtelijke chocolaterie en een brouwerij. Ontdek hun creaties, plan een proeverij of blijf eten aan de tafel van het kasteel.</p>
+                    <div class="featured-activity__links">
+                        <a href="https://www.leignon.com/la-chocolaterie" target="_blank" rel="noopener">De chocolaterie <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                        <a href="https://www.leignon.com/" target="_blank" rel="noopener">De brouwerij <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <%###### Restaurants Section ######%>
+    <section id="restaurants" class="activities-section activities-restaurants contain">
+        <div class="activities-heading">
+            <div>
+                <p class="activities-kicker">Na inspanning komt ontspanning</p>
+                <h2>Onze favorieten</h2>
+            </div>
+            <p>Drie restaurants met elk hun eigen karakter, om de dag af te sluiten met een lekkere maaltijd. Kijk de openingsuren na en reserveer op voorhand.</p>
+        </div>
+
+        <div class="restaurant-grid">
+            <article class="restaurant-card">
+                <div class="restaurant-card__top"><i class="fa-solid fa-wine-glass"></i><span>Leignon</span></div>
+                <h3>L'Auberge du Château</h3>
+                <p>Een gastronomische ervaring in het bijzondere kader van het Kasteel van Leignon.</p>
+                <a href="https://www.leignon.com/restaurant" target="_blank" rel="noopener">Ontdek het restaurant <i class="fa-solid fa-arrow-right"></i></a>
+            </article>
+            <article class="restaurant-card">
+                <div class="restaurant-card__top"><i class="fa-solid fa-leaf"></i><span>Ciney</span></div>
+                <h3>Tilia</h3>
+                <p>Een hedendaagse keuken met lokale producten en producenten in de hoofdrol.</p>
+                <a href="https://www.restotilia.be/" target="_blank" rel="noopener">Ontdek het restaurant <i class="fa-solid fa-arrow-right"></i></a>
+            </article>
+            <article class="restaurant-card">
+                <div class="restaurant-card__top"><i class="fa-solid fa-pizza-slice"></i><span>Ciney</span></div>
+                <h3>Il San Marino</h3>
+                <p>Een gezellige Italiaan voor pizza's en specialiteiten, gewoon lekker en zonder poespas.</p>
+                <a href="https://sanmarino.be/" target="_blank" rel="noopener">Ontdek het restaurant <i class="fa-solid fa-arrow-right"></i></a>
+            </article>
+        </div>
+    </section>
+
+    <%###### Agenda Section ######%>
+    <section id="agenda" class="activities-agenda contain">
+        <div class="activities-agenda__icon"><i class="fa-regular fa-calendar-days"></i></div>
+        <div class="activities-agenda__content">
+            <p class="activities-kicker">Vandaag en morgen</p>
+            <h2>Wat is er te doen in de streek?</h2>
+            <p>Markten, concerten, dorpsfeesten, rommelmarkten of grote evenementen in Ciney Expo: kijk in de officiële agenda's wat er tijdens je verblijf op het programma staat.</p>
+            <div class="activities-agenda__links">
+                <a href="https://www.ciney.be/je-trouve/agenda" target="_blank" rel="noopener" class="button">Agenda van de stad Ciney</a>
+                <a href="https://www.cineyexpo.info/" target="_blank" rel="noopener" class="activities-agenda__secondary-link">Agenda van Ciney Expo (in het Frans) <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <%###### Contact Section ######%>
+    <section class="activities-cta">
+        <div class="contain">
+            <p class="activities-kicker">Je verblijf, op je eigen ritme</p>
+            <h2>Een vraag of een speciale wens?</h2>
+            <p>We kennen de streek goed en geven je graag tips, afgestemd op het seizoen, het weer en jullie gezelschap.</p>
+            <%= link_to "Neem contact op", localized_path("contact"), class: "button" %>
+        </div>
+    </section>
+</main>

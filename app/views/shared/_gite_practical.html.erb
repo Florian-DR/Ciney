@@ -1,17 +1,17 @@
 <section class="gite-practical gite-page-contain">
   <div class="gite-practical__content">
-    <p class="gite-section-kicker">Préparer votre séjour</p>
-    <h2>Informations pratiques</h2>
-    <h3>Tout ce qu’il faut savoir avant votre arrivée</h3>
+    <p class="gite-section-kicker"><%= t("gites.practical.kicker") %></p>
+    <h2><%= t("gites.practical.title") %></h2>
+    <h3><%= t("gites.practical.subtitle") %></h3>
     <ul class="gite-practical__list">
-      <li><strong>Capacité :</strong> jusqu'à <%= gite.capacity %> personnes</li>
-      <li><strong>Séjour minimum :</strong> 2 nuits</li>
+      <li><strong><%= t("gites.practical.capacity_label") %></strong> <%= t("gites.practical.capacity_value", capacity: gite.capacity) %></li>
+      <li><strong><%= t("gites.practical.min_stay_label") %></strong> <%= t("gites.practical.min_stay_value") %></li>
       <li>
-        <strong><%= arrival_label %> :</strong>
-        <span>Arrivée : entre 16h et 19h</span>
-        <span>Départ : le dimanche avant 16h et en semaine avant 10h30</span>
+        <strong><%= t("gites.practical.arrival_label", label: arrival_label) %></strong>
+        <span><%= t("gites.practical.arrival") %></span>
+        <span><%= t("gites.practical.departure") %></span>
       </li>
-      <li><strong>Linge de maison fourni :</strong> draps et serviettes inclus</li>
+      <li><strong><%= t("gites.practical.linen_label") %></strong> <%= t("gites.practical.linen_value") %></li>
     </ul>
   </div>
   <%= image_tag image,
