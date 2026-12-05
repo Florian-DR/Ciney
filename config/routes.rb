@@ -11,6 +11,10 @@ Rails.application.routes.draw do
 
   get "/contact", to: "pages#contact"
   post "/contact", to: "pages#contact_sender"
+  match "/404", to: "errors#not_found", via: :all
+  match "/422", to: "errors#unprocessable_entity", via: :all
+  match "/500", to: "errors#internal_server_error", via: :all
+
   get "/sitemap.xml", to: "pages#sitemap", defaults: { format: :xml }, as: :sitemap
 
   # get "/reservation", to: "reservations#reservation"

@@ -1,0 +1,24 @@
+<% content_for :title, "Page introuvable | La Ferme d’Auwez" %>
+<% content_for :description, "La page que vous cherchez n’existe pas ou a changé d’adresse." %>
+<% content_for :robots, "noindex, follow" %>
+<main class="not-found" aria-labelledby="not-found-title">
+    <div class="not-found__content">
+        <p class="not-found__eyebrow">Erreur 404</p>
+        <h1 id="not-found-title">Même les hirondelles se trompent parfois de chemin</h1>
+        <p>La page que vous cherchez n’existe pas ou a changé d’adresse. Pas d’inquiétude, la ferme n’est jamais bien loin.</p>
+        <div class="not-found__actions">
+            <%= link_to "Retour à l’accueil", root_path, class: "not-found__home" %>
+        </div>
+        <ul class="not-found__links">
+            <li><%= link_to "Découvrir nos gîtes", root_path(anchor: "gites") %></li>
+            <li><%= link_to "Nous écrire", contact_path %></li>
+        </ul>
+    </div>
+    <%= image_tag "coucher-de-soleil-960.webp",
+        srcset: { "coucher-de-soleil-960.webp" => "960w", "coucher-de-soleil-1920.webp" => "1920w" },
+        sizes: "(max-width: 768px) 100vw, 50vw",
+        alt: "La Ferme d’Auwez vue du ciel au coucher du soleil",
+        class: "not-found__image",
+        width: 960, height: 720,
+        decoding: "async" %>
+</main>
