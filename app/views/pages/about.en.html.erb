@@ -4,52 +4,55 @@
 <% content_for :social_image, "about-banner-1200.webp" %>
 <% content_for :social_image_alt, "Swing hanging from the hundred-year-old lime tree, facing the Condroz countryside" %>
 <% content_for :uncontainerize, true %>
-<%= image_tag "about-banner-1200.webp",
-    alt: "Swing hanging from the hundred-year-old lime tree, facing the Condroz countryside",
-    id: "contact-banner",
-    srcset: {
-      "about-banner-768.webp" => "768w",
-      "about-banner-1200.webp" => "1200w"
-    },
-    sizes: "100vw",
-    width: 1200,
-    height: 900,
-    loading: "eager",
-    fetchpriority: "high",
-    decoding: "async" %>
-
 <main class="about-page">
     <%###### En-tête ######%>
-    <header class="about-intro about-contain">
-        <p class="about-kicker">Our story</p>
-        <h1>An old farm, new stories</h1>
-        <p>A few minutes from Ciney, in the heart of the Condroz, an old farm has been carefully renovated to welcome families, friends and teams. People come here to be together, and leave already wanting to come back.</p>
-        <%= link_to "#{localized_path("home")}#gites", class: "button about-button" do %>
-            Discover our cottages <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-        <% end %>
+    <header class="about-hero">
+        <%= image_tag "about-banner-1200.webp",
+            alt: "Swing hanging from the hundred-year-old lime tree, facing the Condroz countryside",
+            class: "about-hero__image",
+            srcset: {
+              "about-banner-768.webp" => "768w",
+              "about-banner-1200.webp" => "1200w"
+            },
+            sizes: "100vw",
+            width: 1200,
+            height: 900,
+            loading: "eager",
+            fetchpriority: "high",
+            decoding: "async" %>
+        <div class="about-intro about-contain">
+            <p class="about-kicker">Our story</p>
+            <h1>An old farm, new stories</h1>
+            <p>A few minutes from Ciney, in the heart of the Condroz, an old farm has been carefully renovated to welcome families, friends and teams. People come here to be together, and leave already wanting to come back.</p>
+            <%= link_to "#{localized_path("home")}#gites", class: "button about-button" do %>
+                Discover our cottages <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            <% end %>
+        </div>
     </header>
 
     <%###### Une ferme pleine d'histoire ######%>
-    <section class="about-history about-contain" aria-labelledby="about-history-title">
-        <div class="about-history__copy">
-            <p class="about-kicker">Then and now</p>
-            <h2 id="about-history-title">A farm full of history</h2>
-            <p>The photo here was taken in 1970. Since then, the farm has been renovated to keep its character: its stones, its beams and its spaces still tell the story of its past. Today it is home to cottages for 4 to 25 guests, an indoor pool and a Barn where everyone comes together. The comfort is modern; the soul is unchanged.</p>
+    <section class="about-history" aria-labelledby="about-history-title">
+        <div class="about-contain about-history__grid">
+            <div>
+                <p class="about-kicker">Then and now</p>
+                <h2 id="about-history-title">A farm full of history</h2>
+                <p>The photo here was taken in 1970. Since then, the farm has been renovated to keep its character: its stones, its beams and its spaces still tell the story of its past. Today it is home to cottages for 4 to 25 guests, an indoor pool and a Barn where everyone comes together. The comfort is modern; the soul is unchanged.</p>
+            </div>
+            <figure class="about-history__photo">
+                <%= image_tag "auwez-1100.webp",
+                    alt: "The Ferme d'Auwez in 1970",
+                    srcset: {
+                      "auwez-640.webp" => "640w",
+                      "auwez-1100.webp" => "1100w"
+                    },
+                    sizes: "(max-width: 768px) 100vw, 45vw",
+                    width: 1100,
+                    height: 807,
+                    loading: "lazy",
+                    decoding: "async" %>
+                <figcaption>1970</figcaption>
+            </figure>
         </div>
-        <figure class="about-history__photo">
-            <%= image_tag "auwez-1100.webp",
-                alt: "The Ferme d'Auwez in 1970",
-                srcset: {
-                  "auwez-640.webp" => "640w",
-                  "auwez-1100.webp" => "1100w"
-                },
-                sizes: "(max-width: 768px) 100vw, 45vw",
-                width: 1100,
-                height: 807,
-                loading: "lazy",
-                decoding: "async" %>
-            <figcaption>1970</figcaption>
-        </figure>
     </section>
 
     <%###### Autour de la ferme ######%>
