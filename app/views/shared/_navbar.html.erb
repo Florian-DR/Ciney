@@ -24,6 +24,7 @@
 
     <%# Phone navbar %>
     <nav class="phone-nav" data-controller="display-toggle" >
+        <%= render "shared/language_switcher", icon_only: true %>
         <div class="nav-button" data-action="click->display-toggle#toggleDisplay">
             <i class="fa-solid fa-bars"></i>
         </div>
@@ -44,7 +45,6 @@
                     <%# <a href="/about" class="nav-link">À propos</a>
                     <a href="/contact" class="nav-link">Contact et accès</a> %>
                     <a href="<%= lighthouse_url %>" target="_blank" rel="noopener" class="button" data-action="click->analytics-consent#trackReservation" data-analytics-consent-emplacement-param="menu"><%= t("site.nav.book") %></a>
-                    <%= render "shared/language_switcher" %>
                 </div>
             </div>
         </div>

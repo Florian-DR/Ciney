@@ -121,7 +121,9 @@ nav{
   }
 
   .phone-nav{
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
     flex: 0 0 auto;
     margin-left: auto;
     font-size: 25px !important;
@@ -172,6 +174,11 @@ nav{
 }
 
 .language-switcher__options{
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 1;
+  min-width: max-content;
   margin: 0;
   padding: 0.25rem 0;
   list-style: none;
@@ -192,17 +199,14 @@ nav{
   }
 }
 
-.desktop-nav .language-switcher__options{
-  position: absolute;
-  top: 100%;
-  right: 0;
-  z-index: 1;
-  min-width: max-content;
-}
-
-.phone-links .language-switcher{
+.phone-nav .language-switcher__toggle{
+  min-width: 44px;
+  min-height: 44px;
   font-size: 22px;
-  text-align: center;
+
+  &::after{
+    content: none;
+  }
 }
 
 @media (max-width: 1400px) and (min-width: 769px) {

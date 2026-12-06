@@ -42,9 +42,11 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
       assert_select ".about-hero h1", text: heading, count: 1
       assert_select ".about-history__grid figure img", count: 1
 
+      assert_select ".desktop-nav .language-switcher summary span", text: locale.upcase, count: 1
+      assert_select ".phone-nav > .language-switcher summary .fa-globe", count: 1
+
       assert_select ".language-switcher", count: 2 do |switchers|
         switchers.each do |switcher|
-          assert_select switcher, "summary span", text: locale.upcase, count: 1
           assert_select switcher, "a", count: 2
           about_pages.except(locale).each do |alternate, (alternate_path, _)|
             assert_select switcher, "a[hreflang='#{alternate}'][href='#{alternate_path}']",

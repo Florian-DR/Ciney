@@ -2,7 +2,11 @@
 <% active_language = languages.find { |link| link[:current] } %>
 <details class="language-switcher">
   <summary class="language-switcher__toggle" aria-label="<%= t("site.nav.language") %> (<%= active_language[:name] %>)">
-    <span lang="<%= active_language[:locale] %>"><%= active_language[:locale].upcase %></span>
+    <% if local_assigns[:icon_only] %>
+      <i class="fa-solid fa-globe" aria-hidden="true"></i>
+    <% else %>
+      <span lang="<%= active_language[:locale] %>"><%= active_language[:locale].upcase %></span>
+    <% end %>
   </summary>
   <ul class="language-switcher__options">
     <% languages.each do |link| %>
