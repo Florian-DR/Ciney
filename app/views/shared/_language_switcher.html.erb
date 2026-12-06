@@ -1,16 +1,13 @@
-<%# Sélecteur de langue : lien vers la même page dans l'autre langue, pas de
-    drapeaux, aucune redirection automatique. compact: true affiche FR · NL · EN
-    (menu ordinateur, déjà chargé) avec le nom complet pour les lecteurs d'écran. %>
-<% compact = local_assigns.fetch(:compact, false) %>
-<ul class="language-switcher<%= " language-switcher--compact" if compact %>" aria-label="<%= t("site.nav.language") %>">
-  <% language_switcher_links.each do |link| %>
-    <% label = compact ? link[:locale].upcase : link[:name] %>
-    <li>
-      <% if link[:current] %>
-        <span class="language-switcher__current" aria-current="true" lang="<%= link[:locale] %>"<% if compact %> aria-label="<%= link[:name] %>"<% end %>><%= label %></span>
-      <% else %>
-        <a href="<%= link[:path] %>" hreflang="<%= link[:locale] %>" lang="<%= link[:locale] %>"<% if compact %> aria-label="<%= link[:name] %>" title="<%= link[:name] %>"<% end %>><%= label %></a>
-      <% end %>
-    </li>
-  <% end %>
-</ul>
+<% languages = language_switcher_links %>
+<% active_language = languages.find { |link| link[:current] } %>
+<details class="language-switcher">
+  <summary class="language-switcher__toggle" aria-label="<%= t("site.nav.language") %> (<%= active_language[:name] %>)">
+    <span lang="<%= active_language[:locale] %>"><%= active_language[:locale].upcase %></span>
+  </summary>
+  <ul class="language-switcher__options">
+    <% languages.each do |link| %>
+      <% next if link[:current] %>
+      <li><%= link_to link[:locale].upcase, link[:path], hreflang: link[:locale], lang: link[:locale], aria: { label: link[:name] } %></li>
+    <% end %>
+  </ul>
+</details>
