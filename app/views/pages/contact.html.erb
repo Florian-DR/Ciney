@@ -1,10 +1,10 @@
-<% content_for :title, "Contact et accès | La Ferme d’Auwez à Ciney" %>
-<% content_for :description, "Contactez la Ferme d’Auwez et préparez votre arrivée : Route d’Auwez 1 à Ciney, accès, gares proches et informations pratiques pour votre séjour." %>
+<% content_for :title, t(".seo.title") %>
+<% content_for :description, t(".seo.description") %>
 <% content_for :social_image, "coucher-de-soleil-1920.webp" %>
-<% content_for :social_image_alt, "Coucher de soleil sur la campagne autour de la Ferme d’Auwez" %>
+<% content_for :social_image_alt, t(".seo.social_image_alt") %>
 <% content_for :uncontainerize, true %>
 <%= image_tag "coucher-de-soleil-1920.webp",
-    alt: "Coucher de soleil sur le panorama de la Ferme d'Auwez",
+    alt: t(".intro.image_alt"),
     id: "contact-banner",
     srcset: {
       "coucher-de-soleil-960.webp" => "960w",
@@ -17,22 +17,22 @@
     fetchpriority: "high",
     decoding: "async" %>
 
-<div id="contact" class="contain">   
+<div id="contact" class="contain">
 
     <%####  Contact et Information  #####%>
-    <h1 class="heading-h3">Une question ?</h1>
-    <p>Que ce soit pour une réservation, un devis ou toute autre question, contactez-nous. Nous vous répondrons au plus vite.</p>
+    <h1 class="heading-h3"><%= t(".intro.heading") %></h1>
+    <p><%= t(".intro.description") %></p>
 
     <div id="contact-info">
         <div id="demande" class="form-container">
-            <h2 class="heading-h3">📩 Contactez-nous</h2>
+            <h2 class="heading-h3"><%= t(".form.heading") %></h2>
             <%= turbo_frame_tag "contact_inquiry" do %>
                 <% if @contact_form_success.present? %>
                     <div class="contact-form-success" role="status">
                         <i class="fa-solid fa-circle-check"></i>
                         <div>
                             <p><%= @contact_form_success %></p>
-                            <p>Nous revenons vers vous rapidement.</p>
+                            <p><%= t(".form.description") %></p>
                         </div>
                     </div>
                 <% end %>
@@ -44,84 +44,84 @@
                             <% if @contact_form_error.present? %>
                                 <p><%= @contact_form_error %></p>
                                 <p>
-                                    Vous pouvez toujours nous écrire directement à
+                                    <%= t(".form.vous_pouvez_toujours_nous_ecrire") %>
                                     <%= mail_to ENV["GMAIL_ADDRESS"], ENV["GMAIL_ADDRESS"] %>.
                                 </p>
                             <% else %>
-                                <p>Nous n’avons pas encore pu envoyer votre message.</p>
-                                <p>Corrigez les champs signalés ci-dessous, puis réessayez.</p>
+                                <p><%= t(".form.description_nous_navons_pas_encore_pu") %></p>
+                                <p><%= t(".form.description_corrigez_les_champs_signales_ci") %></p>
                             <% end %>
                         </div>
                     </div>
                 <% end %>
 
                 <%= form_with model: @contact_inquiry,
-                    url: contact_path(anchor: "demande"),
+                    url: "#{localized_path("contact")}#demande",
                     class: "contact-form",
                     html: { novalidate: true } do |form| %>
-                    <p class="contact-form__privacy contact-form__required-note">* Champs obligatoires</p>
+                    <p class="contact-form__privacy contact-form__required-note"><%= t(".form.description_champs_obligatoires") %></p>
 
                     <div class="double-fields">
                         <div class="contact-form__field">
-                            <%= form.label :name, "Nom *" %>
+                            <%= form.label :name, t(".form.name_label") %>
                             <%= form.text_field :name, required: true, maxlength: 120, autocomplete: "family-name", aria: { invalid: @contact_inquiry.errors[:name].any? } %>
                             <%= render "pages/contact_field_errors", inquiry: @contact_inquiry, field: :name %>
                         </div>
                         <div class="contact-form__field">
-                            <%= form.label :first_name, "Prénom *" %>
+                            <%= form.label :first_name, t(".form.first_name_label") %>
                             <%= form.text_field :first_name, required: true, maxlength: 120, autocomplete: "given-name", aria: { invalid: @contact_inquiry.errors[:first_name].any? } %>
                             <%= render "pages/contact_field_errors", inquiry: @contact_inquiry, field: :first_name %>
                         </div>
                     </div>
                     <div class="double-fields">
                         <div class="contact-form__field">
-                            <%= form.label :email, "E-mail *" %>
+                            <%= form.label :email, t(".form.email_label") %>
                             <%= form.email_field :email, required: true, maxlength: 254, autocomplete: "email", aria: { invalid: @contact_inquiry.errors[:email].any? } %>
                             <%= render "pages/contact_field_errors", inquiry: @contact_inquiry, field: :email %>
                         </div>
                         <div class="contact-form__field">
-                            <%= form.label :telephone, "Téléphone *" %>
+                            <%= form.label :telephone, t(".form.telephone_label") %>
                             <%= form.telephone_field :telephone, required: true, maxlength: 40, autocomplete: "tel", aria: { invalid: @contact_inquiry.errors[:telephone].any? } %>
                             <%= render "pages/contact_field_errors", inquiry: @contact_inquiry, field: :telephone %>
                         </div>
                     </div>
                     <div class="contact-form__field">
-                        <%= form.label :message, "Votre message *" %>
+                        <%= form.label :message, t(".form.message_label") %>
                         <%= form.text_area :message, required: true, minlength: 10, maxlength: 3_000, rows: 7, aria: { invalid: @contact_inquiry.errors[:message].any? } %>
                         <%= render "pages/contact_field_errors", inquiry: @contact_inquiry, field: :message %>
                     </div>
 
                     <%= render "shared/protected_form", form: form, action: "contact_inquiry" %>
 
-                    <p class="contact-form__privacy">Vos coordonnées servent uniquement à répondre à cette demande.</p>
-                    <%= form.submit "Envoyer", class: "button contact-form__submit", data: { turbo_submits_with: "Envoi en cours…" }, disabled: Turnstile.site_key.blank? %>
+                    <p class="contact-form__privacy"><%= t(".form.description_vos_coordonnees_servent_uniquement_a") %></p>
+                    <%= form.submit t(".form.submit"), class: "button contact-form__submit", data: { turbo_submits_with: t(".form.turbo_submits_with") }, disabled: Turnstile.site_key.blank? %>
                 <% end %>
             <% end %>
         </div>
 
         <div class="access-container">
-            <h2 class="heading-h3">📍 Accès et informations pratiques</h2>
+            <h2 class="heading-h3"><%= t(".access.heading") %></h2>
             <div class="contacts-info">
-                <i class="fa-solid fa-location-dot"></i><p>Route d’Auwez 1
+                <i class="fa-solid fa-location-dot"></i><p><%= t(".access.description") %>
                     5590 Ciney
-                    Belgique
+                    <%= t(".access.belgique") %>
                 </p>
-                <p><i class="fa-solid fa-car-side"></i> Parking sur place
-                <i class="fa-solid fa-train"></i> Gare la plus proche : Leignon ou Ciney
-                <i class="fa-solid fa-bicycle"></i> Accès direct aux pistes cyclables EuroVélo 5 et RAVeL</p>
+                <p><i class="fa-solid fa-car-side"></i> <%= t(".access.parking_sur_place") %>
+                <i class="fa-solid fa-train"></i> <%= t(".access.gare_la_plus_proche_leignon") %>
+                <i class="fa-solid fa-bicycle"></i> <%= t(".access.acces_direct_aux_pistes_cyclables") %></p>
             </div>
         </div>
     </div>
 
     <%####  Map  #####%>
     <div class="map">
-        <h2 class="heading-h3">Plan d'accès</h2>
-        <iframe class="frame" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3389.9094445526566!2d5.129731238770262!3d50.28120116033405!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c1b774f1edc2b9%3A0x5796df9c9e20a1a7!2sG%C3%AEtes%20%C3%A0%20la%20Ferme%20d&#39;Auwez!5e0!3m2!1sfr!2sbe!4v1742051030968!5m2!1sfr!2sbe" 
-            width="100%" 
-            height="600" 
-            style="border:0;" 
-            allowfullscreen="" 
-            loading="lazy" 
+        <h2 class="heading-h3"><%= t(".map.heading") %></h2>
+        <iframe class="frame" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3389.9094445526566!2d5.129731238770262!3d50.28120116033405!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47c1b774f1edc2b9%3A0x5796df9c9e20a1a7!2sG%C3%AEtes%20%C3%A0%20la%20Ferme%20d&#39;Auwez!5e0!3m2!1s<%= current_locale %>!2sbe!4v1742051030968!5m2!1sfr!2sbe"
+            width="100%"
+            height="600"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
             referrerpolicy="no-referrer-when-downgrade">
         </iframe>
     </div>

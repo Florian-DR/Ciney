@@ -1,0 +1,57 @@
+fr:
+  pages:
+    about:
+      seo:
+        title: "Notre histoire | La Ferme d'Auwez, gîtes à Ciney"
+        description: "Une ancienne ferme du Condroz rénovée avec soin pour accueillir familles, amis et équipes. Découvrez l'histoire de la Ferme d'Auwez et son tilleul centenaire."
+      hero:
+        image_alt: "Balançoire accrochée au tilleul centenaire, face à la campagne du Condroz"
+        eyebrow: "Notre histoire"
+        heading: "Une vieille ferme, de nouvelles histoires"
+        description: "À quelques minutes de Ciney, au cœur du Condroz, une ancienne ferme a été rénovée avec soin pour accueillir familles, amis et équipes. On y vient pour se retrouver, et on repart avec l'envie de revenir."
+        cottages_link: "Découvrir nos gîtes"
+      history:
+        eyebrow: "D'hier à aujourd'hui"
+        heading: "Une ferme pleine d'histoire"
+        description: "La photo ci-contre date de 1970. Depuis, la ferme a été rénovée pour garder son caractère : ses pierres, ses poutres et ses volumes racontent encore son passé. Elle accueille aujourd'hui des gîtes de 4 à 25 personnes, une piscine intérieure et une Grange où l'on se retrouve à plusieurs. Le confort est d'aujourd'hui, l'âme est restée la même."
+        image_alt: "La Ferme d'Auwez en 1970"
+      surroundings:
+        image_alt: "Le tilleul centenaire au coucher du soleil"
+        eyebrow: "Autour de la ferme"
+        heading: "Le Condroz grandeur nature"
+        description: "Ici, le calme se remarque tout de suite. Le milan royal plane au-dessus des prairies, les hirondelles reviennent chaque été, la chouette effraie se fait entendre à la tombée du jour. Et quand le ciel est dégagé, la nuit dévoile ses étoiles, loin des lumières de la ville."
+        lime_tree:
+          heading: "Le tilleul centenaire"
+          description: "Sa balançoire attend petits et grands, face à la campagne"
+        cottages:
+          heading: "Des gîtes de caractère"
+          description: "De 4 à 25 personnes, chacun avec son atmosphère"
+        relaxation:
+          heading: "Se détendre"
+          description: "Piscines intérieure et extérieure, sauna et grand jardin"
+        trails:
+          heading: "Partir à pied ou à vélo"
+          description: "Les sentiers démarrent à la ferme, l'EuroVélo 5 et le RAVeL sont tout proches"
+        activities_link: "Découvrir les activités de la région"
+      hosts:
+        eyebrow: "Une histoire de famille"
+        heading: "Ceux qui vous accueillent"
+        description: "Fabienne et Dominique vous accueillent à la Ferme d'Auwez. Ils connaissent chaque recoin de la ferme et chaque balade des environs, et vous les partageront avec plaisir, selon la saison, la météo et vos envies."
+      values:
+        eyebrow: "Ce qui nous tient à cœur"
+        heading: "L'esprit de la Ferme d'Auwez"
+        authenticity:
+          heading: "Authenticité"
+          description: "Une ferme rénovée dans le respect de son caractère, pas un décor"
+        togetherness:
+          heading: "Convivialité"
+          description: "Des lieux pensés pour se retrouver, du jardin à la Grange"
+        nature:
+          heading: "Respect de la nature"
+          description: "Une ferme qui vit au rythme de la campagne, avec des bornes de recharge et des sentiers au départ de la porte"
+      booking:
+        eyebrow: "Votre séjour commence ici"
+        heading: "Envie de découvrir la ferme par vous-même\u00A0?"
+        description: "Choisissez vos dates ou écrivez-nous : nous serons ravis de vous accueillir."
+        availability_link: "Voir les disponibilités"
+        contact_link: "Nous contacter"

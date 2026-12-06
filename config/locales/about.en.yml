@@ -1,0 +1,57 @@
+en:
+  pages:
+    about:
+      seo:
+        title: "Our story | Ferme d'Auwez, cottages near Ciney"
+        description: "An old Condroz farm, carefully renovated for families, friends and teams. Discover the story of the Ferme d'Auwez and its hundred-year-old lime tree."
+      hero:
+        image_alt: "Swing hanging from the hundred-year-old lime tree, facing the Condroz countryside"
+        eyebrow: "Our story"
+        heading: "An old farm, new stories"
+        description: "A few minutes from Ciney, in the heart of the Condroz, an old farm has been carefully renovated to welcome families, friends and teams. People come here to be together, and leave already wanting to come back."
+        cottages_link: "Discover our cottages"
+      history:
+        eyebrow: "Then and now"
+        heading: "A farm full of history"
+        description: "The photo here was taken in 1970. Since then, the farm has been renovated to keep its character: its stones, its beams and its spaces still tell the story of its past. Today it is home to cottages for 4 to 25 guests, an indoor pool and a Barn where everyone comes together. The comfort is modern; the soul is unchanged."
+        image_alt: "The Ferme d'Auwez in 1970"
+      surroundings:
+        image_alt: "The hundred-year-old lime tree at sunset"
+        eyebrow: "Around the farm"
+        heading: "The Condroz, as nature intended"
+        description: "Here, you notice the quiet straight away. Red kites glide over the meadows, swallows return every summer and the barn owl calls as night falls. And when the sky is clear, the night reveals its stars, far from the city lights."
+        lime_tree:
+          heading: "The hundred-year-old lime tree"
+          description: "Its swing awaits young and old, facing the countryside"
+        cottages:
+          heading: "Cottages with character"
+          description: "For 4 to 25 guests, each with its own feel"
+        relaxation:
+          heading: "Unwind"
+          description: "Indoor and outdoor pools, sauna and a large garden"
+        trails:
+          heading: "On foot or by bike"
+          description: "Trails start at the farm, with EuroVelo 5 and the RAVeL greenways close by"
+        activities_link: "Discover things to do nearby"
+      hosts:
+        eyebrow: "A family story"
+        heading: "Your hosts"
+        description: "Fabienne and Dominique welcome you to the Ferme d'Auwez. They know every corner of the farm and every walk in the area, and will happily share them with you, depending on the season, the weather and what you feel like doing."
+      values:
+        eyebrow: "What matters to us"
+        heading: "The spirit of the Ferme d'Auwez"
+        authenticity:
+          heading: "Authenticity"
+          description: "A farm renovated with respect for its character, not a stage set"
+        togetherness:
+          heading: "Togetherness"
+          description: "Places made for coming together, from the garden to the Barn"
+        nature:
+          heading: "Respect for nature"
+          description: "A farm that lives to the rhythm of the countryside, with EV charging points and trails right from the door"
+      booking:
+        eyebrow: "Your stay starts here"
+        heading: "Ready to discover the farm for yourself?"
+        description: "Choose your dates or drop us a line: we would love to welcome you."
+        availability_link: "Check availability"
+        contact_link: "Contact us"
