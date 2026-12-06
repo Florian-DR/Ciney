@@ -76,6 +76,17 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_includes flash[:notice], "message est bien arrivé"
   end
 
+  test "takes the contact submission locale from the route instead of the query string" do
+    inquiry = valid_contact_params.merge(website: "https://spam.example")
+
+    assert_no_emails do
+      post contact_path(locale: "nl"), params: { contact_inquiry: inquiry }
+    end
+
+    assert_redirected_to contact_path(anchor: "demande")
+    assert_includes flash[:notice], "message est bien arrivé"
+  end
+
   test "uses server-side validation so inline errors can be displayed" do
     get team_buildings_path
 

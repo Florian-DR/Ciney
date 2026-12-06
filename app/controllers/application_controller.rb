@@ -11,7 +11,7 @@ class ApplicationController < ActionController::Base
     end
 
     def requested_locale
-      locale = params[:locale].to_s
+      locale = request.path_parameters[:locale].to_s
       %w[nl en].include?(locale) ? locale : I18n.default_locale
     end
     def all_gites
