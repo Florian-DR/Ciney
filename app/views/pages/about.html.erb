@@ -1,88 +1,156 @@
-<% content_for :title, "La Ferme d’Auwez : gîtes de caractère à Ciney" %>
-<% content_for :description, "Découvrez l’histoire et les valeurs de la Ferme d’Auwez, ancienne ferme rénovée en gîtes de caractère au cœur de la campagne de Ciney." %>
+<% content_for :title, "Notre histoire | La Ferme d'Auwez, gîtes à Ciney" %>
+<% content_for :description, "Une ancienne ferme du Condroz rénovée avec soin pour accueillir familles, amis et équipes. Découvrez l'histoire de la Ferme d'Auwez et son tilleul centenaire." %>
 <% content_for :social_image, "about-banner-1200.webp" %>
-<% content_for :social_image_alt, "Balançoire dans le jardin de la Ferme d’Auwez à Ciney" %>
+<% content_for :social_image_alt, "Balançoire accrochée au tilleul centenaire, face à la campagne du Condroz" %>
 <% content_for :uncontainerize, true %>
-<%= image_tag "about-banner-1200.webp",
-    alt: "Balançoire accrochée à un arbre devant une vue verdoyante",
-    id: "contact-banner",
-    srcset: {
-      "about-banner-768.webp" => "768w",
-      "about-banner-1200.webp" => "1200w"
-    },
-    sizes: "100vw",
-    width: 1200,
-    height: 900,
-    loading: "eager",
-    fetchpriority: "high",
-    decoding: "async" %>
-
-<div id="about" class="contain">
-    <div>
-        <h1 class="heading-h3">Découvrez la Ferme d’Auwez</h1>
-        <p class="heading-h4">🏡 La Ferme d’Auwez, un havre de paix alliant charme et confort</p>
-        <p>Rénovée avec passion, la Ferme d’Auwez offre un cadre chaleureux et ressourçant. Que ce soit en famille, entre amis ou pour un événement, profitez d’un séjour alliant authenticité et bien-être en pleine nature.</p>
-    </div>
-    <div id="cadre" class="about-section">
-        <%= image_tag "arbre-1200.webp",
-            alt: "Arbre au coucher de soleil",
-            id: "img-abre",
+<main class="about-page">
+    <%###### En-tête ######%>
+    <header class="about-hero">
+        <%= image_tag "about-banner-1200.webp",
+            alt: "Balançoire accrochée au tilleul centenaire, face à la campagne du Condroz",
+            class: "about-hero__image",
             srcset: {
-              "arbre-640.webp" => "640w",
-              "arbre-1200.webp" => "1200w"
+              "about-banner-768.webp" => "768w",
+              "about-banner-1200.webp" => "1200w"
             },
-            sizes: "(max-width: 768px) 100vw, 50vw",
+            sizes: "100vw",
             width: 1200,
-            height: 1600,
-            loading: "lazy",
+            height: 900,
+            loading: "eager",
+            fetchpriority: "high",
             decoding: "async" %>
-        <div class="section-container">
+        <div class="about-intro about-contain">
+            <p class="about-kicker">Notre histoire</p>
+            <h1>Une vieille ferme, de nouvelles histoires</h1>
+            <p>À quelques minutes de Ciney, au cœur du Condroz, une ancienne ferme a été rénovée avec soin pour accueillir familles, amis et équipes. On y vient pour se retrouver, et on repart avec l'envie de revenir.</p>
+            <%= link_to root_path(anchor: "gites"), class: "button about-button" do %>
+                Découvrir nos gîtes <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            <% end %>
+        </div>
+    </header>
+
+    <%###### Une ferme pleine d'histoire ######%>
+    <section class="about-history" aria-labelledby="about-history-title">
+        <div class="about-contain about-history__grid">
             <div>
-                <h2 class="heading-h3">Un cadre unique pour une expérience inoubliable</h2>
-                <h3 class="heading-h4">📍 Nature, calme et bien-être à portée de main</h3>
-                <p>🌿 <b>Un écrin de nature</b> – Profitez d’un cadre paisible avec une vue dégagée sur la campagne
-                🏡 <b>Des gîtes de caractère</b> – Hébergements alliant charme, confort et authenticité
-                💆 <b>Détente et bien-être</b> – Piscine intérieure, sauna et vastes espaces extérieurs
-                🚴 <b>Un point de départ idéal</b> – Accès direct aux sentiers de randonnée et pistes cyclables</p>
+                <p class="about-kicker">D'hier à aujourd'hui</p>
+                <h2 id="about-history-title">Une ferme pleine d'histoire</h2>
+                <p>La photo ci-contre date de 1970. Depuis, la ferme a été rénovée pour garder son caractère : ses pierres, ses poutres et ses volumes racontent encore son passé. Elle accueille aujourd'hui des gîtes de 4 à 25 personnes, une piscine intérieure et une Grange où l'on se retrouve à plusieurs. Le confort est d'aujourd'hui, l'âme est restée la même.</p>
+            </div>
+            <figure class="about-history__photo">
+                <%= image_tag "auwez-1100.webp",
+                    alt: "La Ferme d'Auwez en 1970",
+                    srcset: {
+                      "auwez-640.webp" => "640w",
+                      "auwez-1100.webp" => "1100w"
+                    },
+                    sizes: "(max-width: 768px) 100vw, 45vw",
+                    width: 1100,
+                    height: 807,
+                    loading: "lazy",
+                    decoding: "async" %>
+                <figcaption>1970</figcaption>
+            </figure>
+        </div>
+    </section>
+
+    <%###### Autour de la ferme ######%>
+    <section class="about-surroundings" aria-labelledby="about-surroundings-title">
+        <div class="about-contain about-surroundings__grid">
+            <%= image_tag "arbre-1200.webp",
+                alt: "Le tilleul centenaire au coucher du soleil",
+                class: "about-surroundings__image",
+                srcset: {
+                  "arbre-640.webp" => "640w",
+                  "arbre-1200.webp" => "1200w"
+                },
+                sizes: "(max-width: 768px) 100vw, 40vw",
+                width: 1200,
+                height: 1600,
+                loading: "lazy",
+                decoding: "async" %>
+            <div>
+                <p class="about-kicker">Autour de la ferme</p>
+                <h2 id="about-surroundings-title">Le Condroz grandeur nature</h2>
+                <p>Ici, le calme se remarque tout de suite. Le milan royal plane au-dessus des prairies, les hirondelles reviennent chaque été, la chouette effraie se fait entendre à la tombée du jour. Et quand le ciel est dégagé, la nuit dévoile ses étoiles, loin des lumières de la ville.</p>
+                <ul class="about-features">
+                    <li>
+                        <i class="fa-solid fa-tree" aria-hidden="true"></i>
+                        <div><h3>Le tilleul centenaire</h3><p>Sa balançoire attend petits et grands, face à la campagne</p></div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-house" aria-hidden="true"></i>
+                        <div><h3>Des gîtes de caractère</h3><p>De 4 à 25 personnes, chacun avec son atmosphère</p></div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-water-ladder" aria-hidden="true"></i>
+                        <div><h3>Se détendre</h3><p>Piscines intérieure et extérieure, sauna et grand jardin</p></div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-person-hiking" aria-hidden="true"></i>
+                        <div><h3>Partir à pied ou à vélo</h3><p>Les sentiers démarrent à la ferme, l'EuroVélo 5 et le RAVeL sont tout proches</p></div>
+                    </li>
+                </ul>
+                <%= link_to activities_path, class: "about-text-link" do %>
+                    Découvrir les activités de la région <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                <% end %>
             </div>
         </div>
-    </div>
+    </section>
 
+    <%###### Ceux qui vous accueillent ######%>
+    <section class="about-hosts about-contain" aria-labelledby="about-hosts-title">
+        <p class="about-kicker">Une histoire de famille</p>
+        <h2 id="about-hosts-title">Ceux qui vous accueillent</h2>
+        <p>Fabienne et Dominique vous accueillent à la Ferme d'Auwez. Ils connaissent chaque recoin de la ferme et chaque balade des environs, et vous les partageront avec plaisir, selon la saison, la météo et vos envies.</p>
+    </section>
 
+    <%###### Ce qui nous tient à cœur ######%>
+    <section class="about-values about-contain" aria-labelledby="about-values-title">
+        <div class="about-values__heading">
+            <p class="about-kicker">Ce qui nous tient à cœur</p>
+            <h2 id="about-values-title">L'esprit de la Ferme d'Auwez</h2>
+        </div>
+        <div class="about-values__grid">
+            <article>
+                <h3>Authenticité</h3>
+                <p>Une ferme rénovée dans le respect de son caractère, pas un décor</p>
+            </article>
+            <article>
+                <h3>Convivialité</h3>
+                <p>Des lieux pensés pour se retrouver, du jardin à la Grange</p>
+            </article>
+            <article>
+                <h3>Respect de la nature</h3>
+                <p>Une ferme qui vit au rythme de la campagne, avec des bornes de recharge et des sentiers au départ de la porte</p>
+            </article>
+        </div>
+    </section>
 
-
-    <div class="about-section">
-        <%####  Histoire  #####%>
-        <div class="section-container">
-            <div>
-                <h2 class="heading-h3">Une ferme pleine d’histoire</h2>
-                <h3 class="heading-h4">📍 D’une ferme d’époque à un lieu de partage et de sérénité</h3>
-                <p>Chargée d’histoire, la Ferme d’Auwez a été soigneusement restaurée pour <b>préserver son âme tout en offrant un confort optimal</b>. 
-                Chaque pierre et chaque poutre témoignent du passé, tandis que les espaces de vie ont été repensés pour accueillir <b>des séjours conviviaux et authentiques</b>.
-                
-                Pensée pour s’adapter à toutes les envies, la Ferme d’Auwez est aujourd’hui <b>un lieu de rencontre et de bien-être, idéal pour se retrouver et partager de beaux moments.</b></p>
+    <%###### Appel à la réservation (même bloc que l'accueil) ######%>
+    <section class="home-final-cta" aria-labelledby="about-final-cta-title">
+        <div class="home-final-cta__content">
+            <p class="home-final-cta__eyebrow">Votre séjour commence ici</p>
+            <h2 id="about-final-cta-title">Envie de découvrir la ferme par vous-même&nbsp;?</h2>
+            <p>Choisissez vos dates ou écrivez-nous : nous serons ravis de vous accueillir.</p>
+            <div class="home-final-cta__actions">
+                <%= link_to "Voir les disponibilités",
+                    "https://bookingengine.mylighthouse.com/la-ferme-dauwez-Ciney?language=fr-FR",
+                    target: "_blank",
+                    rel: "noopener",
+                    class: "button home-final-cta__booking",
+                    data: {
+                        action: "click->analytics-consent#trackReservation",
+                        analytics_consent_emplacement_param: "a_propos_cta_final"
+                    } %>
+                <%= link_to "Nous contacter",
+                    contact_path,
+                    class: "home-final-cta__contact",
+                    data: {
+                        action: "click->analytics-consent#trackCta",
+                        analytics_consent_emplacement_param: "a_propos_contact_final"
+                    } %>
             </div>
         </div>
-        <%= image_tag "auwez-1100.webp",
-            alt: "La Ferme d'Auwez en 1970",
-            id: "img-history",
-            srcset: {
-              "auwez-640.webp" => "640w",
-              "auwez-1100.webp" => "1100w"
-            },
-            sizes: "(max-width: 768px) 100vw, 50vw",
-            width: 1100,
-            height: 807,
-            loading: "lazy",
-            decoding: "async" %>
-    </div>
-
-    <%####  Valeurs  #####%>
-    <div>
-        <h2 class="heading-h3">Nos valeurs</h2>
-        <h3 class="heading-h4">📍 L’esprit de la Ferme d’Auwez</h3>
-        <p>💚 <b>Authenticité</b> – Un lieu chargé d’histoire, rénové avec passion
-            🤝 <b>Convivialité</b> – Un espace pensé pour partager, échanger et créer des souvenirs
-            🌍 <b>Respect de la nature</b> – Un engagement pour un tourisme plus responsable</p>
-    </div>
-</div>
+    </section>
+</main>
