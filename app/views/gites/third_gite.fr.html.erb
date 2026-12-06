@@ -4,7 +4,7 @@
 <% content_for :social_image_alt, "Arbre au coucher du soleil près du gîte L’Arbre de Vie" %>
 <% content_for :uncontainerize, true %>
 <main class="gite-page">
-    <%= responsive_attachment_tag @gite, :main_photo, alt: "Le tilleul centenaire au coucher du soleil", id: "gite-banner", variant: :large, sizes: "100vw", loading: "eager", fetchpriority: "high", decoding: "async" if @gite.main_photo %>
+    <%= responsive_attachment_tag @gite, :main_photo, alt: Photo.get_alt(@gite.main_photo), id: "gite-banner", variant: :large, sizes: "100vw", loading: "eager", fetchpriority: "high", decoding: "async" if @gite.main_photo %>
 
     <%= render "shared/gite_stats", gite: @gite, feature: "Plain-pied & accessibilité PMR", feature_icon: "fa-solid fa-wheelchair" %>
 

@@ -3,52 +3,55 @@
 <% content_for :social_image, "about-banner-1200.webp" %>
 <% content_for :social_image_alt, "Balançoire accrochée au tilleul centenaire, face à la campagne du Condroz" %>
 <% content_for :uncontainerize, true %>
-<%= image_tag "about-banner-1200.webp",
-    alt: "Balançoire accrochée au tilleul centenaire, face à la campagne du Condroz",
-    id: "contact-banner",
-    srcset: {
-      "about-banner-768.webp" => "768w",
-      "about-banner-1200.webp" => "1200w"
-    },
-    sizes: "100vw",
-    width: 1200,
-    height: 900,
-    loading: "eager",
-    fetchpriority: "high",
-    decoding: "async" %>
-
 <main class="about-page">
     <%###### En-tête ######%>
-    <header class="about-intro about-contain">
-        <p class="about-kicker">Notre histoire</p>
-        <h1>Une vieille ferme, de nouvelles histoires</h1>
-        <p>À quelques minutes de Ciney, au cœur du Condroz, une ancienne ferme a été rénovée avec soin pour accueillir familles, amis et équipes. On y vient pour se retrouver, et on repart avec l'envie de revenir.</p>
-        <%= link_to root_path(anchor: "gites"), class: "button about-button" do %>
-            Découvrir nos gîtes <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-        <% end %>
+    <header class="about-hero">
+        <%= image_tag "about-banner-1200.webp",
+            alt: "Balançoire accrochée au tilleul centenaire, face à la campagne du Condroz",
+            class: "about-hero__image",
+            srcset: {
+              "about-banner-768.webp" => "768w",
+              "about-banner-1200.webp" => "1200w"
+            },
+            sizes: "100vw",
+            width: 1200,
+            height: 900,
+            loading: "eager",
+            fetchpriority: "high",
+            decoding: "async" %>
+        <div class="about-intro about-contain">
+            <p class="about-kicker">Notre histoire</p>
+            <h1>Une vieille ferme, de nouvelles histoires</h1>
+            <p>À quelques minutes de Ciney, au cœur du Condroz, une ancienne ferme a été rénovée avec soin pour accueillir familles, amis et équipes. On y vient pour se retrouver, et on repart avec l'envie de revenir.</p>
+            <%= link_to root_path(anchor: "gites"), class: "button about-button" do %>
+                Découvrir nos gîtes <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            <% end %>
+        </div>
     </header>
 
     <%###### Une ferme pleine d'histoire ######%>
-    <section class="about-history about-contain" aria-labelledby="about-history-title">
-        <div class="about-history__copy">
-            <p class="about-kicker">D'hier à aujourd'hui</p>
-            <h2 id="about-history-title">Une ferme pleine d'histoire</h2>
-            <p>La photo ci-contre date de 1970. Depuis, la ferme a été rénovée pour garder son caractère : ses pierres, ses poutres et ses volumes racontent encore son passé. Elle accueille aujourd'hui des gîtes de 4 à 25 personnes, une piscine intérieure et une Grange où l'on se retrouve à plusieurs. Le confort est d'aujourd'hui, l'âme est restée la même.</p>
+    <section class="about-history" aria-labelledby="about-history-title">
+        <div class="about-contain about-history__grid">
+            <div>
+                <p class="about-kicker">D'hier à aujourd'hui</p>
+                <h2 id="about-history-title">Une ferme pleine d'histoire</h2>
+                <p>La photo ci-contre date de 1970. Depuis, la ferme a été rénovée pour garder son caractère : ses pierres, ses poutres et ses volumes racontent encore son passé. Elle accueille aujourd'hui des gîtes de 4 à 25 personnes, une piscine intérieure et une Grange où l'on se retrouve à plusieurs. Le confort est d'aujourd'hui, l'âme est restée la même.</p>
+            </div>
+            <figure class="about-history__photo">
+                <%= image_tag "auwez-1100.webp",
+                    alt: "La Ferme d'Auwez en 1970",
+                    srcset: {
+                      "auwez-640.webp" => "640w",
+                      "auwez-1100.webp" => "1100w"
+                    },
+                    sizes: "(max-width: 768px) 100vw, 45vw",
+                    width: 1100,
+                    height: 807,
+                    loading: "lazy",
+                    decoding: "async" %>
+                <figcaption>1970</figcaption>
+            </figure>
         </div>
-        <figure class="about-history__photo">
-            <%= image_tag "auwez-1100.webp",
-                alt: "La Ferme d'Auwez en 1970",
-                srcset: {
-                  "auwez-640.webp" => "640w",
-                  "auwez-1100.webp" => "1100w"
-                },
-                sizes: "(max-width: 768px) 100vw, 45vw",
-                width: 1100,
-                height: 807,
-                loading: "lazy",
-                decoding: "async" %>
-            <figcaption>1970</figcaption>
-        </figure>
     </section>
 
     <%###### Autour de la ferme ######%>
