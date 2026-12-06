@@ -1,14 +1,18 @@
-// Page À propos : même grammaire que l'accueil et les activités
-// (surtitre en capitales orange, titre, texte court, appel à la réservation).
+$about-green-ink: #465646;
+$about-orange-ink: #85591f;
+$about-gold: #f0c88e;
+
 .about-contain{
-    max-width: 1200px;
+    width: 100%;
+    max-width: 1440px;
     margin: 0 auto;
-    padding-inline: clamp(1.25rem, 6vw, 5rem);
+    padding-inline: clamp(1.25rem, 6vw, 6rem);
+    color: $about-green-ink;
 }
 
 .about-kicker{
     margin-bottom: 8px;
-    color: #85591f;
+    color: $about-orange-ink;
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.15em;
@@ -16,61 +20,128 @@
 }
 
 .about-page{
-    h1{
-        font-size: clamp(2.6rem, 5.5vw, 4rem);
-        line-height: 1.1;
-    }
-
     h2{
         font-size: clamp(2.2rem, 4.5vw, 3.2rem);
         line-height: 1.1;
     }
+
+    .about-contain h2{
+        margin-bottom: 1rem;
+        font-size: clamp(2.5rem, 4.5vw, 4.4rem);
+        text-wrap: balance;
+    }
+
+    .about-contain a:focus-visible{
+        outline: 3px solid currentColor;
+        outline-offset: 4px;
+    }
+}
+
+.about-hero{
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: end;
+    min-height: clamp(34rem, 76vh, 47rem);
+    background-color: #26352a;
+
+    &__image,
+    &::before{
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    &__image{
+        z-index: -2;
+        border-radius: 0;
+        object-fit: cover;
+        object-position: center 53%;
+    }
+
+    &::before{
+        content: "";
+        z-index: -1;
+        background:
+            linear-gradient(0deg, rgba(24, 35, 27, 0.9), transparent 82%),
+            linear-gradient(90deg, rgba(24, 35, 27, 0.68), transparent 86%);
+    }
 }
 
 .about-intro{
-    max-width: 900px;
-    padding-block: clamp(3.5rem, 8vw, 6rem);
-    text-align: center;
+    padding-block: clamp(4rem, 7vw, 6rem);
+    color: $background;
+
+    .about-kicker{
+        color: $about-gold;
+    }
+
+    h1{
+        max-width: 15ch;
+        margin-bottom: 1rem;
+        font-size: clamp(3rem, 6.6vw, 6.25rem);
+        line-height: 1.02;
+        text-wrap: balance;
+    }
 
     > p:not(.about-kicker){
-        max-width: 720px;
-        margin: 0 auto 2rem;
-        font-size: 1.08rem;
-        line-height: 1.8;
+        max-width: 54ch;
+        margin-bottom: 1.5rem;
+        font-size: clamp(1rem, 1.4vw, 1.125rem);
+        line-height: 1.75;
     }
 }
 
-.about-button{
+.about-intro .about-button{
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
+    max-width: 100%;
+    padding: 0.8rem 1.25rem;
     font-weight: 700;
+    line-height: 1.5;
+
+    &:focus-visible{
+        outline-color: $background;
+    }
 }
 
-.about-history{
+.about-history,
+.about-surroundings{
+    padding-block: clamp(3.5rem, 8vw, 7rem);
+}
+
+.about-history__grid,
+.about-surroundings__grid{
     display: grid;
-    grid-template-columns: 1fr 1fr;
     align-items: center;
     gap: clamp(2rem, 6vw, 5rem);
-    padding-bottom: clamp(3.5rem, 8vw, 6rem);
 
-    p:not(.about-kicker){
-        line-height: 1.8;
+    > div > p:last-of-type:not(.about-kicker){
+        margin-bottom: 0;
     }
+}
+
+.about-history__grid{
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
 }
 
 .about-history__photo{
     margin: 0;
+    padding: clamp(0.65rem, 1.2vw, 1rem);
+    border: 1px solid rgba($about-orange-ink, 0.28);
+    border-radius: $radius;
+    background-color: $background;
 
     img{
+        display: block;
         width: 100%;
-        height: auto;
-        border-radius: 8px;
-        filter: sepia(0.15);
     }
 
     figcaption{
         margin-top: 0.5rem;
+        color: $about-orange-ink;
         font-size: 0.85rem;
         letter-spacing: 0.1em;
         text-align: right;
@@ -78,26 +149,27 @@
 }
 
 .about-surroundings{
-    padding-block: clamp(3.5rem, 8vw, 6rem);
-    background-color: rgba(104, 124, 104, 0.08);
-}
+    background-color: #405445;
 
-.about-surroundings__grid{
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    align-items: center;
-    gap: clamp(2rem, 6vw, 5rem);
+    .about-contain{
+        color: $background;
+    }
 
-    > div > p:not(.about-kicker){
-        line-height: 1.8;
+    .about-kicker,
+    .about-features i{
+        color: $about-gold;
     }
 }
 
+.about-surroundings__grid{
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+
 .about-surroundings__image{
+    display: block;
     width: 100%;
-    height: auto;
-    max-height: 75vh;
-    border-radius: 8px;
+    max-height: 38rem;
+    border-radius: $radius;
     object-fit: cover;
 }
 
@@ -117,7 +189,6 @@
     i{
         flex: 0 0 1.5rem;
         margin-top: 0.35rem;
-        color: #85591f;
         font-size: 1.2rem;
         text-align: center;
     }
@@ -140,29 +211,30 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    color: #465646;
+    color: $background;
     font-weight: 700;
     text-decoration: underline;
     text-underline-offset: 4px;
 
     &:hover{
-        color: #85591f;
+        color: $about-gold;
     }
 }
 
 .about-hosts{
-    max-width: 850px;
-    padding-block: clamp(3.5rem, 8vw, 6rem) 0;
+    max-width: 900px;
+    padding-block: clamp(3.5rem, 8vw, 6rem) clamp(2rem, 4vw, 3rem);
     text-align: center;
 
     > p:not(.about-kicker){
+        margin-bottom: 0;
         font-size: 1.08rem;
         line-height: 1.8;
     }
 }
 
 .about-values{
-    padding-block: clamp(3.5rem, 8vw, 6rem);
+    padding-block: clamp(2rem, 4vw, 3rem) clamp(3.5rem, 8vw, 6rem);
 }
 
 .about-values__heading{
@@ -173,18 +245,17 @@
 .about-values__grid{
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.5rem;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
 
     article{
-        padding: 1.75rem;
-        border: 1px solid rgba(104, 124, 104, 0.3);
-        border-radius: 8px;
+        padding-top: 1.25rem;
+        border-top: 2px solid rgba($orange, 0.65);
     }
 
     h3{
         margin-top: 0;
         margin-bottom: 0.5rem;
-        font-size: 2rem;
+        font-size: clamp(1.85rem, 2.8vw, 2.65rem);
     }
 
     p{
@@ -194,7 +265,15 @@
 }
 
 @media (max-width: $breakpoint-mobile){
-    .about-history,
+    .about-hero{
+        min-height: 35rem;
+
+        &::before{
+            background: linear-gradient(0deg, rgba(24, 35, 27, 0.96), rgba(24, 35, 27, 0.6) 65%, rgba(24, 35, 27, 0.12));
+        }
+    }
+
+    .about-history__grid,
     .about-surroundings__grid,
     .about-features,
     .about-values__grid{
