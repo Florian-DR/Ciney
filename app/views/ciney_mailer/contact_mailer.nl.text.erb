@@ -1,0 +1,25 @@
+FERME D'AUWEZ
+Je bericht is goed aangekomen
+
+Hallo <%= @first_name %>,
+
+We hebben je bericht goed ontvangen en nemen zo snel mogelijk contact met je op.
+
+JE GEGEVENS
+
+Naam: <%= @first_name %> <%= @name %>
+E-mail: <%= @email %>
+Telefoon: <%= @telephone %>
+
+JE BERICHT
+
+<%= @message %>
+
+Tot binnenkort,
+
+Ferme d'Auwez
+Route d'Auwez 1
+5590 Ciney
+<%= ENV["GMAIL_ADDRESS"] %>
+
+Je kunt rechtstreeks op deze e-mail antwoorden om het gesprek met ons verder te zetten.

@@ -1,0 +1,24 @@
+<% content_for :title, "Page not found | Ferme d'Auwez" %>
+<% content_for :description, "The page you're looking for doesn't exist or has moved." %>
+<% content_for :robots, "noindex, follow" %>
+<main class="not-found" aria-labelledby="not-found-title">
+    <div class="not-found__content">
+        <p class="not-found__eyebrow">Error 404</p>
+        <h1 id="not-found-title">Even swallows lose their way sometimes</h1>
+        <p>The page you're looking for doesn't exist or has moved. Don't worry, the farm is never far away.</p>
+        <div class="not-found__actions">
+            <%= link_to "Back to the homepage", localized_path("home"), class: "not-found__home" %>
+        </div>
+        <ul class="not-found__links">
+            <li><%= link_to "Discover our cottages", "#{localized_path("home")}#gites" %></li>
+            <li><%= link_to "Write to us", localized_path("contact") %></li>
+        </ul>
+    </div>
+    <%= image_tag "coucher-de-soleil-960.webp",
+        srcset: { "coucher-de-soleil-960.webp" => "960w", "coucher-de-soleil-1920.webp" => "1920w" },
+        sizes: "(max-width: 768px) 100vw, 50vw",
+        alt: "Aerial view of the Ferme d'Auwez at sunset",
+        class: "not-found__image",
+        width: 960, height: 720,
+        decoding: "async" %>
+</main>

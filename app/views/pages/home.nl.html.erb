@@ -1,0 +1,349 @@
+<%# Accueil, version NL. Textes : Notion, fiche « Accueil ». Les avis clients restent en français (lang="fr"). %>
+<% content_for :title, "Vakantiehuizen met binnenzwembad in de Ardennen | Ferme d'Auwez" %>
+<% content_for :description, "Gîtes voor 4 tot 25 personen op een hoeve in de Condroz, aan de rand van de Ardennen. Binnen- en buitenzwembad, sauna, grote tuin en landelijk uitzicht." %>
+<% content_for :social_image, "coucher-de-soleil-1920.webp" %>
+<% content_for :social_image_alt, "Panoramisch uitzicht bij zonsondergang vanaf de Ferme d'Auwez" %>
+
+<%###### Carousel Section ######%>
+<div id="carousel-container" class="carousel slide carousel-fade" data-bs-ride="carousel slide fade" data-bs-touch="true">
+    <%= video_tag 'vue-gites-ciney.mp4', autoplay: :autoplay, loop: true, muted: :muted, playsinline: true, preload: 'metadata', data: { controller: "reduced-motion-video" }, style: "width: 100vw; height: auto" %>
+</div>
+
+<%###### Introduction Section ######%>
+<div class="soleil-container">
+    <div class="border-btm"></div>
+    <div class="soleil"></div>
+    <div class="border-btm"></div>
+</div>
+
+<div class="home-introduction">
+    <h1 class="heading-h2">Een plek waar natuur en authenticiteit samenkomen</h1>
+    <p>Welkom op de Ferme d'Auwez, een oude hoeve in het hart van de Condroz, aan de rand van de Belgische Ardennen. Ze werd liefdevol gerenoveerd, met respect voor haar karakter: een warme, rustige plek waar je je meteen ver weg voelt. Midden in het groen kom je hier tot rust, laat je de dagelijkse drukte achter je en geniet je zonder zorgen.
+    We bieden drie ruime gîtes, met zwembaden en een gedeelde sauna. Samen bieden ze plaats aan 25 personen: perfect voor een gezinsvakantie, een weekend met vrienden, een seminarie of een privéfeest. Of je nu met vier bent of met vijfentwintig, onze vakantiehuizen passen zich aan jullie groep aan, op een unieke plek waar modern comfort en landelijke charme samengaan.</p>
+    <%= link_to "Ontdek ons verhaal", localized_path("about"), class: "button" %>
+</div>
+
+<%###### Gites Section ######%>
+<% gite_features = {
+    "Les Hirondelles" => "Grote groepen, gezelligheid en een knapperend houtvuur",
+    "L'Horizon" => "Panoramisch terras met uitzicht op de Condroz",
+    "L'Arbre de Vie" => "Gelijkvloers en toegankelijk voor mensen met beperkte mobiliteit"
+} %>
+<% gite_cta_locations = {
+    "Les Hirondelles" => "accueil_gite_hirondelles",
+    "L'Horizon" => "accueil_gite_horizon",
+    "L'Arbre de Vie" => "accueil_gite_arbre_de_vie"
+} %>
+<section id="gites" class="home-gites" aria-labelledby="home-gites-title">
+    <div class="home-gites__heading">
+        <p class="home-gites__eyebrow">Drie huizen, drie sferen</p>
+        <h2 id="home-gites-title">Kies de gîte die bij je past</h2>
+        <p>Met het gezin of met vrienden: vind de plek voor jullie volgende gedeelde momenten in het hart van de Condroz.</p>
+    </div>
+
+    <div class="home-gites__grid">
+        <% @home_gites.each do |gite| %>
+            <article class="home-gite-card">
+                <div class="home-gite-card__image">
+                    <%= responsive_attachment_tag(
+                        gite,
+                        :main_photo,
+                        alt: "Hoofdfoto van gîte #{gite.name}",
+                        variant: :medium,
+                        sizes: "(max-width: 768px) calc(100vw - 40px), 30vw",
+                        loading: "lazy",
+                        decoding: "async"
+                    ) if gite.main_photo %>
+                </div>
+
+                <div class="home-gite-card__content">
+                    <h3><%= gite.name %></h3>
+                    <div class="home-gite-card__facts" aria-label="Belangrijkste info">
+                        <span><i class="fa-solid fa-user-group" aria-hidden="true"></i><%= gite.capacity %> personen</span>
+                        <span><i class="fa-solid fa-bed" aria-hidden="true"></i><%= gite.rooms %> slaapkamers</span>
+                    </div>
+                    <p class="home-gite-card__feature"><%= gite_features.fetch(gite.name) %></p>
+                    <%= link_to localized_gite_path(gite),
+                        class: "home-gite-card__link",
+                        data: {
+                            action: "click->analytics-consent#trackCta",
+                            analytics_consent_emplacement_param: gite_cta_locations.fetch(gite.name)
+                        } do %>
+                        Ontdek <%= gite.name %>
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    <% end %>
+                </div>
+            </article>
+        <% end %>
+    </div>
+</section>
+
+<%###### Domaine en exclusivité Section ######%>
+<section class="home-domain" aria-labelledby="home-domain-title">
+        <div class="home-domain__inner">
+            <div class="home-domain__media">
+                <%= image_tag(
+                    "domaine-moment-partage-1920.webp",
+                    srcset: {
+                        "domaine-moment-partage-960.webp" => "960w",
+                        "domaine-moment-partage-1920.webp" => "1920w"
+                    },
+                    sizes: "(max-width: 768px) calc(100vw - 40px), 58vw",
+                    alt: "Familie en vrienden samen in de tuin van de Ferme d'Auwez",
+                    loading: "lazy",
+                    decoding: "async"
+                ) %>
+            </div>
+
+            <div class="home-domain__content">
+                <p class="home-domain__eyebrow">De hoeve helemaal voor jullie</p>
+                <h2 id="home-domain-title">De hele hoeve, enkel voor jullie</h2>
+                <p class="home-domain__intro">Breng de hele familie, de neven en nichten of je vriendengroep samen op een plek die helemaal van jullie is.</p>
+
+                <div class="home-domain__facts" aria-label="Capaciteit van de hoeve">
+                    <span><strong>3</strong> gîtes samen</span>
+                    <span><strong>25</strong> personen</span>
+                    <span><strong>10</strong> slaapkamers</span>
+                </div>
+
+                <ul class="home-domain__benefits">
+                    <li><i class="fa-solid fa-water-ladder" aria-hidden="true"></i><span>Zwembaden en sauna enkel voor jullie</span></li>
+                    <li><i class="fa-solid fa-people-roof" aria-hidden="true"></i><span>De Schuur en de mezzanine exclusief voor jullie</span></li>
+                    <li><i class="fa-solid fa-utensils" aria-hidden="true"></i><span>Keuken op maat van groepen, met de mogelijkheid om een kok of traiteur in te schakelen</span></li>
+                    <li><i class="fa-solid fa-tree" aria-hidden="true"></i><span>Tuin en buitenruimtes enkel voor jullie groep</span></li>
+                </ul>
+
+                <%= link_to localized_path("domain"),
+                    class: "button home-domain__link",
+                    data: {
+                        action: "click->analytics-consent#trackCta",
+                        analytics_consent_emplacement_param: "accueil_domaine_exclusivite"
+                    } do %>
+                    groepsaccommodatie voor 25 personen
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                <% end %>
+            </div>
+        </div>
+</section>
+
+<%###### Séjours professionnels Section ######%>
+<section id="sejours-professionnels" class="home-professional" aria-labelledby="home-professional-title">
+    <div class="home-professional__inner">
+        <div class="home-professional__content">
+            <p class="home-professional__eyebrow">Samenwerken, verbinden, tot rust komen</p>
+            <h2 id="home-professional-title">Zakelijke verblijven &amp; ontspanning</h2>
+            <p class="home-professional__intro">Bedrijven, verenigingen, trainers en organisatoren van workshops en retreats vinden hier een groene omgeving waar werkmomenten vanzelf plaatsmaken voor ontmoeting en ademruimte.</p>
+
+            <div class="home-professional__capacity">
+                <i class="fa-solid fa-house-laptop" aria-hidden="true"></i>
+                <p><strong>Verblijven met overnachting</strong><span>Tot 25 personen in 10 slaapkamers</span></p>
+            </div>
+
+            <ul class="home-professional__uses">
+                <li><i class="fa-solid fa-people-group" aria-hidden="true"></i><span>Een polyvalente zaal voor vergaderingen, opleidingen, workshops en wellnessactiviteiten</span></li>
+                <li><i class="fa-solid fa-calendar-day" aria-hidden="true"></i><span>De mogelijkheid om een dag zonder overnachting te organiseren</span></li>
+                <li><i class="fa-solid fa-utensils" aria-hidden="true"></i><span>Begeleiding bij catering en activiteiten</span></li>
+            </ul>
+
+            <%= link_to localized_path("team_buildings"),
+                class: "button home-professional__link",
+                data: {
+                    action: "click->analytics-consent#trackCta",
+                    analytics_consent_emplacement_param: "accueil_sejours_professionnels"
+                } do %>
+                Ontdek de zakelijke verblijven
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            <% end %>
+        </div>
+
+        <div class="home-professional__media">
+            <%= image_tag(
+                "salle-polyvalente-reunion-1400.webp",
+                srcset: {
+                    "salle-polyvalente-reunion-640.webp" => "640w",
+                    "salle-polyvalente-reunion-1400.webp" => "1400w"
+                },
+                sizes: "(max-width: 768px) calc(100vw - 40px), 50vw",
+                alt: "Polyvalente zaal van de Ferme d'Auwez, ingericht voor een vergadering",
+                loading: "lazy",
+                decoding: "async"
+            ) %>
+            <p class="home-professional__media-note">Vergaderingen · Opleidingen · Workshops · Welzijn</p>
+        </div>
+    </div>
+</section>
+
+<%###### Les plus du domaine Section ######%>
+<section id="plus-du-domaine" class="home-amenities" aria-labelledby="home-amenities-title">
+    <div class="home-amenities__heading">
+        <p class="home-amenities__eyebrow">Gewoon even de tijd nemen</p>
+        <h2 id="home-amenities-title">Het beste van de hoeve</h2>
+        <p>Na een wandeling, een werkdag of gewoon omdat het kan: kom helemaal tot rust op de Ferme d'Auwez.</p>
+    </div>
+
+    <div class="home-amenities__showcase">
+        <article class="home-amenity-card home-amenity-card--indoor">
+            <%= image_tag(
+                "piscine-interieure-sauna-ferme-auwez.webp",
+                srcset: {
+                    "piscine-interieure-sauna-ferme-auwez-960.webp" => "960w",
+                    "piscine-interieure-sauna-ferme-auwez.webp" => "2048w"
+                },
+                sizes: "(max-width: 768px) calc(100vw - 40px), 58vw",
+                alt: "Binnenzwembad van de Ferme d'Auwez",
+                loading: "lazy",
+                decoding: "async"
+            ) %>
+            <div class="home-amenity-card__caption home-amenity-card__caption--double">
+                <div>
+                    <i class="fa-solid fa-water-ladder" aria-hidden="true"></i>
+                    <h3>Binnenzwembad</h3>
+                    <p>Het hele jaar toegankelijk</p>
+                </div>
+                <div>
+                    <i class="fa-solid fa-temperature-high" aria-hidden="true"></i>
+                    <h3>Sauna</h3>
+                    <p>Zachte warmte om te vertragen</p>
+                </div>
+            </div>
+        </article>
+
+        <article class="home-amenity-card home-amenity-card--outdoor">
+            <%= image_tag(
+                "piscine-exterieure-ferme-auwez-1920.webp",
+                srcset: {
+                    "piscine-exterieure-ferme-auwez-960.webp" => "960w",
+                    "piscine-exterieure-ferme-auwez-1920.webp" => "1920w"
+                },
+                sizes: "(max-width: 768px) calc(100vw - 40px), 36vw",
+                alt: "Buitenzwembad met uitzicht op het landschap van de Condroz",
+                loading: "lazy",
+                decoding: "async"
+            ) %>
+            <div class="home-amenity-card__caption">
+                <i class="fa-solid fa-person-swimming" aria-hidden="true"></i>
+                <h3>Buitenzwembad</h3>
+                <p>Even ontsnappen in openlucht, met zicht op het platteland</p>
+            </div>
+        </article>
+    </div>
+
+    <div class="home-amenities__shared">
+        <i class="fa-solid fa-people-group" aria-hidden="true"></i>
+        <p><strong>Gedeelde ruimtes.</strong> Als de gîtes apart worden gehuurd, delen de gasten van de drie gîtes de zwembaden en de sauna.</p>
+    </div>
+
+    <ul class="home-amenities__secondary" aria-label="Nog meer troeven van de hoeve">
+        <li><i class="fa-solid fa-seedling" aria-hidden="true"></i>Grote tuin</li>
+        <li><i class="fa-solid fa-people-roof" aria-hidden="true"></i>Gezellige Schuur</li>
+        <li><i class="fa-solid fa-square-parking" aria-hidden="true"></i>Parking ter plaatse</li>
+        <li><i class="fa-solid fa-charging-station" aria-hidden="true"></i>Laadpalen</li>
+        <li><i class="fa-solid fa-tree" aria-hidden="true"></i>De natuur van de Condroz</li>
+    </ul>
+</section>
+
+<%###### Activités dans la région Section ######%>
+<section id="activites-region" class="home-activities" aria-labelledby="home-activities-title">
+    <%= image_tag(
+        "condroz-sentier-coucher-1920.webp",
+        srcset: {
+            "condroz-sentier-coucher-960.webp" => "960w",
+            "condroz-sentier-coucher-1920.webp" => "1920w"
+        },
+        sizes: "100vw",
+        alt: "Pad door een weide in de Condroz bij zonsondergang",
+        class: "home-activities__image",
+        loading: "lazy",
+        decoding: "async"
+    ) %>
+    <div class="home-activities__overlay" aria-hidden="true"></div>
+
+    <div class="home-activities__inner">
+        <div class="home-activities__content">
+            <p class="home-activities__eyebrow">De Condroz voor de deur</p>
+            <h2 id="home-activities-title">De omgeving verkennen</h2>
+            <p>Trek te voet of met de fiets de glooiende paden op en laat je verrassen door de dorpjes, het erfgoed en de smaken van de streek.</p>
+
+            <ul class="home-activities__themes" aria-label="Overzicht van activiteiten in de streek">
+                <li><i class="fa-solid fa-person-hiking" aria-hidden="true"></i>Wandelen en frisse lucht</li>
+                <li><i class="fa-solid fa-bicycle" aria-hidden="true"></i>Fietsroutes</li>
+                <li><i class="fa-solid fa-landmark" aria-hidden="true"></i>Cultuur ontdekken</li>
+                <li><i class="fa-solid fa-wheat-awn" aria-hidden="true"></i>Lekker eten en drinken</li>
+            </ul>
+
+            <%= link_to localized_path("activities"),
+                class: "button home-activities__link",
+                data: {
+                    action: "click->analytics-consent#trackCta",
+                    analytics_consent_emplacement_param: "accueil_activites"
+                } do %>
+                Ontdek wat je in de streek kunt doen
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            <% end %>
+        </div>
+    </div>
+</section>
+
+<%###### Témoignages Section ######%>
+<section id="temoignages" class="home-testimonials" aria-labelledby="home-testimonials-title">
+    <div class="home-testimonials__heading">
+        <p class="home-testimonials__eyebrow">Gedeelde herinneringen</p>
+        <h2 id="home-testimonials-title">Ze waren hier te gast</h2>
+        <p>Enkele woorden van gasten die de tijd namen om de Ferme d'Auwez te beleven.</p>
+    </div>
+
+    <div class="home-testimonials__grid">
+        <article class="home-testimonial">
+            <i class="fa-solid fa-quote-left" aria-hidden="true"></i>
+            <blockquote lang="fr">
+                <p>Endroit exceptionnel, avec des hôtes d’exception ! On s’y sent comme à la maison ! De chouettes balades à faire, des petites villes ou villages à proximité à visiter, ou juste profiter du cadre ! C’est tout simplement formidable !</p>
+            </blockquote>
+            <div class="home-testimonial__stars" role="img" aria-label="Score: 5 op 5">
+                <% 5.times do %>
+                    <%= image_tag "star.png", alt: "", width: 47, height: 47, loading: "lazy", decoding: "async" %>
+                <% end %>
+            </div>
+            <p class="home-testimonial__author">Charles dW.</p>
+        </article>
+
+        <article class="home-testimonial">
+            <i class="fa-solid fa-quote-left" aria-hidden="true"></i>
+            <blockquote lang="fr">
+                <p>Un endroit sublime et chaleureux ! Des chambres parfaites pour se reposer et profiter du calme de la campagne. Une vue sublime sur le terroir du coin ! À recommander, sans hésitation !</p>
+            </blockquote>
+            <div class="home-testimonial__stars" role="img" aria-label="Score: 5 op 5">
+                <% 5.times do %>
+                    <%= image_tag "star.png", alt: "", width: 47, height: 47, loading: "lazy", decoding: "async" %>
+                <% end %>
+            </div>
+            <p class="home-testimonial__author">Christophe G.</p>
+        </article>
+    </div>
+</section>
+
+<%###### Final Call to Action ######%>
+<section class="home-final-cta" aria-labelledby="home-final-cta-title">
+    <div class="home-final-cta__content">
+        <p class="home-final-cta__eyebrow">Je verblijf begint hier</p>
+        <h2 id="home-final-cta-title">Zin om elkaar terug te zien op de Ferme d'Auwez?</h2>
+        <p>Kies je data of stuur ons een bericht om een verblijf op maat voor te bereiden.</p>
+        <div class="home-final-cta__actions">
+            <%= link_to "Bekijk de beschikbaarheid",
+                lighthouse_url,
+                target: "_blank",
+                rel: "noopener",
+                class: "button home-final-cta__booking",
+                data: {
+                    action: "click->analytics-consent#trackReservation",
+                    analytics_consent_emplacement_param: "accueil_cta_final"
+                } %>
+            <%= link_to "Neem contact op",
+                localized_path("contact"),
+                class: "home-final-cta__contact",
+                data: {
+                    action: "click->analytics-consent#trackCta",
+                    analytics_consent_emplacement_param: "accueil_contact_final"
+                } %>
+        </div>
+    </div>
+</section>

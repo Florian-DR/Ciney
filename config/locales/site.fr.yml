@@ -1,0 +1,39 @@
+# Textes communs à toutes les pages (menu, footer, bannière cookies, 404).
+# Mêmes clés dans site.nl.yml et site.en.yml. Source : Notion, fiche « Éléments communs ».
+fr:
+  site:
+    seo:
+      people: "personnes"
+      venue_name: "Séjours professionnels et bien-être à la Ferme d’Auwez"
+    social_image_alt: "Vue sur la campagne depuis la Ferme d’Auwez à Ciney"
+    nav:
+      logo_alt: "Logo de la Ferme d'Auwez"
+      home: "Accueil"
+      our_gites: "Nos gîtes"
+      domain: "Domaine en exclusivité"
+      team_buildings: "Séjours professionnels"
+      activities: "Activités"
+      book: "Réservation"
+      language: "Choisir la langue"
+    footer:
+      home_aria: "Accueil — La Ferme d’Auwez"
+      intro: "Un séjour authentique en pleine nature, entre charme, confort et moments partagés."
+      address_html: "Route d’Auwez 1<br>5590 Ciney, Belgique"
+      socials_aria: "Réseaux sociaux"
+      facebook_aria: "La Ferme d’Auwez sur Facebook"
+      instagram_aria: "La Ferme d’Auwez sur Instagram"
+      discover: "Découvrir"
+      activities: "Activités aux alentours"
+      information: "Informations"
+      about: "À propos"
+      contact: "Contact et accès"
+      legal: "Informations légales"
+      manage_cookies: "Gérer les cookies"
+      location: "Ciney, Belgique"
+    cookies:
+      title: "Vos préférences de confidentialité"
+      intro: "Nous utilisons Google Analytics pour mesurer la fréquentation du site et les clics vers la réservation. Aucune donnée Analytics n’est envoyée sans votre accord."
+      policy: "Politique de cookies"
+      policy_text: "Votre choix est conservé dans un cookie strictement nécessaire. Si vous acceptez les statistiques, Google Analytics peut déposer ses propres cookies. Vous pouvez modifier votre choix à tout moment via « Gérer les cookies » dans le pied de page."
+      accept: "Accepter les statistiques"
+      refuse: "Refuser"

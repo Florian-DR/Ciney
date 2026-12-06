@@ -130,3 +130,83 @@ nav{
     }
   }
 }
+
+.language-switcher{
+  position: relative;
+  align-self: center;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.language-switcher__toggle{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  list-style: none;
+  cursor: pointer;
+
+  &::-webkit-details-marker{
+    display: none;
+  }
+
+  &::after{
+    content: "";
+    width: 0.4em;
+    height: 0.4em;
+    margin-bottom: 0.2em;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+  }
+}
+
+.language-switcher[open] .language-switcher__toggle::after{
+  margin-bottom: -0.2em;
+  transform: rotate(225deg);
+}
+
+.language-switcher:not([open]) .language-switcher__options{
+  display: none;
+}
+
+.language-switcher__options{
+  margin: 0;
+  padding: 0.25rem 0;
+  list-style: none;
+  background-color: $background;
+  border: 1px solid $green;
+
+  a{
+    display: block;
+    padding: 0.4rem 0.75rem;
+    color: $green;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible{
+      color: $orange;
+      text-decoration: underline;
+    }
+  }
+}
+
+.desktop-nav .language-switcher__options{
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 1;
+  min-width: max-content;
+}
+
+.phone-links .language-switcher{
+  font-size: 22px;
+  text-align: center;
+}
+
+@media (max-width: 1400px) and (min-width: 769px) {
+  .desktop-nav .language-switcher{
+    font-size: 16px;
+  }
+}

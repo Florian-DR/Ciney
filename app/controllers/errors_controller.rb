@@ -16,4 +16,11 @@ class ErrorsController < ApplicationController
   def internal_server_error
     render file: Rails.public_path.join("500.html"), layout: false, status: :internal_server_error
   end
+
+  private
+
+  # La page 404 s'affiche dans la langue de l'adresse demandée (/nl/…, /en/…).
+  def requested_locale
+    request.original_fullpath[%r{\A/(nl|en)(?=/|\?|\z)}, 1] || I18n.default_locale
+  end
 end

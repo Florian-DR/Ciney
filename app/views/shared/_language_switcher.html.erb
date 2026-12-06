@@ -1,0 +1,13 @@
+<% languages = language_switcher_links %>
+<% active_language = languages.find { |link| link[:current] } %>
+<details class="language-switcher">
+  <summary class="language-switcher__toggle" aria-label="<%= t("site.nav.language") %> (<%= active_language[:name] %>)">
+    <span lang="<%= active_language[:locale] %>"><%= active_language[:locale].upcase %></span>
+  </summary>
+  <ul class="language-switcher__options">
+    <% languages.each do |link| %>
+      <% next if link[:current] %>
+      <li><%= link_to link[:locale].upcase, link[:path], hreflang: link[:locale], lang: link[:locale], aria: { label: link[:name] } %></li>
+    <% end %>
+  </ul>
+</details>

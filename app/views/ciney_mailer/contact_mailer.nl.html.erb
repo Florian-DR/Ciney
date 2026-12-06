@@ -1,0 +1,60 @@
+<tr>
+  <td align="center" style="padding:28px 24px 22px; background-color:#435443;">
+    <%= image_tag attachments["logo-ferme-dauwez.png"].url,
+        alt: "Ferme d'Auwez",
+        width: 132,
+        style: "display:block; width:132px; max-width:132px; height:auto; margin:0 auto 18px;" %>
+    <p style="margin:0 0 8px; color:#dfe6dc; font-size:12px; font-weight:bold; letter-spacing:1.5px; line-height:18px; text-transform:uppercase;">Bericht goed ontvangen</p>
+    <h1 style="margin:0; color:#ffffff; font-family:Georgia, 'Times New Roman', serif; font-size:30px; font-weight:normal; line-height:38px;">Bedankt voor<br>je bericht</h1>
+  </td>
+</tr>
+<tr>
+  <td class="email-padding" style="padding:34px 42px 12px; background-color:#ffffff; text-align:left;">
+    <p style="margin:0 0 16px; color:#2f3c31; font-size:16px; line-height:25px;">Hallo <%= @first_name %>,</p>
+    <p style="margin:0 0 14px; color:#2f3c31; font-size:16px; line-height:25px;">We hebben je bericht goed ontvangen en nemen zo snel mogelijk contact met je op.</p>
+    <p style="margin:0; color:#687c68; font-size:14px; line-height:22px;">Hieronder vind je een samenvatting van je aanvraag.</p>
+  </td>
+</tr>
+<tr>
+  <td class="email-padding" style="padding:22px 42px 0; background-color:#ffffff; text-align:left;">
+    <h2 style="margin:0 0 12px; color:#435443; font-family:Georgia, 'Times New Roman', serif; font-size:22px; font-weight:normal; line-height:28px;">Je gegevens</h2>
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%; border:1px solid #dfe6dc; border-radius:8px;">
+      <tr>
+        <td class="detail-label" width="38%" style="padding:13px 16px; border-bottom:1px solid #dfe6dc; color:#687c68; font-size:13px; line-height:20px;">Naam</td>
+        <td class="detail-value" style="padding:13px 16px; border-bottom:1px solid #dfe6dc; color:#2f3c31; font-size:14px; font-weight:bold; line-height:20px;"><%= @first_name %> <%= @name %></td>
+      </tr>
+      <tr>
+        <td class="detail-label" width="38%" style="padding:13px 16px; border-bottom:1px solid #dfe6dc; color:#687c68; font-size:13px; line-height:20px;">E-mail</td>
+        <td class="detail-value" style="padding:13px 16px; border-bottom:1px solid #dfe6dc; color:#2f3c31; font-size:14px; font-weight:bold; line-height:20px;"><%= mail_to @email, @email, style: "color:#435443; text-decoration:underline;" %></td>
+      </tr>
+      <tr>
+        <td class="detail-label" width="38%" style="padding:13px 16px; color:#687c68; font-size:13px; line-height:20px;">Telefoon</td>
+        <td class="detail-value" style="padding:13px 16px; color:#2f3c31; font-size:14px; font-weight:bold; line-height:20px;"><%= @telephone %></td>
+      </tr>
+    </table>
+  </td>
+</tr>
+<tr>
+  <td class="email-padding" style="padding:26px 42px 0; background-color:#ffffff; text-align:left;">
+    <h2 style="margin:0 0 12px; color:#435443; font-family:Georgia, 'Times New Roman', serif; font-size:22px; font-weight:normal; line-height:28px;">Je bericht</h2>
+    <div style="padding:18px 20px; background-color:#f7f4ee; border-left:4px solid #687c68; border-radius:0 8px 8px 0; color:#2f3c31; font-size:15px; line-height:24px;">
+      <%= simple_format(h(@message), { style: "margin:0;" }, wrapper_tag: "div") %>
+    </div>
+  </td>
+</tr>
+<tr>
+  <td class="email-padding" style="padding:30px 42px 34px; background-color:#ffffff; text-align:left;">
+    <p style="margin:0 0 5px; color:#2f3c31; font-family:Georgia, 'Times New Roman', serif; font-size:19px; line-height:26px;">Tot binnenkort,</p>
+    <p style="margin:0; color:#435443; font-size:14px; font-weight:bold; line-height:22px;">Ferme d'Auwez</p>
+    <p style="margin:2px 0 0; color:#687c68; font-size:13px; line-height:20px;">
+      Route d'Auwez 1 · 5590 Ciney<br>
+      <%= mail_to ENV["GMAIL_ADDRESS"], ENV["GMAIL_ADDRESS"], style: "color:#435443; text-decoration:none;" %>
+    </p>
+    <p style="margin:18px 0 0; color:#687c68; font-size:12px; line-height:18px;">Je kunt rechtstreeks op deze e-mail antwoorden om het gesprek met ons verder te zetten.</p>
+  </td>
+</tr>
+<tr>
+  <td style="padding:16px 24px; background-color:#dfe6dc; text-align:center;">
+    <p style="margin:0; color:#435443; font-size:11px; line-height:17px;">Dit bericht werd verstuurd na een aanvraag op fermedauwez.be.</p>
+  </td>
+</tr>

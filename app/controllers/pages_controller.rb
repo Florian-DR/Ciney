@@ -26,7 +26,7 @@ class PagesController < ApplicationController
     @contact_inquiry = ContactInquiry.new(contact_inquiry_params)
 
     if @contact_inquiry.website.present?
-      redirect_to contact_path(anchor: "demande"), notice: contact_success_message
+      redirect_to "#{helpers.localized_path("contact")}#demande", notice: contact_success_message
       return
     end
 
@@ -58,7 +58,7 @@ class PagesController < ApplicationController
       Rails.logger.error(
         "Contact inquiry email delivery failed: #{error.class}: #{error.message}",
       )
-      @contact_form_error = "Un problème technique nous empêche d’envoyer votre demande pour le moment."
+      @contact_form_error = I18n.t("forms.contact_delivery_error")
       render :contact, formats: :html, status: :service_unavailable
       return
     end
@@ -68,7 +68,7 @@ class PagesController < ApplicationController
       @contact_inquiry = ContactInquiry.new
       render :contact, formats: :html
     else
-      redirect_to contact_path(anchor: "demande"), notice: contact_success_message
+      redirect_to "#{helpers.localized_path("contact")}#demande", notice: contact_success_message
     end
   end
 
@@ -90,7 +90,7 @@ class PagesController < ApplicationController
     @team_building_inquiry = TeamBuildingInquiry.new(team_building_inquiry_params)
 
     if @team_building_inquiry.website.present?
-      redirect_to team_buildings_path(anchor: "demande"), notice: team_building_success_message
+      redirect_to "#{helpers.localized_path("team_buildings")}#demande", notice: team_building_success_message
       return
     end
 
@@ -122,7 +122,7 @@ class PagesController < ApplicationController
       Rails.logger.error(
         "Team-building inquiry email delivery failed: #{error.class}: #{error.message}",
       )
-      @team_building_form_error = "Un problème technique nous empêche d’envoyer votre demande pour le moment."
+      @team_building_form_error = I18n.t("forms.team_building_delivery_error")
       render :team_buildings, formats: :html, status: :service_unavailable
       return
     end
@@ -132,7 +132,7 @@ class PagesController < ApplicationController
       @team_building_inquiry = TeamBuildingInquiry.new
       render :team_buildings, formats: :html
     else
-      redirect_to team_buildings_path(anchor: "demande"), notice: team_building_success_message
+      redirect_to "#{helpers.localized_path("team_buildings")}#demande", notice: team_building_success_message
     end
   end
 
@@ -154,7 +154,7 @@ class PagesController < ApplicationController
   end
 
   def contact_success_message
-    "Merci ! Votre message est bien arrivé. Un récapitulatif vous a été envoyé par e-mail."
+    I18n.t("forms.contact_success")
   end
 
   def team_building_inquiry_params
@@ -172,7 +172,7 @@ class PagesController < ApplicationController
   end
 
   def team_building_success_message
-    "Merci ! Votre projet est bien arrivé. Un récapitulatif vous a été envoyé par e-mail."
+    I18n.t("forms.team_building_success")
   end
 
 end

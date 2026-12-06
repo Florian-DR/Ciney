@@ -31,7 +31,7 @@ class CineyMailer < ApplicationMailer
 
         mail(
           **recipients,
-          subject: "Votre message à la Ferme d’Auwez – #{@first_name} #{@name}".squish,
+          subject: I18n.t("forms.mail.contact_subject", name: "#{@first_name} #{@name}".squish).squish,
         ) do |format|
           format.html { render layout: "contact_mailer" }
           format.text
@@ -43,11 +43,11 @@ class CineyMailer < ApplicationMailer
         @company = inquiry.fetch("company")
         @contact_name = inquiry.fetch("contact_name")
         @email = inquiry.fetch("email")
-        @telephone = inquiry.fetch("telephone").presence || "Non renseigné"
-        @participants = inquiry.fetch("participants").presence || "Non renseigné"
-        @desired_dates = inquiry.fetch("desired_dates").presence || "Non renseignée"
-        @package = TeamBuildingInquiry::PACKAGE_OPTIONS.key(inquiry.fetch("package"))
-        @message = inquiry.fetch("message").presence || "Aucune précision renseignée."
+        @telephone = inquiry.fetch("telephone").presence || I18n.t("forms.mail.not_provided")
+        @participants = inquiry.fetch("participants").presence || I18n.t("forms.mail.not_provided")
+        @desired_dates = inquiry.fetch("desired_dates").presence || I18n.t("forms.mail.not_provided_f")
+        @package = TeamBuildingInquiry.package_label(inquiry.fetch("package"))
+        @message = inquiry.fetch("message").presence || I18n.t("forms.mail.no_details")
 
         farm_email = ENV.fetch("GMAIL_ADDRESS")
         recipients = { to: @email }
@@ -60,7 +60,7 @@ class CineyMailer < ApplicationMailer
 
         mail(
           **recipients,
-          subject: "Votre projet de séjour professionnel ou bien-être à la Ferme d’Auwez – #{@company}".squish,
+          subject: I18n.t("forms.mail.team_building_subject", company: @company).squish,
         ) do |format|
           format.html { render layout: "team_building_mailer" }
           format.text
