@@ -1,0 +1,57 @@
+nl:
+  pages:
+    about:
+      seo:
+        title: "Ons verhaal | Ferme d'Auwez, gîtes bij Ciney"
+        description: "Een oude hoeve in de Condroz, met zorg gerenoveerd voor families, vrienden en teams. Ontdek het verhaal van de Ferme d'Auwez en haar eeuwenoude linde."
+      hero:
+        image_alt: "Schommel aan de eeuwenoude linde, met zicht op het landschap van de Condroz"
+        eyebrow: "Ons verhaal"
+        heading: "Een oude hoeve, nieuwe verhalen"
+        description: "Op een paar minuten van Ciney, in het hart van de Condroz, werd een oude hoeve met zorg gerenoveerd om families, vrienden en teams te ontvangen. Je komt hier om samen te zijn, en je vertrekt met zin om terug te komen."
+        cottages_link: "Ontdek onze gîtes"
+      history:
+        eyebrow: "Van toen tot nu"
+        heading: "Een hoeve vol geschiedenis"
+        description: "De foto hiernaast dateert van 1970. Sindsdien werd de hoeve gerenoveerd met respect voor haar karakter: de stenen, de balken en de ruimtes vertellen nog altijd over haar verleden. Vandaag vind je er gîtes voor 4 tot 25 personen, een binnenzwembad en een Schuur waar je met velen samenkomt. Het comfort is van vandaag, de ziel is dezelfde gebleven."
+        image_alt: "De Ferme d'Auwez in 1970"
+      surroundings:
+        image_alt: "De eeuwenoude linde bij zonsondergang"
+        eyebrow: "Rond de hoeve"
+        heading: "De Condroz, puur natuur"
+        description: "Hier valt de rust je meteen op. De rode wouw zweeft boven de weiden, de zwaluwen keren elke zomer terug en bij valavond laat de kerkuil van zich horen. En als de hemel helder is, toont de nacht zijn sterren, ver weg van de lichten van de stad."
+        lime_tree:
+          heading: "De eeuwenoude linde"
+          description: "De schommel wacht op groot en klein, met zicht op het platteland"
+        cottages:
+          heading: "Karaktervolle gîtes"
+          description: "Voor 4 tot 25 personen, elk met een eigen sfeer"
+        relaxation:
+          heading: "Ontspannen"
+          description: "Binnen- en buitenzwembad, sauna en grote tuin"
+        trails:
+          heading: "Te voet of met de fiets"
+          description: "De paden vertrekken aan de hoeve, EuroVelo 5 en het RAVeL-netwerk liggen vlakbij"
+        activities_link: "Ontdek wat je in de streek kunt doen"
+      hosts:
+        eyebrow: "Een familieverhaal"
+        heading: "Wie je hier verwelkomt"
+        description: "Fabienne en Dominique verwelkomen je op de Ferme d'Auwez. Ze kennen elk hoekje van de hoeve en elke wandeling in de buurt, en delen die graag met je, afgestemd op het seizoen, het weer en waar je zin in hebt."
+      values:
+        eyebrow: "Wat ons nauw aan het hart ligt"
+        heading: "De ziel van de Ferme d'Auwez"
+        authenticity:
+          heading: "Authenticiteit"
+          description: "Een hoeve gerenoveerd met respect voor haar karakter, geen decor"
+        togetherness:
+          heading: "Gezelligheid"
+          description: "Plekken om samen te zijn, van de tuin tot de Schuur"
+        nature:
+          heading: "Respect voor de natuur"
+          description: "Een hoeve die leeft op het ritme van het platteland, met laadpalen en wandelpaden die aan de deur vertrekken"
+      booking:
+        eyebrow: "Je verblijf begint hier"
+        heading: "Zin om de hoeve zelf te ontdekken?"
+        description: "Kies je data of stuur ons een bericht: we verwelkomen je met plezier."
+        availability_link: "Bekijk de beschikbaarheid"
+        contact_link: "Neem contact op"

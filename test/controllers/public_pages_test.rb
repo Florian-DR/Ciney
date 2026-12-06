@@ -27,6 +27,34 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "la page À propos affiche le contenu et les liens de langue de son URL" do
+    about_pages = {
+      "fr" => ["/about", "fr-BE", "Une vieille ferme, de nouvelles histoires"],
+      "nl" => ["/nl/over-ons", "nl", "Een oude hoeve, nieuwe verhalen"],
+      "en" => ["/en/about", "en", "An old farm, new stories"],
+    }
+
+    about_pages.each do |locale, (path, html_lang, heading)|
+      get path
+
+      assert_response :success
+      assert_select "html[lang='#{html_lang}']", count: 1
+      assert_select ".about-hero h1", text: heading, count: 1
+      assert_select ".about-history__grid figure img", count: 1
+
+      assert_select ".language-switcher", count: 2 do |switchers|
+        switchers.each do |switcher|
+          assert_select switcher, "summary span", text: locale.upcase, count: 1
+          assert_select switcher, "a", count: 2
+          about_pages.except(locale).each do |alternate, (alternate_path, _)|
+            assert_select switcher, "a[hreflang='#{alternate}'][href='#{alternate_path}']",
+              text: alternate.upcase, count: 1
+          end
+        end
+      end
+    end
+  end
+
   test "le sitemap contient toutes les pages publiques et tous les gîtes, mais pas l’administration" do
     get sitemap_path
 

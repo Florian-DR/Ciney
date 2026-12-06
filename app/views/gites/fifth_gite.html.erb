@@ -1,0 +1,181 @@
+<% content_for :title, t(".seo.title") %>
+<% content_for :description, t(".seo.description") %>
+<% content_for :social_image, "domaine-hero-guirlandes-1920.webp" %>
+<% content_for :social_image_alt, t(".seo.social_image_alt") %>
+<% content_for :uncontainerize, true %>
+
+<% booking_url = lighthouse_url %>
+
+<main class="domain-page">
+  <header class="domain-hero">
+    <%= image_tag "domaine-hero-guirlandes-1920.webp",
+        alt: t(".hero.image_alt"),
+        class: "domain-image",
+        width: 1920,
+        height: 1280,
+        srcset: {
+          "domaine-hero-guirlandes-960.webp" => "960w",
+          "domaine-hero-guirlandes-1920.webp" => "1920w"
+        },
+        sizes: "100vw",
+        fetchpriority: "high",
+        decoding: "async" %>
+    <div class="domain-hero__shade"></div>
+    <div class="domain-hero__content domain-contain">
+      <p class="domain-eyebrow"><%= t(".hero.eyebrow") %></p>
+      <h1><%= t(".hero.heading") %></h1>
+      <p><%= t(".hero.description") %></p>
+      <%= link_to booking_url, target: "_blank", rel: "noopener", class: "domain-button", data: { action: "click->analytics-consent#trackReservation", analytics_consent_emplacement_param: "fiche_toute_la_ferme" } do %>
+        <%= t(".hero.reserver_la_ferme_complete") %> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      <% end %>
+    </div>
+  </header>
+
+  <section class="domain-capacities" aria-label="<%= t(".capacity.aria_label") %>">
+    <div class="domain-contain domain-capacities__grid">
+      <div><strong>25</strong><span><%= t(".capacity.personnes_reunies") %></span></div>
+      <div><strong>10</strong><span><%= t(".capacity.chambres") %></span></div>
+      <div><strong>3</strong><span><%= t(".capacity.private_cottages") %></span></div>
+      <div><i class="fa-solid fa-water-ladder" aria-hidden="true"></i><span><%= t(".capacity.piscines_amp_sauna_privatises") %></span></div>
+    </div>
+  </section>
+
+  <section class="domain-intro domain-contain">
+    <div class="domain-intro__heading">
+      <p class="domain-kicker"><%= t(".intro.eyebrow") %></p>
+      <h2><%= t(".intro.heading") %></h2>
+    </div>
+    <div class="domain-intro__copy">
+      <p><%= t(".intro.description") %></p>
+      <p><%= t(".intro.description_en_reservant_lensemble_de_la") %></p>
+      <p><%= t(".intro.description_les_10_chambres_permettent_daccueillir") %></p>
+    </div>
+  </section>
+
+  <section class="domain-gallery domain-contain" aria-label="<%= t(".gallery.aria_label") %>">
+    <figure class="domain-gallery__large">
+      <%= image_tag "domaine-vue-aerienne-1920.webp", alt: t(".gallery.image_alt"), class: "domain-image domain-image--aerial", width: 1920, height: 2561, loading: "lazy", decoding: "async" %>
+      <figcaption class="domain-photo-label"><span><%= t(".gallery.tout_le_domaine_au_cur") %></span></figcaption>
+    </figure>
+    <figure>
+      <%= image_tag "domaine-prairie-gelee-960.webp", alt: t(".gallery.image_alt_jardin_gele_de_la_ferme"), class: "domain-image", width: 960, height: 1280, loading: "lazy", decoding: "async" %>
+      <figcaption class="domain-photo-label"><span><%= t(".gallery.le_jardin_en_hiver") %></span></figcaption>
+    </figure>
+    <figure>
+      <%= image_tag "cheminee-grange-feu-bois-portrait.webp", alt: t(".gallery.image_alt_feu_de_bois_dans_la"), class: "domain-image", width: 1024, height: 1536, loading: "lazy", decoding: "async" %>
+      <figcaption class="domain-photo-label domain-photo-label--top"><span><%= t(".gallery.le_feu_dans_la_cheminee") %></span></figcaption>
+    </figure>
+    <figure>
+      <%= image_tag "piscine-interieure-sauna-ferme-auwez.webp",
+          alt: t(".gallery.image_alt_piscine_interieure_privatisee_et_espace"),
+          class: "domain-image",
+          width: 2048,
+          height: 1365,
+          srcset: { "piscine-interieure-sauna-ferme-auwez-960.webp" => "960w", "piscine-interieure-sauna-ferme-auwez.webp" => "2048w" },
+          sizes: "(max-width: 720px) 100vw, 70vw",
+          loading: "lazy",
+          decoding: "async" %>
+      <figcaption class="domain-photo-label domain-photo-label--top-right"><span><%= t(".gallery.piscine_interieure_amp_sauna") %></span></figcaption>
+    </figure>
+  </section>
+
+  <section class="domain-barn">
+    <div class="domain-contain domain-barn__grid">
+      <figure>
+        <%= image_tag "grange-table-repas-1200.webp", alt: t(".barn.image_alt"), class: "domain-image", width: 1200, height: 1600, loading: "lazy", decoding: "async" %>
+        <figcaption class="domain-photo-label domain-photo-label--light"><span><%= t(".barn.la_grande_table_de_la") %></span></figcaption>
+      </figure>
+      <div class="domain-barn__copy">
+        <p class="domain-kicker"><%= t(".barn.eyebrow") %></p>
+        <h2><%= t(".barn.heading") %></h2>
+        <p><%= t(".barn.description") %></p>
+        <p><%= t(".barn.description_le_salon_avec_sa_cheminee") %></p>
+        <div class="domain-barn__aside">
+          <i class="fa-solid fa-dice" aria-hidden="true"></i>
+          <p><%= t(".barn.description_a_letage_la_mezzanine_offre") %></p>
+        </div>
+        <p class="domain-barn__signature"><%= t(".barn.description_plus_quun_espace_commun_la") %></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="domain-freedom domain-contain">
+    <div class="domain-freedom__title">
+      <span class="domain-freedom__number">01</span>
+      <p class="domain-kicker"><%= t(".freedom.eyebrow") %></p>
+      <h2><%= t(".freedom.heading") %></h2>
+    </div>
+    <div class="domain-freedom__copy">
+      <p><%= t(".freedom.description") %></p>
+      <p><%= t(".freedom.description_nous_habitons_sur_place_et") %></p>
+      <%= link_to localized_path("activities"), class: "domain-text-link" do %>
+        <%= t(".freedom.decouvrir_les_activites_autour_de") %> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      <% end %>
+    </div>
+  </section>
+
+  <section class="domain-exclusive">
+    <div class="domain-contain">
+      <div class="domain-exclusive__heading">
+        <div>
+          <p class="domain-kicker"><%= t(".exclusive.eyebrow") %></p>
+          <h2><%= t(".exclusive.heading") %></h2>
+        </div>
+        <p><%= t(".exclusive.description") %></p>
+      </div>
+
+      <figure class="domain-pool">
+        <picture>
+          <source media="(max-width: 720px)" srcset="<%= asset_path('piscine-exterieure-ferme-auwez-960.webp') %>">
+          <%= image_tag "piscine-exterieure-ferme-auwez-1920.webp",
+              alt: t(".exclusive.image_alt"),
+              class: "domain-image",
+              width: 1920,
+              height: 840,
+              loading: "lazy",
+              decoding: "async" %>
+        </picture>
+        <figcaption class="domain-photo-label"><span><%= t(".exclusive.la_piscine_exterieure_face_aux") %></span></figcaption>
+      </figure>
+
+      <ol class="domain-amenities">
+        <li><span>01</span><i class="fa-solid fa-house" aria-hidden="true"></i><p><%= t(".exclusive.description_les_3_gites_reunis_les") %></p></li>
+        <li><span>02</span><i class="fa-solid fa-people-group" aria-hidden="true"></i><p><%= t(".exclusive.description_jusqua_25_personnes_dans_10") %></p></li>
+        <li><span>03</span><i class="fa-solid fa-water-ladder" aria-hidden="true"></i><p><%= t(".exclusive.description_piscine_interieure_et_sauna_entierement") %></p></li>
+        <li><span>04</span><i class="fa-solid fa-sun" aria-hidden="true"></i><p><%= t(".exclusive.description_piscine_exterieure_chauffee_et_cloturee") %></p></li>
+        <li><span>05</span><i class="fa-solid fa-fire" aria-hidden="true"></i><p><%= t(".exclusive.description_la_grange_et_sa_mezzanine") %></p></li>
+        <li><span>06</span><i class="fa-solid fa-tree" aria-hidden="true"></i><p><%= t(".exclusive.description_tout_le_jardin_et_les") %></p></li>
+        <li><span>07</span><i class="fa-solid fa-key" aria-hidden="true"></i><p><%= t(".exclusive.description_acces_en_toute_autonomie_par") %></p></li>
+        <li><span>08</span><i class="fa-solid fa-car" aria-hidden="true"></i><p><%= t(".exclusive.description_parking_sur_place_et_bornes") %></p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="domain-houses domain-contain">
+    <div class="domain-houses__intro">
+      <p class="domain-kicker"><%= t(".cottages.eyebrow") %></p>
+      <h2><%= t(".cottages.heading") %><br><%= t(".cottages.tout_le_monde_ensemble") %></h2>
+      <p><%= t(".cottages.description") %></p>
+    </div>
+    <div class="domain-houses__list">
+      <%= link_to localized_gite_path("leshirondelles") do %><span>01</span><strong>Les Hirondelles</strong><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><% end %>
+      <%= link_to localized_gite_path("lhorizon") do %><span>02</span><strong><%= t(".cottages.lhorizon") %></strong><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><% end %>
+      <%= link_to localized_gite_path("larbredevie") do %><span>03</span><strong><%= t(".cottages.larbre_de_vie") %></strong><i class="fa-solid fa-arrow-right" aria-hidden="true"></i><% end %>
+    </div>
+  </section>
+
+  <section class="domain-memories">
+    <%= image_tag "domaine-moment-partage-1920.webp", alt: t(".memories.image_alt"), class: "domain-image", width: 1920, height: 1442, loading: "lazy", decoding: "async" %>
+    <div class="domain-memories__shade"></div>
+    <div class="domain-memories__content domain-contain">
+      <p class="domain-eyebrow"><%= t(".memories.eyebrow") %></p>
+      <h2><%= t(".memories.heading") %></h2>
+      <p><%= t(".memories.description") %></p>
+      <p><%= t(".memories.description_car_certains_lieux_ne_sont") %></p>
+      <p><%= t(".memories.description_le_domaine_de_la_ferme") %></p>
+      <%= link_to booking_url, target: "_blank", rel: "noopener", class: "domain-button", data: { action: "click->analytics-consent#trackReservation", analytics_consent_emplacement_param: "fiche_toute_la_ferme" } do %>
+        <%= t(".memories.reserver_la_ferme_complete") %> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+      <% end %>
+    </div>
+  </section>
+</main>
