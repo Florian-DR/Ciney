@@ -166,7 +166,7 @@ en:
         grange_et_mezzanine_en_acces: "The Barn and mezzanine for your exclusive use"
         cuisine_adaptee_aux_groupes_avec: "Kitchen designed for groups, with the option of bringing in a chef or caterer"
         jardin_et_exterieurs_reserves_a: "Garden and outdoor areas reserved for your group"
-        gite_de_groupe_pour_25: "group accommodation for 25 guests"
+        decouvrir_toute_la_ferme: "Discover the whole farm"
       business:
         eyebrow: "Work, connect, recharge"
         heading: "Business retreats & wellbeing"
@@ -305,3 +305,69 @@ en:
         heading: "A question or a special request?"
         description: "We know the area well and are happy to point you in the right direction, depending on the season, the weather and who is in your group."
         link: "Contact us"
+    contact_thanks:
+      seo:
+        title: "Thank you for your message | Ferme d'Auwez"
+        description: "Your message has reached the Ferme d'Auwez. We will reply to you personally as soon as possible."
+      hero:
+        image_alt: "Sunset over the countryside around the Ferme d'Auwez"
+        heading: "Thank you, your message has arrived"
+        description: "We will reply to you personally as soon as possible."
+      steps:
+        heading: "What happens next?"
+        step_1_title: "A confirmation email is on its way"
+        step_1_text: "It includes your message. Please check your spam folder too."
+        step_2_title: "We reply to you"
+        step_2_text: "Usually within 48 hours, with answers to your questions or a proposal for your stay."
+        step_3_title: "You book when you are ready"
+        step_3_text: "Your request comes with no commitment."
+      prepare:
+        heading: "Start planning your stay"
+        activities_title: "What to do around the farm?"
+        activities_text: "Walks, castles, family days out: our ideas for enjoying the Condroz."
+        activities_link: "Explore things to do"
+        activities_image_alt: "Rolling Condroz countryside near Ciney"
+        booking_title: "Already know your dates?"
+        booking_text: "Cottage availability is shown in real time."
+        booking_link: "Check availability"
+        booking_image_alt: "Indoor pool and sauna at the Ferme d'Auwez"
+      instagram:
+        heading: "Follow life on the farm"
+        description: "The seasons, behind the scenes and our favourite spots, day by day on Instagram."
+        link: "Follow @fermedauwez"
+        image_alt_1: "The farm's great lime tree in summer"
+        image_alt_2: "Wood fire in the barn fireplace"
+        image_alt_3: "The farm garden at sunset"
+      question:
+        heading: "Any questions in the meantime?"
+        text: "Email us at"
+    team_buildings_thanks:
+      seo:
+        title: "Thank you for your request | Business retreats at the Ferme d'Auwez"
+        description: "Your business retreat request has arrived. We will get back to you as soon as possible with a tailored proposal."
+      hero:
+        image_alt: "Multi-purpose room at the Ferme d'Auwez set up for a team"
+        heading: "Thank you, your project is in good hands"
+        description: "We will get back to you as soon as possible with a tailored proposal."
+      steps:
+        heading: "What happens next?"
+        step_1_title: "A summary is waiting in your inbox"
+        step_1_text: "It includes the details you sent us. Please check your spam folder too."
+        step_2_title: "We get back to you"
+        step_2_text: "Usually within 48 hours, to refine your needs: dates, number of participants, format of the day."
+        step_3_title: "You receive a tailored proposal"
+        step_3_text: "With no commitment."
+      prepare:
+        heading: "Picture your stay"
+        domain_title: "The whole farm for your team"
+        domain_text: "25 beds, the barn, the pools and the sauna, all to yourselves."
+        domain_link: "Discover the venue"
+        domain_image_alt: "Friends gathered in the barn at the Ferme d'Auwez"
+        activities_title: "Things to do around the farm"
+        activities_text: "Ideas to round off your working days in the Condroz."
+        activities_link: "See things to do"
+        activities_image_alt: "Rolling Condroz countryside near Ciney"
+      question:
+        heading: "Any questions in the meantime?"
+        text: "Email us at"
+        instagram: "Follow the farm on Instagram too"

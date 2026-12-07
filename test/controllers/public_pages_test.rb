@@ -72,6 +72,58 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
     assert_not_includes response.body, new_user_session_path
   end
 
+  test "le menu ne présente que les trois gîtes, Le Grand Horizon reste dans le footer" do
+    grand_horizon = create_gite(name: "Le Grand Horizon")
+
+    get root_path
+
+    assert_response :success
+    assert_select ".desktop-nav .sub-div a", count: 4
+    assert_select ".desktop-nav a[href='#{gite_path(grand_horizon)}']", count: 0
+    assert_select ".phone-nav a[href='#{gite_path(grand_horizon)}']", count: 0
+    assert_select ".site-footer a[href='#{gite_path(grand_horizon)}']", count: 1
+  end
+
+  test "le sitemap ne publie pas de date de modification" do
+    get sitemap_path
+
+    assert_response :success
+    assert_not_includes response.body, "<lastmod>"
+  end
+
+  test "les pages de remerciement existent dans les trois langues et ne sont pas indexées" do
+    {
+      "/contact/merci" => "Merci, votre message est bien arrivé",
+      "/nl/contact/bedankt" => "Bedankt, je bericht is goed aangekomen",
+      "/en/contact/thank-you" => "Thank you, your message has arrived",
+      "/entreprises/merci" => "Merci, votre projet est entre de bonnes mains",
+      "/nl/bedrijven/bedankt" => "Bedankt, je project is in goede handen",
+      "/en/business/thank-you" => "Thank you, your project is in good hands",
+    }.each do |path, heading|
+      get path
+
+      assert_response :success
+      assert_select "h1", text: heading, count: 1
+      assert_select "meta[name='robots'][content='noindex, follow']", count: 1
+      assert_select "link[rel='alternate'][hreflang]", count: 0
+      assert_select ".thanks-steps li", count: 3
+      assert_select "[data-controller='lead-tracking']", count: 1
+    end
+
+    get "/contact/merci"
+    assert_select ".thanks-instagram a[href='https://instagram.com/fermedauwez']", minimum: 1
+    assert_select ".thanks-card[href='/activites']", count: 1
+    assert_select ".language-switcher a[href='/nl/contact/bedankt']", minimum: 1
+
+    get "/entreprises/merci"
+    assert_select ".thanks-instagram", count: 0
+    assert_select ".thanks-card[href='/gites/toute-la-ferme']", count: 1
+
+    get sitemap_path
+    assert_not_includes response.body, "merci"
+    assert_not_includes response.body, "bedankt"
+  end
+
   test "une page de gîte publie des données structurées avec sa capacité" do
     gite = @gites.second
 
@@ -141,7 +193,7 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
       assert_select ".home-domain__benefits", text: /Grange et mezzanine en accès exclusif/, count: 1
       assert_select ".home-domain__benefits", text: /Cuisine adaptée aux groupes/, count: 1
       assert_select ".home-domain__benefits", text: /Jardin et extérieurs réservés/, count: 1
-      assert_select "a[href='#{domain_path}']", text: /gîte de groupe pour 25 personnes/, count: 1
+      assert_select "a[href='#{domain_path}']", text: /Découvrir toute la ferme/, count: 1
       assert_select "a[data-action='click->analytics-consent#trackCta'][data-analytics-consent-emplacement-param='accueil_domaine_exclusivite']", count: 1
       assert_select "img[alt='Famille et amis réunis dans le jardin de la Ferme d’Auwez']", count: 1
     end

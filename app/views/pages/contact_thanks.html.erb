@@ -1,0 +1,11 @@
+<%= render "pages/thanks",
+    scope: "pages.contact_thanks",
+    form: "contact",
+    hero_image: "coucher-de-soleil-1920.webp",
+    hero_srcset: { "coucher-de-soleil-960.webp" => "960w", "coucher-de-soleil-1920.webp" => "1920w" },
+    instagram: true,
+    cards: [
+        { key: "activities", image: "activities-hero-960.webp", href: localized_path("activities") },
+        { key: "booking", image: "piscine-interieure-sauna-ferme-auwez-960.webp", href: lighthouse_url, external: true,
+          data: { action: "click->analytics-consent#trackReservation", analytics_consent_emplacement_param: "merci_contact" } },
+    ] %>

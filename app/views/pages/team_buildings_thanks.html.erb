@@ -1,0 +1,10 @@
+<%= render "pages/thanks",
+    scope: "pages.team_buildings_thanks",
+    form: "sejours_professionnels",
+    hero_image: "salle-polyvalente-ensemble-1400.webp",
+    hero_srcset: { "salle-polyvalente-ensemble-640.webp" => "640w", "salle-polyvalente-ensemble-1400.webp" => "1400w" },
+    instagram: false,
+    cards: [
+        { key: "domain", image: "grange-convivialite-960.webp", href: localized_path("domain") },
+        { key: "activities", image: "activities-hero-960.webp", href: localized_path("activities") },
+    ] %>

@@ -41,7 +41,7 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select "input[aria-invalid='true']"
   end
 
-  test "sends a protected contact inquiry and replaces the form with its confirmation" do
+  test "sends a protected contact inquiry and redirects to the thank-you page" do
     success = FormSubmissionGuard::Result.new(success?: true)
     guard = Object.new
     guard.define_singleton_method(:call) { success }
@@ -58,11 +58,8 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
       end
     end
 
-    assert_response :success
-    assert_select "turbo-frame#contact_inquiry" do
-      assert_select ".contact-form-success", text: /récapitulatif/
-      assert_select "input[name='contact_inquiry[name]'][value='Dupont']", count: 0
-    end
+    assert_redirected_to contact_thanks_path
+    assert_response :see_other
   end
 
   test "silently ignores a contact bot caught by the honeypot" do
@@ -72,8 +69,7 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
       }
     end
 
-    assert_redirected_to contact_path(anchor: "demande")
-    assert_includes flash[:notice], "message est bien arrivé"
+    assert_redirected_to contact_thanks_path
   end
 
   test "takes the contact submission locale from the route instead of the query string" do
@@ -83,8 +79,7 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
       post contact_path(locale: "nl"), params: { contact_inquiry: inquiry }
     end
 
-    assert_redirected_to contact_path(anchor: "demande")
-    assert_includes flash[:notice], "message est bien arrivé"
+    assert_redirected_to contact_thanks_path
   end
 
   test "uses server-side validation so inline errors can be displayed" do
@@ -163,7 +158,7 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     )
   end
 
-  test "returns an in-frame success without navigating away from the page" do
+  test "redirige vers la page de remerciement après une demande envoyée depuis le frame" do
     success = FormSubmissionGuard::Result.new(success?: true)
     guard = Object.new
     guard.define_singleton_method(:call) { success }
@@ -176,11 +171,8 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
       end
     end
 
-    assert_response :success
-    assert_select "turbo-frame#team_building_inquiry" do
-      assert_select ".team-building-form-success", text: /récapitulatif/
-      assert_select "input[name='team_building_inquiry[company]'][value='Atelier Condroz']", count: 0
-    end
+    assert_redirected_to team_buildings_thanks_path
+    assert_response :see_other
   end
 
   test "ignore silencieusement un robot qui remplit le champ piège et n’envoie aucun e-mail" do
@@ -192,8 +184,7 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
       }
     end
 
-    assert_redirected_to team_buildings_path(anchor: "demande")
-    assert_includes flash[:notice], "Votre projet est bien arrivé"
+    assert_redirected_to team_buildings_thanks_path
   end
 
   test "affiche une erreur et l’adresse directe quand l’envoi de l’e-mail échoue" do
@@ -233,8 +224,7 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
       end
     end
 
-    assert_redirected_to team_buildings_path(anchor: "demande")
-    assert_includes flash[:notice], "récapitulatif"
+    assert_redirected_to team_buildings_thanks_path
   end
 
   private

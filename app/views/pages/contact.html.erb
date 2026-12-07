@@ -27,16 +27,6 @@
         <div id="demande" class="form-container">
             <h2 class="heading-h3"><%= t(".form.heading") %></h2>
             <%= turbo_frame_tag "contact_inquiry" do %>
-                <% if @contact_form_success.present? %>
-                    <div class="contact-form-success" role="status">
-                        <i class="fa-solid fa-circle-check"></i>
-                        <div>
-                            <p><%= @contact_form_success %></p>
-                            <p><%= t(".form.description") %></p>
-                        </div>
-                    </div>
-                <% end %>
-
                 <% if @contact_inquiry.errors.any? || @contact_form_error.present? %>
                     <div class="contact-form-errors" role="alert">
                         <i class="fa-solid fa-circle-exclamation"></i>
