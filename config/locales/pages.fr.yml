@@ -33,6 +33,9 @@ fr:
         acces_direct_aux_pistes_cyclables: "Accès direct aux pistes cyclables EuroVélo 5 et RAVeL"
       map:
         heading: "Plan d'accès"
+        label: "La Ferme d’Auwez, Route d’Auwez 1, 5590 Ciney"
+        aria_label: "Carte : la Ferme d’Auwez à Ciney"
+        directions: "Itinéraire"
     team_buildings:
       seo:
         title: "Séjours professionnels & bien-être à Ciney | La Ferme d’Auwez"
