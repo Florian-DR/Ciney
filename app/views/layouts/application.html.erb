@@ -45,6 +45,7 @@
     data-analytics-consent-measurement-id-value="<%= ENV["GA4_MEASUREMENT_ID"] %>"
   >
     <%= render "shared/navbar" %>
+    <%= render "shared/site_announcements", announcements: Rails.configuration.x.site_announcements %>
     <%= render "shared/flashes" %>
 
     <%= yield %>

@@ -1,0 +1,10 @@
+# Ajouter ou retirer une entrée dans messages. Utiliser messages: [] pour masquer le bandeau.
+# Le texte français est utilisé si une traduction n'est pas renseignée.
+shared:
+  messages:
+    - fr: >-
+        ⚠️ De faux messages WhatsApp circulent au nom de La Ferme d’Auwez. Nous ne vous demanderons jamais de payer ni de communiquer vos coordonnées bancaires par WhatsApp, SMS ou e-mail. Si vous recevez un message suspect, ne cliquez sur aucun lien.
+      nl: >-
+        ⚠️ Er circuleren valse WhatsApp-berichten uit naam van La Ferme d’Auwez. Wij zullen u nooit via WhatsApp, sms of e-mail vragen om te betalen of uw bankgegevens door te geven. Krijgt u een verdacht bericht? Klik dan op geen enkele link.
+      en: >-
+        ⚠️ Fake WhatsApp messages are circulating in the name of La Ferme d’Auwez. We will never ask you to pay or share your banking details via WhatsApp, text message or email. If you receive a suspicious message, do not click any links.
