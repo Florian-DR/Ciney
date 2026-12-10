@@ -1,6 +1,7 @@
 require_relative "boot"
 
 require "rails/all"
+require_relative "../lib/middleware/seo_canonical_paths"
 
 # Require the gems listed in Gemfile, including any gems
 # you've limited to :test, :development, or :production.
@@ -8,6 +9,10 @@ Bundler.require(*Rails.groups)
 
 module Ciney
   class Application < Rails::Application
+    # Redirection des adresses avec « / » final et noindex des fichiers GPX (lib/middleware).
+    # En tête de pile : ActionDispatch::Static n'existe que si les fichiers publics sont servis par Rails.
+    config.middleware.insert_before 0, SeoCanonicalPaths
+
     config.generators do |generate|
       generate.assets false
       generate.helper false
