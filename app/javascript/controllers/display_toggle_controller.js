@@ -8,17 +8,23 @@ export default class extends Controller {
   static values = { lockScroll: Boolean }
 
   connect() {
-    // Referme le menu avant que Turbo ne mette la page en cache (retour arrière).
-    this.closeBeforeCache = () => {
+    this.closeMenu = () => {
       if (!this.lockScrollValue) return
       this.toToggleTarget.classList.add("d-none")
       this.unlockScroll()
     }
-    document.addEventListener("turbo:before-cache", this.closeBeforeCache)
+    document.addEventListener("turbo:before-cache", this.closeMenu)
+
+    // Referme aussi le menu lorsque le CSS masque sa barre de navigation.
+    this.navObserver = new ResizeObserver(() => {
+      if (this.element.getClientRects().length === 0) this.closeMenu()
+    })
+    this.navObserver.observe(this.element)
   }
 
   disconnect() {
-    document.removeEventListener("turbo:before-cache", this.closeBeforeCache)
+    document.removeEventListener("turbo:before-cache", this.closeMenu)
+    this.navObserver.disconnect()
     this.unlockScroll()
   }
 

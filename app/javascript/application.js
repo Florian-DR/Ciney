@@ -14,5 +14,5 @@ document.addEventListener("turbo:frame-missing", (event) => {
   if (!FULL_PAGE_FRAMES.includes(event.target.id)) return
 
   event.preventDefault()
-  event.detail.visit(event.detail.response.url)
+  event.detail.visit(event.detail.response)
 })
