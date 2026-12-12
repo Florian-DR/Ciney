@@ -72,6 +72,21 @@ class PublicPagesTest < ActionDispatch::IntegrationTest
     assert_not_includes response.body, new_user_session_path
   end
 
+  test "la page Contact affiche une carte OpenStreetMap et un lien d'itinéraire, sans Google Maps intégré" do
+    {
+      "/contact" => "Itinéraire",
+      "/nl/contact" => "Route plannen",
+      "/en/contact" => "Get directions",
+    }.each do |path, directions|
+      get path
+
+      assert_response :success
+      assert_select ".osm-map[data-controller='osm-map'][data-osm-map-lat-value='50.2797711'][data-osm-map-lng-value='5.1338991']", count: 1
+      assert_select "a.osm-map__directions[href='https://www.google.com/maps/dir/?api=1&destination=50.2797711,5.1338991']", text: /#{directions}/, count: 1
+      assert_select "iframe[src*='google.com/maps']", count: 0
+    end
+  end
+
   test "une page de gîte publie des données structurées avec sa capacité" do
     gite = @gites.second
 

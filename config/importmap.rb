@@ -9,3 +9,4 @@ pin "bootstrap", to: "https://ga.jspm.io/npm:bootstrap@5.3.2/dist/js/bootstrap.e
 pin "@popperjs/core", to: "https://unpkg.com/@popperjs/core@2.11.2/dist/esm/index.js"
 # CALENDRIER DÉSACTIVÉ : décommenter avec le contrôleur datepicker et la CSS Flatpickr.
 # pin "flatpickr", to: "https://ga.jspm.io/npm:flatpickr@4.6.13/dist/esm/index.js"
+pin "leaflet", to: "leaflet.js" # Leaflet 1.9.4 (vendor/javascript), carte OpenStreetMap de la page Contact
