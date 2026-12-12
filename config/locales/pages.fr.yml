@@ -166,7 +166,7 @@ fr:
         grange_et_mezzanine_en_acces: "Grange et mezzanine en accès exclusif"
         cuisine_adaptee_aux_groupes_avec: "Cuisine adaptée aux groupes, avec possibilité de faire appel à un chef ou à un traiteur"
         jardin_et_exterieurs_reserves_a: "Jardin et extérieurs réservés à votre groupe"
-        gite_de_groupe_pour_25: "gîte de groupe pour 25 personnes"
+        decouvrir_toute_la_ferme: "Découvrir toute la ferme"
       business:
         eyebrow: "Travailler, créer du lien, se ressourcer"
         heading: "Séjours professionnels & bien-être"
@@ -305,3 +305,69 @@ fr:
         heading: "Une question ou une envie particulière ?"
         description: "Nous connaissons bien la région et serons ravis de vous orienter selon la saison, la météo et la composition de votre groupe."
         link: "Nous contacter"
+    contact_thanks:
+      seo:
+        title: "Merci pour votre message | La Ferme d’Auwez"
+        description: "Votre message est bien arrivé à la Ferme d’Auwez. Nous vous répondons personnellement dans les plus brefs délais."
+      hero:
+        image_alt: "Coucher de soleil sur la campagne autour de la Ferme d’Auwez"
+        heading: "Merci, votre message est bien arrivé"
+        description: "Nous vous répondons personnellement dans les plus brefs délais."
+      steps:
+        heading: "Et maintenant ?"
+        step_1_title: "Un e-mail de confirmation vous attend"
+        step_1_text: "Il reprend votre message. Pensez à vérifier vos courriers indésirables."
+        step_2_title: "Nous vous répondons"
+        step_2_text: "En général sous 48 heures, avec les réponses à vos questions ou une proposition pour votre séjour."
+        step_3_title: "Vous réservez quand vous êtes prêts"
+        step_3_text: "Votre demande ne vous engage à rien."
+      prepare:
+        heading: "Préparez déjà votre séjour"
+        activities_title: "Que faire autour de la ferme ?"
+        activities_text: "Balades, châteaux, sorties en famille : nos idées pour profiter du Condroz."
+        activities_link: "Découvrir les activités"
+        activities_image_alt: "Paysage vallonné du Condroz près de Ciney"
+        booking_title: "Vous connaissez déjà vos dates ?"
+        booking_text: "Les disponibilités des gîtes sont visibles en temps réel."
+        booking_link: "Voir les disponibilités"
+        booking_image_alt: "Piscine intérieure et sauna de la Ferme d’Auwez"
+      instagram:
+        heading: "Suivez la vie de la ferme"
+        description: "Les saisons, les coulisses et nos coins préférés, au fil des jours sur Instagram."
+        link: "Suivre @fermedauwez"
+        image_alt_1: "Le grand tilleul de la ferme en été"
+        image_alt_2: "Feu de bois dans la cheminée de la grange"
+        image_alt_3: "Le jardin de la ferme au coucher du soleil"
+      question:
+        heading: "Une question en attendant ?"
+        text: "Écrivez-nous à"
+    team_buildings_thanks:
+      seo:
+        title: "Merci pour votre demande | Séjours professionnels à la Ferme d’Auwez"
+        description: "Votre projet de séjour professionnel est bien arrivé. Nous revenons vers vous dans les plus brefs délais avec une proposition sur mesure."
+      hero:
+        image_alt: "Salle polyvalente de la Ferme d’Auwez aménagée pour une équipe"
+        heading: "Merci, votre projet est entre de bonnes mains"
+        description: "Nous revenons vers vous dans les plus brefs délais avec une proposition sur mesure."
+      steps:
+        heading: "Et maintenant ?"
+        step_1_title: "Un e-mail récapitulatif vous attend"
+        step_1_text: "Il reprend les informations que vous nous avez transmises. Pensez à vérifier vos courriers indésirables."
+        step_2_title: "Nous vous recontactons"
+        step_2_text: "En général sous 48 heures, pour préciser vos besoins : dates, nombre de participants, format de la journée."
+        step_3_title: "Vous recevez une proposition sur mesure"
+        step_3_text: "À valider sans engagement."
+      prepare:
+        heading: "Imaginez votre séjour"
+        domain_title: "Toute la ferme pour votre équipe"
+        domain_text: "25 couchages, la grange, les piscines et le sauna rien que pour vous."
+        domain_link: "Découvrir les lieux"
+        domain_image_alt: "Moment convivial dans la grange de la Ferme d’Auwez"
+        activities_title: "Activités autour de la ferme"
+        activities_text: "De quoi compléter vos journées de travail dans le Condroz."
+        activities_link: "Voir les activités"
+        activities_image_alt: "Paysage vallonné du Condroz près de Ciney"
+      question:
+        heading: "Une question en attendant ?"
+        text: "Écrivez-nous à"
+        instagram: "Suivez aussi la ferme sur Instagram"

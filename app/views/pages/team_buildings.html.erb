@@ -191,16 +191,6 @@
 
       <%= turbo_frame_tag "team_building_inquiry" do %>
         <div class="team-building-form-card">
-          <% if @team_building_form_success.present? %>
-            <div class="team-building-form-success" role="status">
-              <i class="fa-solid fa-circle-check"></i>
-              <div>
-                <p><%= @team_building_form_success %></p>
-                <p><%= t(".inquiry.description_nous_revenons_vers_vous_rapidement") %></p>
-              </div>
-            </div>
-          <% end %>
-
           <% if @team_building_inquiry.errors.any? || @team_building_form_error.present? %>
             <div class="team-building-form-errors" role="alert">
               <i class="fa-solid fa-circle-exclamation"></i>

@@ -166,7 +166,7 @@ nl:
         grange_et_mezzanine_en_acces: "De Schuur en de mezzanine exclusief voor jullie"
         cuisine_adaptee_aux_groupes_avec: "Keuken op maat van groepen, met de mogelijkheid om een kok of traiteur in te schakelen"
         jardin_et_exterieurs_reserves_a: "Tuin en buitenruimtes enkel voor jullie groep"
-        gite_de_groupe_pour_25: "groepsaccommodatie voor 25 personen"
+        decouvrir_toute_la_ferme: "Ontdek de hele hoeve"
       business:
         eyebrow: "Samenwerken, verbinden, tot rust komen"
         heading: "Zakelijke verblijven & ontspanning"
@@ -305,3 +305,69 @@ nl:
         heading: "Een vraag of een speciale wens?"
         description: "We kennen de streek goed en geven je graag tips, afgestemd op het seizoen, het weer en jullie gezelschap."
         link: "Neem contact op"
+    contact_thanks:
+      seo:
+        title: "Bedankt voor je bericht | Ferme d'Auwez"
+        description: "Je bericht is goed aangekomen bij de Ferme d'Auwez. We antwoorden je zo snel mogelijk persoonlijk."
+      hero:
+        image_alt: "Zonsondergang boven het landschap rond de Ferme d'Auwez"
+        heading: "Bedankt, je bericht is goed aangekomen"
+        description: "We antwoorden je zo snel mogelijk persoonlijk."
+      steps:
+        heading: "Wat nu?"
+        step_1_title: "Er wacht een bevestigingsmail op je"
+        step_1_text: "Daarin staat je bericht. Kijk ook even in je spammap."
+        step_2_title: "We antwoorden je"
+        step_2_text: "Meestal binnen 48 uur, met een antwoord op je vragen of een voorstel voor je verblijf."
+        step_3_title: "Je boekt wanneer je er klaar voor bent"
+        step_3_text: "Je aanvraag is volledig vrijblijvend."
+      prepare:
+        heading: "Bereid je verblijf alvast voor"
+        activities_title: "Wat te doen rond de hoeve?"
+        activities_text: "Wandelingen, kastelen, uitstappen met het gezin: onze tips om van de Condroz te genieten."
+        activities_link: "Ontdek de activiteiten"
+        activities_image_alt: "Glooiend landschap van de Condroz bij Ciney"
+        booking_title: "Ken je je data al?"
+        booking_text: "De beschikbaarheid van de gîtes zie je in realtime."
+        booking_link: "Bekijk de beschikbaarheid"
+        booking_image_alt: "Binnenzwembad en sauna van de Ferme d'Auwez"
+      instagram:
+        heading: "Volg het leven op de hoeve"
+        description: "De seizoenen, achter de schermen en onze favoriete plekjes, dag na dag op Instagram."
+        link: "Volg @fermedauwez"
+        image_alt_1: "De grote linde van de hoeve in de zomer"
+        image_alt_2: "Houtvuur in de open haard van de schuur"
+        image_alt_3: "De tuin van de hoeve bij zonsondergang"
+      question:
+        heading: "Nog een vraag intussen?"
+        text: "Mail ons op"
+    team_buildings_thanks:
+      seo:
+        title: "Bedankt voor je aanvraag | Teambuilding bij de Ferme d'Auwez"
+        description: "Je aanvraag voor een zakelijk verblijf is goed aangekomen. We nemen zo snel mogelijk contact met je op met een voorstel op maat."
+      hero:
+        image_alt: "Polyvalente zaal van de Ferme d'Auwez ingericht voor een team"
+        heading: "Bedankt, je project is in goede handen"
+        description: "We nemen zo snel mogelijk contact met je op met een voorstel op maat."
+      steps:
+        heading: "Wat nu?"
+        step_1_title: "Er wacht een samenvatting in je mailbox"
+        step_1_text: "Daarin staan de gegevens die je ons bezorgde. Kijk ook even in je spammap."
+        step_2_title: "We nemen contact met je op"
+        step_2_text: "Meestal binnen 48 uur, om je wensen te verfijnen: data, aantal deelnemers, opzet van de dag."
+        step_3_title: "Je krijgt een voorstel op maat"
+        step_3_text: "Volledig vrijblijvend."
+      prepare:
+        heading: "Stel je je verblijf voor"
+        domain_title: "De hele hoeve voor je team"
+        domain_text: "25 slaapplaatsen, de schuur, de zwembaden en de sauna alleen voor jullie."
+        domain_link: "Ontdek de locatie"
+        domain_image_alt: "Gezellig samenzijn in de schuur van de Ferme d'Auwez"
+        activities_title: "Activiteiten rond de hoeve"
+        activities_text: "Om je werkdagen in de Condroz aan te vullen."
+        activities_link: "Bekijk de activiteiten"
+        activities_image_alt: "Glooiend landschap van de Condroz bij Ciney"
+      question:
+        heading: "Nog een vraag intussen?"
+        text: "Mail ons op"
+        instagram: "Volg de hoeve ook op Instagram"

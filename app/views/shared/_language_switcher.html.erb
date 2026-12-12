@@ -4,6 +4,7 @@
   <summary class="language-switcher__toggle" aria-label="<%= t("site.nav.language") %> (<%= active_language[:name] %>)">
     <% if local_assigns[:icon_only] %>
       <i class="fa-solid fa-globe" aria-hidden="true"></i>
+      <span class="language-switcher__code" lang="<%= active_language[:locale] %>"><%= active_language[:locale].upcase %></span>
     <% else %>
       <span lang="<%= active_language[:locale] %>"><%= active_language[:locale].upcase %></span>
     <% end %>
