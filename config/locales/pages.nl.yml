@@ -33,6 +33,9 @@ nl:
         acces_direct_aux_pistes_cyclables: "Rechtstreeks aan de fietsroutes EuroVelo 5 en het RAVeL-netwerk"
       map:
         heading: "Zo vind je ons"
+        label: "Ferme d'Auwez, Route d'Auwez 1, 5590 Ciney"
+        aria_label: "Kaart: de Ferme d'Auwez in Ciney"
+        directions: "Route plannen"
     team_buildings:
       seo:
         title: "Teambuilding locatie & seminarie in de Ardennen | Ferme d'Auwez"

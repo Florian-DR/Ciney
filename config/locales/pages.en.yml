@@ -33,6 +33,9 @@ en:
         acces_direct_aux_pistes_cyclables: "Direct access to the EuroVelo 5 cycle route and the RAVeL greenway network"
       map:
         heading: "How to find us"
+        label: "Ferme d'Auwez, Route d'Auwez 1, 5590 Ciney"
+        aria_label: "Map: the Ferme d'Auwez in Ciney"
+        directions: "Get directions"
     team_buildings:
       seo:
         title: "Business retreats & team building in Belgium | Ferme d'Auwez"
