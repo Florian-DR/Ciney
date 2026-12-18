@@ -14,8 +14,10 @@ Rails.application.routes.draw do
     get "over-ons", to: "pages#about", as: :about
     get "bedrijven", to: "pages#team_buildings", as: :team_buildings
     post "bedrijven/aanvraag", to: "pages#team_building_inquiry", as: :team_building_inquiries
+    get "bedrijven/bedankt", to: "pages#team_buildings_thanks", as: :team_buildings_thanks
     get "contact", to: "pages#contact", as: :contact
     post "contact", to: "pages#contact_sender"
+    get "contact/bedankt", to: "pages#contact_thanks", as: :contact_thanks
     get "gites/:name", to: "gites#show", as: :gite, constraints: { name: translated_gites }
   end
 
@@ -26,8 +28,10 @@ Rails.application.routes.draw do
     get "about", to: "pages#about", as: :about
     get "business", to: "pages#team_buildings", as: :team_buildings
     post "business/request", to: "pages#team_building_inquiry", as: :team_building_inquiries
+    get "business/thank-you", to: "pages#team_buildings_thanks", as: :team_buildings_thanks
     get "contact", to: "pages#contact", as: :contact
     post "contact", to: "pages#contact_sender"
+    get "contact/thank-you", to: "pages#contact_thanks", as: :contact_thanks
     get "cottages/:name", to: "gites#show", as: :gite, constraints: { name: translated_gites }
   end
   get "/domi", to: "pages#admin", as: "admin"
@@ -36,10 +40,12 @@ Rails.application.routes.draw do
   get "/activites", to: "pages#activities", as: :activities
   get "/entreprises", to: "pages#team_buildings", as: :team_buildings
   post "/entreprises/demande", to: "pages#team_building_inquiry", as: :team_building_inquiries
+  get "/entreprises/merci", to: "pages#team_buildings_thanks", as: :team_buildings_thanks
   get "/gites/toute-la-ferme", to: "pages#domain", as: :domain
 
   get "/contact", to: "pages#contact"
   post "/contact", to: "pages#contact_sender"
+  get "/contact/merci", to: "pages#contact_thanks", as: :contact_thanks
   match "/404", to: "errors#not_found", via: :all
   match "/422", to: "errors#unprocessable_entity", via: :all
   match "/500", to: "errors#internal_server_error", via: :all

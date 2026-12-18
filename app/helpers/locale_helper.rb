@@ -28,6 +28,15 @@ module LocaleHelper
     "domain" => { "fr" => "/gites/toute-la-ferme", "nl" => "/nl/gites/de-hele-hoeve", "en" => "/en/cottages/whole-farm" },
   }.freeze
 
+  # Pages de remerciement après un formulaire : traduites, mais hors sitemap
+  # et non indexées (voir ApplicationHelper#seo_indexable_page?).
+  THANK_YOU_PATHS = {
+    "contact_thanks" => { "fr" => "/contact/merci", "nl" => "/nl/contact/bedankt", "en" => "/en/contact/thank-you" },
+    "team_buildings_thanks" => { "fr" => "/entreprises/merci", "nl" => "/nl/bedrijven/bedankt", "en" => "/en/business/thank-you" },
+  }.freeze
+
+  LOCALIZED_PATHS = PAGE_PATHS.merge(THANK_YOU_PATHS).freeze
+
   # Adresse d'envoi du formulaire Séjours professionnels, par langue (voir config/routes.rb).
   TEAM_BUILDING_POST_PATHS = { "fr" => "/entreprises/demande", "nl" => "/nl/bedrijven/aanvraag", "en" => "/en/business/request" }.freeze
 
@@ -42,7 +51,7 @@ module LocaleHelper
 
   # Chemin d'une page dans la langue courante, ou en FR si elle n'est pas encore traduite.
   def localized_path(key)
-    paths = PAGE_PATHS.fetch(key)
+    paths = LOCALIZED_PATHS.fetch(key)
     paths[current_locale] || paths.fetch("fr")
   end
 
@@ -67,8 +76,8 @@ module LocaleHelper
   # Versions existantes de la page affichée : { "fr" => "/…", "nl" => "/nl/…" }.
   def page_alternates
     @page_alternates ||=
-      if controller_name == "pages" && PAGE_PATHS.key?(action_name)
-        PAGE_PATHS[action_name]
+      if controller_name == "pages" && LOCALIZED_PATHS.key?(action_name)
+        LOCALIZED_PATHS[action_name]
       elsif controller_name == "gites" && action_name == "show" && @gite
         LocaleHelper.gite_alternates(@gite)
       else
@@ -79,6 +88,7 @@ module LocaleHelper
   # Balises hreflang : seulement si la page existe dans au moins deux langues.
   def hreflang_tags
     return "".html_safe if page_alternates.size < 2
+    return "".html_safe if controller_name == "pages" && THANK_YOU_PATHS.key?(action_name)
 
     tags = page_alternates.map do |locale, path|
       tag.link(rel: "alternate", hreflang: locale, href: absolute_site_url(path))

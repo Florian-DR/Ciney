@@ -1,7 +1,7 @@
 class PagesController < ApplicationController
   HOME_GITE_NAMES = ["Les Hirondelles", "L'Horizon", "L'Arbre de Vie"].freeze
 
-  skip_before_action :authenticate_user!, only: %i[home contact contact_sender about activities team_buildings team_building_inquiry domain sitemap]
+  skip_before_action :authenticate_user!, only: %i[home contact contact_sender contact_thanks about activities team_buildings team_building_inquiry team_buildings_thanks domain sitemap]
   skip_before_action :all_gites, only: %i[home sitemap]
 
   def home
@@ -25,8 +25,9 @@ class PagesController < ApplicationController
   def contact_sender
     @contact_inquiry = ContactInquiry.new(contact_inquiry_params)
 
+    # Un robot pris au piège voit la même page de remerciement, sans envoi.
     if @contact_inquiry.website.present?
-      redirect_to "#{helpers.localized_path("contact")}#demande", notice: contact_success_message
+      redirect_to helpers.localized_path("contact_thanks"), status: :see_other
       return
     end
 
@@ -63,14 +64,14 @@ class PagesController < ApplicationController
       return
     end
 
-    if turbo_frame_request?
-      @contact_form_success = contact_success_message
-      @contact_inquiry = ContactInquiry.new
-      render :contact, formats: :html
-    else
-      redirect_to "#{helpers.localized_path("contact")}#demande", notice: contact_success_message
-    end
+    # Le formulaire est dans un turbo-frame : la page de remerciement n'en a pas,
+    # Turbo charge alors toute la page (voir app/javascript/application.js).
+    redirect_to helpers.localized_path("contact_thanks"), status: :see_other
   end
+
+  def contact_thanks; end
+
+  def team_buildings_thanks; end
 
   def about; end
 
@@ -90,7 +91,7 @@ class PagesController < ApplicationController
     @team_building_inquiry = TeamBuildingInquiry.new(team_building_inquiry_params)
 
     if @team_building_inquiry.website.present?
-      redirect_to "#{helpers.localized_path("team_buildings")}#demande", notice: team_building_success_message
+      redirect_to helpers.localized_path("team_buildings_thanks"), status: :see_other
       return
     end
 
@@ -127,17 +128,11 @@ class PagesController < ApplicationController
       return
     end
 
-    if turbo_frame_request?
-      @team_building_form_success = team_building_success_message
-      @team_building_inquiry = TeamBuildingInquiry.new
-      render :team_buildings, formats: :html
-    else
-      redirect_to "#{helpers.localized_path("team_buildings")}#demande", notice: team_building_success_message
-    end
+    redirect_to helpers.localized_path("team_buildings_thanks"), status: :see_other
   end
 
   def sitemap
-    @sitemap_gites = Gite.where.not(name: "Toute la Ferme").select(:name, :updated_at).order(:id)
+    @sitemap_gites = Gite.where.not(name: "Toute la Ferme").select(:name).order(:id)
   end
 
   private
@@ -153,10 +148,6 @@ class PagesController < ApplicationController
     )
   end
 
-  def contact_success_message
-    I18n.t("forms.contact_success")
-  end
-
   def team_building_inquiry_params
     params.require(:team_building_inquiry).permit(
       :company,
@@ -169,10 +160,6 @@ class PagesController < ApplicationController
       :message,
       :website,
     )
-  end
-
-  def team_building_success_message
-    I18n.t("forms.team_building_success")
   end
 
 end

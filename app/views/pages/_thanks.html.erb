@@ -1,0 +1,84 @@
+<%# Page de remerciement après un formulaire (Contact ou Séjours professionnels).
+    Locaux : scope (clé i18n), form (nom pour GA4), hero_image + hero_srcset,
+    cards [{ key:, image:, href:, external: }], instagram (bloc mis en avant ou simple lien). %>
+<% content_for :title, t("#{scope}.seo.title") %>
+<% content_for :description, t("#{scope}.seo.description") %>
+<% content_for :robots, "noindex, follow" %>
+
+<div class="thanks" data-controller="lead-tracking" data-lead-tracking-form-value="<%= form %>">
+    <section class="thanks-hero">
+        <%= image_tag hero_image, srcset: hero_srcset, sizes: "100vw",
+            alt: t("#{scope}.hero.image_alt"), class: "thanks-hero__image",
+            fetchpriority: "high", decoding: "async" %>
+        <div class="thanks-hero__content">
+            <i class="fa-solid fa-circle-check thanks-hero__icon" aria-hidden="true"></i>
+            <h1><%= t("#{scope}.hero.heading") %></h1>
+            <p><%= t("#{scope}.hero.description") %></p>
+        </div>
+    </section>
+
+    <section class="thanks-steps" aria-labelledby="thanks-steps-title">
+        <h2 id="thanks-steps-title"><%= t("#{scope}.steps.heading") %></h2>
+        <ol>
+            <% 1.upto(3) do |number| %>
+                <li>
+                    <span class="thanks-steps__number" aria-hidden="true"><%= number %></span>
+                    <div>
+                        <h3><%= t("#{scope}.steps.step_#{number}_title") %></h3>
+                        <p><%= t("#{scope}.steps.step_#{number}_text") %></p>
+                    </div>
+                </li>
+            <% end %>
+        </ol>
+    </section>
+
+    <section class="thanks-prepare" aria-labelledby="thanks-prepare-title">
+        <h2 id="thanks-prepare-title"><%= t("#{scope}.prepare.heading") %></h2>
+        <div class="thanks-prepare__grid">
+            <% cards.each do |card| %>
+                <%= link_to card[:href], class: "thanks-card",
+                    target: (card[:external] ? "_blank" : nil), rel: (card[:external] ? "noopener" : nil),
+                    data: card[:data] do %>
+                    <%= image_tag card[:image], alt: t("#{scope}.prepare.#{card[:key]}_image_alt"),
+                        class: "thanks-card__image", loading: "lazy", decoding: "async" %>
+                    <span class="thanks-card__body">
+                        <span class="thanks-card__title"><%= t("#{scope}.prepare.#{card[:key]}_title") %></span>
+                        <span class="thanks-card__text"><%= t("#{scope}.prepare.#{card[:key]}_text") %></span>
+                        <span class="thanks-card__link">
+                            <%= t("#{scope}.prepare.#{card[:key]}_link") %>
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </span>
+                    </span>
+                <% end %>
+            <% end %>
+        </div>
+    </section>
+
+    <% if instagram %>
+        <section class="thanks-instagram" aria-labelledby="thanks-instagram-title">
+            <div class="thanks-instagram__inner">
+                <h2 id="thanks-instagram-title"><%= t("#{scope}.instagram.heading") %></h2>
+                <p><%= t("#{scope}.instagram.description") %></p>
+                <a href="https://instagram.com/fermedauwez" target="_blank" rel="noopener" class="thanks-instagram__grid" aria-label="<%= t("#{scope}.instagram.link") %>">
+                    <% %w[instagram-tilleul-480.webp instagram-cheminee-480.webp instagram-coucher-soleil-480.webp].each_with_index do |image, index| %>
+                        <%= image_tag image, alt: t("#{scope}.instagram.image_alt_#{index + 1}"), width: 480, height: 480, loading: "lazy", decoding: "async" %>
+                    <% end %>
+                </a>
+                <a href="https://instagram.com/fermedauwez" target="_blank" rel="noopener" class="button thanks-instagram__button"
+                   data-action="click->analytics-consent#trackCta" data-analytics-consent-emplacement-param="merci_contact_instagram">
+                    <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                    <%= t("#{scope}.instagram.link") %>
+                </a>
+            </div>
+        </section>
+    <% end %>
+
+    <section class="thanks-question">
+        <h2><%= t("#{scope}.question.heading") %></h2>
+        <%# Contenu sur une ligne : les paragraphes du site gardent les retours à la ligne (white-space: pre-line). %>
+        <p><%= t("#{scope}.question.text") %> <%= mail_to "lafermedauwez@gmail.com" %></p>
+        <% unless instagram %>
+            <p><a href="https://instagram.com/fermedauwez" target="_blank" rel="noopener"><i class="fa-brands fa-instagram" aria-hidden="true"></i> <%= t("#{scope}.question.instagram") %></a></p>
+        <% end %>
+    </section>
+</div>

@@ -1,3 +1,5 @@
+ <%# Le Grand Horizon (L'Horizon + L'Arbre de Vie) reste dans le footer : dans le menu, il faisait croire à un 4e gîte. %>
+ <% menu_gites = @nav_gites.reject { |gite| ["Toute la Ferme", "Le Grand Horizon"].any? { |name| gite.name.casecmp?(name) } } %>
  <div class="navbar">
     <a href="<%= localized_path("home") %>"><%= image_tag "logo-hirondelle-400.webp", alt: t("site.nav.logo_alt"), class: "logo", width: 400, height: 284, fetchpriority: "high", decoding: "async" %></a>
 
@@ -7,8 +9,7 @@
         <div id="gites-nav" class="nav-link" style="position: relative">
             <%= t("site.nav.our_gites") %>
             <div class="sub-div">
-                <% @nav_gites.each do |gite| %>
-                    <% next if gite.name.casecmp?("Toute la Ferme") %>
+                <% menu_gites.each do |gite| %>
                     <%= link_to gite.name, localized_gite_path(gite), class: "sub-link" %>
                 <% end %>
             </div>
@@ -23,7 +24,7 @@
     </nav>
 
     <%# Phone navbar %>
-    <nav class="phone-nav" data-controller="display-toggle" >
+    <nav class="phone-nav" data-controller="display-toggle" data-display-toggle-lock-scroll-value="true">
         <%= render "shared/language_switcher", icon_only: true %>
         <div class="nav-button" data-action="click->display-toggle#toggleDisplay">
             <i class="fa-solid fa-bars"></i>
@@ -35,8 +36,7 @@
                 </div>
                 <div class="phone-links">
                     <a href="<%= localized_path("home") %>" class="nav-link"><%= t("site.nav.home") %></a>
-                    <% @nav_gites.each do |gite| %>
-                        <% next if gite.name.casecmp?("Toute la Ferme") %>
+                    <% menu_gites.each do |gite| %>
                         <%= link_to gite.name, localized_gite_path(gite), class: "nav-link" %>
                     <% end %>
                     <%= link_to t("site.nav.domain"), localized_path("domain"), class: "nav-link" %>

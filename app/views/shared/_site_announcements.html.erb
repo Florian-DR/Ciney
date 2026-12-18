@@ -1,0 +1,8 @@
+<% if announcements.any? %>
+  <div class="site-announcements">
+    <% announcements.each do |announcement| %>
+      <% message_locale = announcement[current_locale.to_sym].present? ? current_locale : "fr" %>
+      <p class="site-announcements__message" lang="<%= message_locale %>"><%= announcement.fetch(message_locale.to_sym) %></p>
+    <% end %>
+  </div>
+<% end %>
