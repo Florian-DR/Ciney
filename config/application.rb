@@ -1,6 +1,7 @@
 require_relative "boot"
 
 require "rails/all"
+require_relative "../lib/middleware/seo_canonical_paths"
 
 # Require the gems listed in Gemfile, including any gems
 # you've limited to :test, :development, or :production.
@@ -8,6 +9,9 @@ Bundler.require(*Rails.groups)
 
 module Ciney
   class Application < Rails::Application
+    # Rack::Sendfile se trouve après SSL et avant ActionDispatch::Static quand ils sont activés.
+    config.middleware.insert_before Rack::Sendfile, SeoCanonicalPaths
+
     config.generators do |generate|
       generate.assets false
       generate.helper false
