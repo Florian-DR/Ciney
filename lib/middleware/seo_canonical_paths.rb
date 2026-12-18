@@ -1,4 +1,4 @@
-# Règles SEO appliquées avant Rails et avant les fichiers statiques de public/ :
+# Règles SEO appliquées avant la distribution des fichiers statiques de public/ :
 # - une adresse qui finit par « / » (ex. /en/, /gites/lhorizon/) est redirigée
 #   en 301 vers la même adresse sans la barre finale, pour que Google ne voie
 #   qu'une version de chaque page ;

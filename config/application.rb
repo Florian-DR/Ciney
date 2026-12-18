@@ -9,9 +9,8 @@ Bundler.require(*Rails.groups)
 
 module Ciney
   class Application < Rails::Application
-    # Redirection des adresses avec « / » final et noindex des fichiers GPX (lib/middleware).
-    # En tête de pile : ActionDispatch::Static n'existe que si les fichiers publics sont servis par Rails.
-    config.middleware.insert_before 0, SeoCanonicalPaths
+    # Rack::Sendfile se trouve après SSL et avant ActionDispatch::Static quand ils sont activés.
+    config.middleware.insert_before Rack::Sendfile, SeoCanonicalPaths
 
     config.generators do |generate|
       generate.assets false
