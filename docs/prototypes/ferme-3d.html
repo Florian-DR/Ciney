@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferme 3D cliquable</title>
+<meta name="claude:search" content="Maquette 3D claire et futuriste d'une ferme en carré : bâtiments en pierre aux arêtes lumineuses, grille légère au sol, cour, chemins, gîtes, grange et piscines. On clique sur un bâtiment ou un étage, qui se soulève en orange, pour voir quelle page d'administration il ouvrirait, ou on se promène à hauteur d'yeux. Prototype Three.js en plein écran.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--sky1:light-dark(#d5e9ee,#0e1a22);--sky2:light-dark(#f1f4ef,#16242b);--ink:light-dark(#16232a,#e8eeee);--soft:light-dark(#52646c,#9fb0b3);--glass:light-dark(rgba(255,255,255,.82),rgba(18,30,36,.84));--line:light-dark(rgba(22,140,160,.28),rgba(120,230,240,.25));--cy:#16a3b8;--acc:#ef6a26}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden;background:var(--sky2)}
+#stage{position:fixed;inset:0;background:linear-gradient(var(--sky1),var(--sky2) 70%);touch-action:none}
+#stage canvas{display:block;width:100%;height:100%}
+#tags{position:absolute;inset:0;pointer-events:none}
+.tag{position:absolute;transform:translate(-50%,calc(-100% - 18px));pointer-events:auto;font:600 13px/1.2 Inter,sans-serif;background:var(--glass);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 12px 7px 24px;white-space:nowrap;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.1)}
+.tag::before{content:"";position:absolute;left:10px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--cy);box-shadow:0 0 8px var(--cy)}
+.tag::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:18px;background:linear-gradient(var(--cy),transparent)}
+.tag:hover,.tag:focus-visible{border-color:var(--cy);outline:none}
+.tag.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.tag.on::before{background:#fff;box-shadow:none}
+.tag.on::after{background:linear-gradient(var(--acc),transparent)}
+.tag.hide{display:none}
+header{position:fixed;left:max(3vw,16px);top:18px;pointer-events:none}
+h1{font:700 clamp(28px,4vw,44px)/1.05 "Space Grotesk",sans-serif;margin:0}
+header p{margin:6px 0 0;color:var(--soft);font-size:14px;max-width:46ch}
+#tools{position:fixed;right:max(3vw,16px);top:18px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.btn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.btn:hover,.btn:focus-visible{border-color:var(--cy);outline:none}
+#card{position:fixed;right:max(3vw,16px);bottom:92px;width:330px;background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+#card .k{font-size:13px;color:var(--soft)}
+#card h2{font:700 24px/1.1 "Space Grotesk",sans-serif;margin:4px 0}
+#dpage{margin-top:10px;font-size:15px}
+#durl{font-family:ui-monospace,Consolas,monospace;font-size:13px;color:var(--cy);overflow-wrap:anywhere}
+#go{margin-top:14px;width:100%;min-height:44px;border:0;border-radius:10px;background:var(--acc);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer}
+#go:disabled{background:var(--line);color:var(--soft);cursor:default}
+#go:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#chips{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;overflow-x:auto;padding:16px max(3vw,16px) 22px;scrollbar-width:none}
+#chips button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+#chips button:hover,#chips button:focus-visible{border-color:var(--cy);outline:none}
+#chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+#help{position:fixed;left:max(3vw,16px);bottom:84px;font-size:13px;color:var(--soft);max-width:42ch;background:var(--glass);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+#loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft)}
+#toast{position:fixed;left:50%;top:80px;transform:translateX(-50%);background:var(--ink);color:var(--sky2);font-weight:600;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%}
+@media(max-width:780px){#card{left:16px;right:16px;width:auto;bottom:86px;padding:14px}#card h2{font-size:20px}#help{display:none}header p{display:none}}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+<div id="stage"><div id="loading">Chargement de la scène…</div><div id="tags"></div></div>
+<header>
+  <h1>La Ferme d’Auwez</h1>
+  <p>Cliquez sur un bâtiment ou un étage. Glissez pour tourner, molette pour zoomer vers le curseur, clic droit pour déplacer.</p>
+</header>
+<div id="tools">
+  <button id="reset" class="btn" type="button">Vue de départ</button>
+</div>
+<div id="card" aria-live="polite">
+  <div class="k">Destination</div>
+  <h2 id="dname">Aucun lieu choisi</h2>
+  <div id="dsub" class="k">Choisissez un lieu dans la scène ou en bas de l’écran.</div>
+  <div id="dpage"></div>
+  <div id="durl"></div>
+  <button id="go" type="button" disabled>Ouvrir la page</button>
+</div>
+<p id="help">Bâtiments agrandis et espacés. Pages et adresses : propositions à valider.</p>
+<nav id="chips" aria-label="Lieux"></nav>
+<div id="toast" role="status"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+// Layout follows the real farm, spread out (SP) with bigger buildings (SZ) so each is easy to click.
+const SP=1.5,SZ=1.3,CX=2,CZ=-3;
+const at=(x,z)=>[CX+(x-CX)*SP,CZ+(z-CZ)*SP];
+const anchor=(x,y,z)=>{const p=at(x,z);return[p[0],y*SZ,p[1]]};
+const E=[
+ {k:'hirondelles',name:'Les Hirondelles',sub:'Gîte, 15 personnes',page:'Planning du gîte',url:'/domi/planning?gite=les-hirondelles',at:anchor(18.5,11.6,-10)},
+ {k:'horizon',name:"L'Horizon",sub:'Gîte à l’étage, 6 personnes',page:'Planning du gîte',url:'/domi/planning?gite=l-horizon',at:anchor(7.5,10,7)},
+ {k:'arbre',name:"L'Arbre de Vie",sub:'Gîte au rez-de-chaussée, 4 personnes',page:'Planning du gîte',url:'/domi/planning?gite=l-arbre-de-vie',at:anchor(11,3,12)},
+ {k:'grandhorizon',name:'Le Grand Horizon',sub:"L'Horizon et L'Arbre de Vie réunis, 10 personnes",page:'Planning du gîte',url:'/domi/planning?gite=le-grand-horizon',parts:['horizon','arbre']},
+ {k:'proprio',name:'Maison des propriétaires',sub:'Étage',page:'Tableau de bord',url:'/domi',at:anchor(-7,10.6,7.5)},
+ {k:'piscine_int',name:'Piscine intérieure et sauna',sub:'Rez-de-chaussée',page:'Piscine et sauna',url:'/domi/piscine-sauna',at:anchor(-9,3,12.5)},
+ {k:'piscine_ext',name:'Piscine extérieure',sub:'Avec son pool house',page:'Piscine et sauna',url:'/domi/piscine-sauna',at:anchor(-30,4,-31)},
+ {k:'conf',name:'Salle de conférence',sub:'',page:'Planning des salles',url:'/domi/planning?salle=conference',at:anchor(-10.5,8.6,-3)},
+ {k:'grange',name:'La Grange',sub:'Salle événementielle',page:'Planning des salles',url:'/domi/planning?salle=grange',at:anchor(-10.5,12.6,-16)}
+];
+const stage=document.getElementById('stage'),tags=document.getElementById('tags'),chips=document.getElementById('chips');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const dark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+const keysOf=e=>e.parts||[e.k];
+let sel=null,hovKey=null,onSelect=()=>{};
+
+chips.innerHTML=E.map(e=>`<button type="button" data-k="${e.k}" aria-pressed="false">${e.name}</button>`).join('');
+const tagE=E.filter(e=>e.at);
+tags.innerHTML=tagE.map(e=>`<button type="button" class="tag" data-k="${e.k}">${e.name}</button>`).join('');
+
+function choose(k){
+ sel=E.find(e=>e.k===k);
+ document.getElementById('dname').textContent=sel.name;
+ document.getElementById('dsub').textContent=sel.sub;
+ document.getElementById('dpage').textContent='Ouvrirait : '+sel.page;
+ document.getElementById('durl').textContent=sel.url;
+ document.getElementById('go').disabled=false;
+ const on=new Set(keysOf(sel));
+ for(const el of tags.children)el.classList.toggle('on',on.has(el.dataset.k));
+ for(const el of chips.children)el.setAttribute('aria-pressed',el.dataset.k===k);
+ onSelect();
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t)choose(t.dataset.k)});
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.opacity=1;clearTimeout(t._h);t._h=setTimeout(()=>t.style.opacity=0,2800)}
+document.getElementById('go').addEventListener('click',()=>{if(sel)toast('Dans le site, ce clic ouvrirait '+sel.url)});
+
+if(!window.THREE){document.getElementById('loading').textContent='La 3D ne charge pas ici. Utilisez les boutons en bas.'}else{
+document.getElementById('loading').remove();
+const r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+r.setPixelRatio(Math.min(devicePixelRatio,2));r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+stage.prepend(r.domElement);
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(32,1,0.3,700);
+const ctl=new THREE.OrbitControls(cam,r.domElement);
+ctl.enableDamping=!reduce;ctl.maxPolarAngle=1.45;ctl.minDistance=8;ctl.maxDistance=240;
+function home(){const f=Math.max(1,1.45/(cam.aspect||1.6));cam.position.set(8*f,92*f,118*f);ctl.target.set(1,0,-4);ctl.update()}
+const hemi=new THREE.HemisphereLight('#ffffff','#7c9070',0.8);scene.add(hemi);
+const sun=new THREE.DirectionalLight('#fff6ea',0.72);sun.position.set(-50,80,50);sun.castShadow=true;
+Object.assign(sun.shadow.camera,{left:-90,right:90,top:90,bottom:-90,far:320});sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-0.0006;scene.add(sun);
+
+const ACC='#ef6a26',CYAN='#16a3b8';
+// One fill and one edge material per clickable key, so a key lights up alone.
+const KM={};
+function km(k,c){return KM[k]||(KM[k]={base:c,fill:new THREE.MeshLambertMaterial({color:c,flatShading:true}),line:new THREE.LineBasicMaterial({color:CYAN,transparent:true,opacity:.55})})}
+const winMat=new THREE.MeshLambertMaterial({color:'#8fd0dc',emissive:'#1d5a66'});
+const pick=[],pieces=[],groups=[];
+function solid(geo,k,c,parent){const m=k?km(k,c):{fill:new THREE.MeshLambertMaterial({color:c,flatShading:true}),line:new THREE.LineBasicMaterial({color:CYAN,transparent:true,opacity:.3})};
+ const mesh=new THREE.Mesh(geo,m.fill);mesh.castShadow=mesh.receiveShadow=true;mesh.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo,20),m.line));
+ if(k){mesh.userData.k=k;pick.push(mesh)}parent.add(mesh);return mesh}
+function roofGeo(L,D,H,inset){
+ const a=[-L/2,0,-D/2],b=[L/2,0,-D/2],c=[L/2,0,D/2],d=[-L/2,0,D/2],r1=[-L/2+inset,H,0],r2=[L/2-inset,H,0];
+ const t=[d,c,r2, d,r2,r1, b,a,r1, b,r1,r2, a,d,r1, c,b,r2].flat();
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(t,3));g.computeVertexNormals();return g}
+function windows(mesh,L,D,step){const n=Math.floor((L-2)/step);for(const s of[1,-1])for(let i=0;i<n;i++){const w=new THREE.Mesh(new THREE.BoxGeometry(1.2,1.5,0.12),winMat);w.position.set(-L/2+2+i*(L-4)/Math.max(n-1,1),0.15,s*(D/2+0.05));mesh.add(w)}}
+function stackUp(list){list.forEach((m,i)=>{m.userData.i=i;m.userData.stack=list;m.userData.base=m.position.y;pieces.push(m)})}
+// A building is a stack of pieces (floors, then roof). The chosen piece and everything above it lift apart.
+function building(o){
+ const p=at(o.x,o.z),L=o.L*SZ,D=o.D*SZ,rh=o.rh*SZ;
+ const g=new THREE.Group();g.position.set(p[0],0,p[1]);g.rotation.y=o.rot||0;scene.add(g);groups.push(g);
+ const stack=[];let y=0;
+ for(const f of o.floors){const h=f.h*SZ;const m=solid(new THREE.BoxGeometry(L,h,D),f.k,o.wall,g);m.position.y=y+h/2;if(o.win!==false)windows(m,L,D,(o.step||3.2)*SZ);stack.push(m);y+=h}
+ const roof=solid(roofGeo(L+1,D+1,rh,(o.inset||0)*SZ),o.roofKey,o.roof,g);roof.position.y=y;stack.push(roof);
+ stackUp(stack);return{g,roof,top:stack[stack.length-2],L,D,rh}}
+function onSlope(b,t,x,w,len,c){const ang=Math.atan2(b.rh,(b.D+1)/2);const m=new THREE.Mesh(new THREE.BoxGeometry(w*SZ,0.15,len*SZ),new THREE.MeshLambertMaterial({color:c,emissive:'#0c2a33'}));m.rotation.x=ang;m.position.set(x*SZ,b.rh*t+0.15,(b.D+1)/2*(1-t));b.roof.add(m)}
+
+const P=building({x:-7,z:7.5,L:14,D:10,floors:[{h:3.2,k:'piscine_int'},{h:3.6,k:'proprio'}],rh:4.2,wall:'#dcd7cc',roof:'#626a73',roofKey:'proprio',step:3.4});
+onSlope(P,0.55,-3.4,4.6,3.2,'#1e3a4a');onSlope(P,0.55,2.6,5.6,3.2,'#1e3a4a');
+const H=building({x:7.5,z:7,L:15,D:9,floors:[{h:3,k:'arbre'},{h:3.2,k:'horizon'}],rh:3.8,wall:'#d8d3c6',roof:'#6b737c',roofKey:'horizon',step:2.8});
+onSlope(H,0.5,-3,0.9,1.3,'#e7f4f7');onSlope(H,0.5,3,0.9,1.3,'#e7f4f7');
+const Cf=building({x:-10.5,z:-3,L:12,D:9,rot:Math.PI/2,floors:[{h:4.5,k:'conf'}],rh:4,inset:1.4,wall:'#d3cec2',roof:'#59616a',roofKey:'conf',step:2.8});
+solid(new THREE.BoxGeometry(2.2*SZ,1.6*SZ,1.8*SZ),'conf','#59616a',Cf.roof).position.set(2*SZ,1.3*SZ,2.6*SZ);
+const G=building({x:-10.5,z:-16,L:15,D:10,rot:Math.PI/2,floors:[{h:7,k:'grange'}],rh:5.5,wall:'#d5d0c3',roof:'#555d66',roofKey:'grange',win:false});
+const door=new THREE.Mesh(new THREE.BoxGeometry(4.2,6,0.2),winMat);door.position.set(0,-1.6,G.D/2+0.06);G.top.add(door);
+building({x:6,z:-22,L:19,D:8,floors:[{h:5.2}],rh:3.6,wall:'#d0c7b3',roof:'#8f9091',step:2.8});// back building, not used for now
+building({x:18.5,z:-10,L:15,D:10,rot:Math.PI/2,floors:[{h:3.2,k:'hirondelles'},{h:3.2,k:'hirondelles'}],rh:5,inset:4,wall:'#dccda8',roof:'#8f9091',roofKey:'hirondelles',step:3.2});
+
+// Outdoor pool and pool house.
+const pp=at(-30,-31),pg=new THREE.Group();pg.position.set(pp[0],0,pp[1]);pg.rotation.y=0.12;scene.add(pg);groups.push(pg);
+const deck=solid(new THREE.BoxGeometry(16*SZ,0.4,9*SZ),'piscine_ext','#ebe6dc',pg);deck.position.y=0.2;stackUp([deck]);
+const water=new THREE.Mesh(new THREE.BoxGeometry(9*SZ,0.1,4.4*SZ),new THREE.MeshLambertMaterial({color:'#6fd0e0',emissive:'#135566'}));water.position.set(-2.5*SZ,0.22,1.2*SZ);deck.add(water);
+const ph=solid(new THREE.BoxGeometry(5*SZ,2.8*SZ,4*SZ),'piscine_ext','#8c6d50',deck);ph.position.set(5*SZ,1.4*SZ+0.2,-2*SZ);
+
+// Ground with a light grid, courtyard, oval lawn, paths and roads.
+const mat=c=>new THREE.MeshLambertMaterial({color:c});
+const ground=new THREE.Mesh(new THREE.CircleGeometry(260,64),mat('#b4c99a'));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+const grid=new THREE.GridHelper(400,160,'#5fb8c2','#7fc6c6');grid.material.transparent=true;grid.material.opacity=.16;grid.position.y=0.02;scene.add(grid);
+const ring=new THREE.Mesh(new THREE.RingGeometry(78,78.4,160),new THREE.MeshBasicMaterial({color:CYAN,transparent:true,opacity:.35}));ring.rotation.x=-Math.PI/2;ring.position.set(1,0.04,-6);scene.add(ring);
+function flat(w,d,c,x,z,rot,y){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),mat(c));m.rotation.x=-Math.PI/2;if(rot)m.rotation.z=rot;m.position.set(x,y||0.05,z);m.receiveShadow=true;scene.add(m);return m}
+// A flat ribbon along a smooth curve: paths and roads.
+function ribbon(pts,w,c,y){const cur=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(p[0],0,p[1])));const n=80,pos=[];
+ for(let i=0;i<=n;i++){const p=cur.getPoint(i/n),t=cur.getTangent(i/n);const nx=-t.z*w/2,nz=t.x*w/2;pos.push(p.x+nx,y,p.z+nz,p.x-nx,y,p.z-nz)}
+ const idx=[];for(let i=0;i<n;i++){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();
+ const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:c,side:THREE.DoubleSide}));m.receiveShadow=true;scene.add(m);return m}
+const gravel='#ece6d8',road='#cfccc4';
+const cy=at(3,-3.5);flat(22*SP,14*SP,gravel,cy[0],cy[1]);
+const ov=at(5,-1.5),oval=new THREE.Mesh(new THREE.CircleGeometry(1,48),mat('#8fb565'));oval.scale.set(6.2*SP,4.2*SP,1);oval.rotation.x=-Math.PI/2;oval.position.set(ov[0],0.08,ov[1]);oval.receiveShadow=true;scene.add(oval);
+const fp=at(2,15);flat(28*SP,4,gravel,fp[0]-3,fp[1]);
+// The path between Le Grand Horizon and Les Hirondelles, from the front road to the side lane.
+ribbon([[24.5,40],[25,22],[25.5,9],[28.5,3],[39,1.5],[57.5,0.5]],5,gravel,0.07);
+ribbon([[-160,40],[0,40],[160,40]],6,road,0.06);
+ribbon([[60,40],[58,10],[56,-20],[54,-60],[50,-110]],5,road,0.06);
+ribbon([[-90,-62],[-20,-62],[30,-60],[54,-58]],4,road,0.06);
+const lanes=new THREE.LineBasicMaterial({color:CYAN,transparent:true,opacity:.5});
+scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-160,0.1,40),new THREE.Vector3(160,0.1,40)]),lanes));
+const trunk=mat('#6b5441'),leaf=new THREE.MeshLambertMaterial({color:'#69955a',flatShading:true}),leafLine=new THREE.LineBasicMaterial({color:'#2f8a6a',transparent:true,opacity:.35});
+for(const[x,z,s]of[[22,-30,2],[30,-48,1.6],[36,-58,1.8],[26,-62,1.5],[44,-30,1.4],[46,-14,1.5],[42,10,1.2],[40,-42,1.3],[-20,-44,1],[12,-46,1.3],[-44,-20,1.2],[-46,6,1.4],[-30,20,1.3]]){
+ const p=at(x,z);const t=new THREE.Mesh(new THREE.CylinderGeometry(0.4*s,0.5*s,3*s,6),trunk);t.position.set(p[0],1.5*s,p[1]);t.castShadow=true;scene.add(t);
+ const geo=new THREE.IcosahedronGeometry(2.8*s,0),c=new THREE.Mesh(geo,leaf);c.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo),leafLine));c.position.set(p[0],4.2*s,p[1]);c.castShadow=true;scene.add(c)}
+
+// Pulse ring under the chosen place.
+const pulse=new THREE.Mesh(new THREE.RingGeometry(1,1.3,64),new THREE.MeshBasicMaterial({color:ACC,transparent:true,opacity:0}));pulse.rotation.x=-Math.PI/2;pulse.position.y=0.12;scene.add(pulse);
+
+function theme(){const d=dark();hemi.intensity=d?0.42:0.8;sun.intensity=d?0.35:0.72;sun.color.set(d?'#b8c6ff':'#fff6ea');scene.fog=new THREE.Fog(d?'#16242b':'#f1f4ef',200,480);ground.material.color.set(d?'#4c5f45':'#b4c99a');grid.material.opacity=d?.22:.16}
+theme();
+new MutationObserver(theme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',theme);
+
+const warm=new THREE.Color(ACC);
+function paint(){const on=new Set(sel?keysOf(sel):[]);
+ for(const k in KM){const m=KM[k],s=on.has(k),h=k===hovKey;const c=new THREE.Color(m.base);if(s)c.lerp(warm,.55);else if(h)c.lerp(new THREE.Color(CYAN),.18);m.fill.color.copy(c);m.fill.emissive.set(s?'#3a1404':'#000000');m.line.color.set(s?ACC:CYAN);m.line.opacity=s||h?.95:.55}
+ for(const p of pieces){const st=p.userData.stack;const low=st.findIndex(q=>on.has(q.userData.k));p.userData.lift=low<0||p.userData.i<low?0:(p.userData.i-low+1)*1.6}}
+onSelect=()=>{paint();const first=E.find(e=>e.at&&keysOf(sel).includes(e.k));pulse.position.x=first.at[0];pulse.position.z=first.at[2];pulse.t=0};
+paint();
+
+document.getElementById('reset').addEventListener('click',home);
+
+const ray=new THREE.Raycaster(),mp=new THREE.Vector2();let down=null;
+function hit(e){const rc=r.domElement.getBoundingClientRect();mp.set((e.clientX-rc.left)/rc.width*2-1,-(e.clientY-rc.top)/rc.height*2+1);ray.setFromCamera(mp,cam);const h=ray.intersectObjects(pick,false)[0];return h?h.object.userData.k:null}
+r.domElement.addEventListener('pointermove',e=>{
+ const k=hit(e);if(k!==hovKey){hovKey=k;r.domElement.style.cursor=k?'pointer':'grab';paint()}});
+r.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
+r.domElement.addEventListener('pointerup',e=>{if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<6){const k=hit(e);if(k)choose(k)}down=null});
+// Wheel zooms toward the point under the cursor, down to ground level (pinch on touch stays centred).
+const ground0=new THREE.Plane(new THREE.Vector3(0,1,0),0),hp=new THREE.Vector3();
+stage.addEventListener('wheel',e=>{e.preventDefault();e.stopPropagation();
+ const rc=r.domElement.getBoundingClientRect();mp.set((e.clientX-rc.left)/rc.width*2-1,-(e.clientY-rc.top)/rc.height*2+1);ray.setFromCamera(mp,cam);
+ if(!ray.ray.intersectPlane(ground0,hp))return;
+ const d=cam.position.distanceTo(ctl.target),nd=Math.min(Math.max(d*Math.exp(Math.sign(e.deltaY)*Math.min(Math.abs(e.deltaY),120)*0.0028),ctl.minDistance),ctl.maxDistance),k=nd/d;
+ cam.position.sub(hp).multiplyScalar(k).add(hp);ctl.target.sub(hp).multiplyScalar(k).add(hp);
+ const c=Math.hypot(ctl.target.x-1,ctl.target.z+6);if(c>110){const s=110/c;const dx=(ctl.target.x-1)*(1-s),dz=(ctl.target.z+6)*(1-s);ctl.target.x-=dx;ctl.target.z-=dz;cam.position.x-=dx;cam.position.z-=dz}
+},{capture:true,passive:false});
+
+function size(){const w=stage.clientWidth,h=stage.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+const ro=new ResizeObserver(size);ro.observe(stage);size();home();
+// Intro: buildings rise one after another.
+const t0=performance.now();groups.forEach(g=>g.scale.y=reduce?1:0.001);
+const v=new THREE.Vector3(),tagEls=[...tags.children];let prev=t0;
+function frame(now){
+ const t=(now-t0)/1000,dt=Math.min((now-prev)/1000,0.05);prev=now;
+ if(!reduce)groups.forEach((g,i)=>{const p=Math.min(Math.max((t-0.12*i)/0.8,0),1);g.scale.y=Math.max(0.001,1-(1-p)**3)});
+ for(const p of pieces){const goal=p.userData.base+(p.userData.lift||0);p.position.y+=reduce?goal-p.position.y:(goal-p.position.y)*0.14}
+ if(sel){pulse.t=(pulse.t||0)+dt;const q=reduce?0.5:(pulse.t%1.8)/1.8;const s=3+q*12;pulse.scale.set(s,s,1);pulse.material.opacity=reduce?.6:.7*(1-q)}
+ ctl.update();
+ r.render(scene,cam);
+ const w=stage.clientWidth,h=stage.clientHeight;
+ tagE.forEach((e,i)=>{v.set(...e.at).project(cam);const el=tagEls[i];el.classList.toggle('hide',v.z>1||Math.abs(v.x)>1.2||(!reduce&&t<1.4));el.style.left=((v.x+1)/2*w)+'px';el.style.top=((1-v.y)/2*h)+'px';el.style.zIndex=Math.round((1-v.z)*1000)});
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+}
+}
+</script>
+</body>
+</html>
