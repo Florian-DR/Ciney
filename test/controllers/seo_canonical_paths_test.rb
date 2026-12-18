@@ -25,22 +25,35 @@ class SeoCanonicalPathsTest < ActionDispatch::IntegrationTest
     assert_equal "/exemple.com", response.headers["Location"]
   end
 
-  test "HTTPS est imposé avant de retirer la barre finale et la redirection HTTPS porte HSTS" do
-    app = Rails.application
-    stack = app.middleware.dup
-    # Rails insère SSL à cet endroit quand force_ssl est activé en production.
-    stack.insert_after ActionDispatch::HostAuthorization, ActionDispatch::SSL
-    requests = Rack::MockRequest.new(stack.build(app.endpoint))
+  test "HTTP avec ou sans barre finale atteint la page HTTPS en une seule redirection" do
+    requests = requests_with_ssl
+    target = "https://www.fermedauwez.be/en?utm_source=test"
+    ["/en/", "/en"].each do |path|
+      redirect = requests.get("http://www.fermedauwez.be#{path}?utm_source=test")
+      assert_equal 301, redirect.status
+      assert_equal target, redirect["Location"]
+    end
+
+    assert_equal 200, requests.get(target).status
+  end
+
+  test "la redirection HTTPS derrière le proxy conserve HSTS et les paramètres" do
     url = "http://www.fermedauwez.be/en/?utm_source=test"
 
-    http_response = requests.get(url)
-    assert_equal 301, http_response.status
-    assert_equal "https://www.fermedauwez.be/en/?utm_source=test", http_response["Location"]
-
-    https_response = requests.get(url, "HTTP_X_FORWARDED_PROTO" => "https")
+    https_response = requests_with_ssl.get(url, "HTTP_X_FORWARDED_PROTO" => "https")
     assert_equal 301, https_response.status
     assert_equal "/en?utm_source=test", https_response["Location"]
     assert_match(/\Amax-age=[1-9]\d*/, https_response["Strict-Transport-Security"])
+  end
+
+  test "la redirection SSL normalise HEAD sur le même domaine et préserve le chemin des POST" do
+    requests = requests_with_ssl
+    head_response = requests.head("http://www.fermedauwez.be//exemple.com/")
+    assert_equal 301, head_response.status
+    assert_equal "https://www.fermedauwez.be/exemple.com", head_response["Location"]
+
+    post_response = requests.post("http://www.fermedauwez.be/en/")
+    assert_equal "https://www.fermedauwez.be/en/", post_response["Location"]
   end
 
   test "la page d'accueil n'est pas redirigée" do
@@ -61,5 +74,18 @@ class SeoCanonicalPathsTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_nil response.headers["X-Robots-Tag"]
+  end
+
+  private
+
+  def requests_with_ssl
+    app = Rails.application
+    stack = app.middleware.dup
+    # Reproduit la pile de production avec force_ssl activé.
+    stack.insert_after ActionDispatch::HostAuthorization, ActionDispatch::SSL
+    stack.insert_before ActionDispatch::SSL, SeoCanonicalPaths::BeforeSSL
+    pipeline = stack.build(app.endpoint)
+    # La pile est appelée directement, sans l'initialisation habituelle de Rails::Engine.
+    Rack::MockRequest.new(->(env) { pipeline.call(env.merge(app.env_config)) })
   end
 end
