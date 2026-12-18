@@ -37,7 +37,12 @@
 *.swp
 .DS_Store
 
-# Ignore agents files
+# Share the project instructions and rules. Keep local specs and assets private.
 .agents
+!/.agents/
+/.agents/*
+!/.agents/conduite/
 AGENTS.md
+!/AGENTS.md
+/AGENTS.local.md
 /MISE_EN_PRODUCTION.md
